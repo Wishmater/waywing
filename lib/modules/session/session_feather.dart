@@ -10,9 +10,8 @@ import "package:waywing/core/server.dart";
 import "package:waywing/core/service_registry.dart";
 import "package:waywing/modules/session/os_info_service.dart";
 import "package:waywing/modules/session/session_service.dart";
-import "package:waywing/widgets/icons/text_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class SessionFeather extends Feather {
   late SessionService service;
@@ -69,7 +68,7 @@ class SessionFeather extends Feather {
       return [
         WingedButton(
           onTap: (_, _) => popover!.togglePopover(),
-          child: WingedIcon(
+          child: FzIcon(
             iconNames: [osInfoService.logo ?? "", "distributor-logo-${osInfoService.osId}"],
             textIcon: osInfoService.osIcon,
             flutterIcon: SymbolsVaried.power_settings_new,
@@ -115,7 +114,7 @@ class _SessionPopoverState extends State<_SessionPopover> {
           child: Row(
             spacing: 2,
             children: [
-              WingedIcon(
+              FzIcon(
                 flutterIcon: SymbolsVaried.lock,
                 iconNames: ["system-lock-screen"],
                 textIcon: "󰌾", // nf-md-lock
@@ -134,7 +133,7 @@ class _SessionPopoverState extends State<_SessionPopover> {
           child: Row(
             spacing: 2,
             children: [
-              WingedIcon(
+              FzIcon(
                 flutterIcon: SymbolsVaried.sleep,
                 iconNames: ["system-suspend"],
                 textIcon: "󰒲", // nf-md-sleep
@@ -152,7 +151,7 @@ class _SessionPopoverState extends State<_SessionPopover> {
           child: Row(
             spacing: 2,
             children: [
-              WingedIcon(
+              FzIcon(
                 flutterIcon: SymbolsVaried.replay,
                 iconNames: ["system-reboot"],
                 textIcon: "󰑙", // nf-md-replay
@@ -170,7 +169,7 @@ class _SessionPopoverState extends State<_SessionPopover> {
           child: Row(
             spacing: 2,
             children: [
-              WingedIcon(
+              FzIcon(
                 flutterIcon: SymbolsVaried.mode_off_on,
                 iconNames: ["system-shutdown"],
                 textIcon: "󰐥", // nf-md-power

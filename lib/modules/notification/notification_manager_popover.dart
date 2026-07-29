@@ -8,7 +8,7 @@ import "package:waywing/modules/notification/notification_models.dart";
 import "package:waywing/util/derived_value_notifier.dart";
 import "package:waywing/widgets/opacity_gradient.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/widgets/winged_widgets/winged_modal.dart";
 
 class NotificationManagerPopover extends StatelessWidget {
@@ -58,7 +58,7 @@ class NotificationManagerPopover extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           spacing: 2,
                           children: [
-                            WingedIcon(flutterIcon: Icons.delete, iconNames: ["delete"]),
+                            FzIcon(flutterIcon: Icons.delete, iconNames: ["delete"]),
                             Text("Clear notifications"),
                           ],
                         ),
@@ -175,7 +175,7 @@ class _NotificationWidgetState extends State<_NotificationWidget> with SingleTic
         ),
         WingedButton(
           onTap: (_, _) => service.closeNotification(widget.notification),
-          child: WingedIcon(
+          child: FzIcon(
             flutterIcon: Icons.delete,
             iconNames: ["delete"],
           ),

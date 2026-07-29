@@ -6,13 +6,9 @@ import "package:material_symbols_icons/symbols.varied.dart";
 import "package:waywing/core/config.dart";
 import "package:waywing/modules/volume/volume_config.dart";
 import "package:waywing/modules/volume/volume_service.dart";
-import "package:waywing/widgets/icons/composed_icon.dart";
-import "package:waywing/widgets/icons/symbol_icon.dart";
-import "package:waywing/widgets/icons/text_icon.dart";
-import "package:waywing/widgets/motion_widgets/motion_container.dart";
-import "package:waywing/widgets/motion_widgets/motion_fractionally_sized_box.dart";
+import "package:fz_icons/fz_icons.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover.dart";
 
 enum VolumeIndicatorType {
@@ -111,13 +107,13 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
             Widget result;
             if (defaultOutput == null) {
               if (widget.type == VolumeIndicatorType.input) {
-                result = WingedIcon(
+                result = FzIcon(
                   flutterIcon: SymbolsVaried.mic_off,
                   iconNames: ["audio-input-microphone-muted", "audio-input-microphone"],
                   textIcon: "", // nf-fa-microphone_lines_slash
                 );
               } else {
-                result = WingedIcon(
+                result = FzIcon(
                   flutterIcon: SymbolsVaried.volume_off,
                   iconNames: ["audio-volume-off", "audio-volume-muted"],
                   textIcon: "󰸈", // nf-md-volume_variant_off
@@ -129,7 +125,7 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
                 builder: (context, isMuted, child) {
                   if (isMuted) {
                     if (widget.type == VolumeIndicatorType.input) {
-                      return WingedIcon(
+                      return FzIcon(
                         flutterIcon: SymbolsVaried.mic,
                         iconNames: ["audio-input-microphone-low", "audio-input-microphone"],
                         textIcon: "󰍮", // nf-md-microphone_outline
@@ -141,7 +137,7 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
                         ),
                       );
                     } else {
-                      return WingedIcon(
+                      return FzIcon(
                         flutterIcon: SymbolsVaried.no_sound,
                         iconNames: ["audio-volume-muted"],
                         textIcon: "󰝟", // nf-md-volume_mute
@@ -166,14 +162,14 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
                         // TODO: 2 add animation to icon change
                         if (widget.type == VolumeIndicatorType.input) {
                           // TODO: 2 find better icons for mic low/med/high volume (or implement a better continuous clipper (similar to wifi) that works for both)
-                          icon = WingedIcon(
+                          icon = FzIcon(
                             flutterIcon: SymbolsVaried.mic,
                             iconNames: ["audio-input-microphone-high", "audio-input-microphone"],
                             textIcon: "", // nf-fa-microphone_lines
                           );
                         } else {
                           if (volume == 0) {
-                            icon = WingedIcon(
+                            icon = FzIcon(
                               flutterIcon: SymbolsVaried.volume_mute,
                               iconNames: ["audio-volume-low"],
                               textIcon: "󰕿", // nf-md-volume_low
@@ -183,13 +179,13 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
                               ),
                             );
                           } else if (volume <= 0.5) {
-                            icon = WingedIcon(
+                            icon = FzIcon(
                               flutterIcon: SymbolsVaried.volume_down,
                               iconNames: ["audio-volume-medium"],
                               textIcon: "󰖀", // nf-md-volume_medium
                             );
                           } else {
-                            icon = WingedIcon(
+                            icon = FzIcon(
                               flutterIcon: SymbolsVaried.volume_up,
                               iconNames: ["audio-volume-high"],
                               textIcon: "󰕾", // nf-md-volume_high

@@ -1,9 +1,9 @@
 import "package:flutter/material.dart";
 import "package:motor/motor.dart";
 import "package:waywing/core/config.dart";
-import "package:waywing/util/state_positioning.dart";
-import "package:waywing/widgets/motion_widgets/motion_opacity.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
+import "package:fz_state_positioning/fz_state_positioning.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
 

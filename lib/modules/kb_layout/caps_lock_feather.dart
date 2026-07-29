@@ -11,7 +11,7 @@ import "package:waywing/core/service_registry.dart";
 import "package:waywing/core/feather.dart";
 import "package:waywing/services/compositors/compositor.dart";
 import "package:waywing/util/derived_value_notifier.dart";
-import "package:waywing/widgets/motion_widgets/motion_opacity.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "package:waywing/widgets/splash_pulse.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 

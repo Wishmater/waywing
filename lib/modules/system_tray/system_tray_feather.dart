@@ -13,7 +13,7 @@ import "package:waywing/core/feather.dart";
 import "package:waywing/modules/system_tray/system_tray_popover.dart";
 import "package:waywing/modules/system_tray/system_tray_tooltip.dart";
 import "package:waywing/util/derived_value_notifier.dart";
-import "package:waywing/widgets/icons/text_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 
 part "system_tray_feather.config.dart";
 

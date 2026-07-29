@@ -7,7 +7,7 @@ import "package:flutter/rendering.dart";
 import "package:flutter/services.dart";
 import "package:motor/motor.dart";
 // import "package:waywing/core/config.dart";
-import "package:waywing/widgets/motion_widgets/motion_positioned.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "../filtered_list.dart";
 import "../searchopts.dart";
 

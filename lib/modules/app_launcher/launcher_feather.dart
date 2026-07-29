@@ -11,7 +11,7 @@ import "package:waywing/modules/app_launcher/launcher_config.dart";
 import "package:waywing/modules/app_launcher/launcher_widget.dart";
 import "package:waywing/util/derived_value_notifier.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
 
 class AppLauncherFeather extends Feather<LauncherConfig> {
@@ -47,7 +47,7 @@ class AppLauncherFeather extends Feather<LauncherConfig> {
       return [
         WingedButton(
           onTap: (_, _) => popover!.togglePopover(),
-          child: WingedIcon(
+          child: FzIcon(
             // iconNames: [],
             // textIcon: "",
             flutterIcon: SymbolsVaried.apps,

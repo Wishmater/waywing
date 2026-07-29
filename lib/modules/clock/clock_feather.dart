@@ -9,7 +9,7 @@ import "package:waywing/modules/clock/clock_tooltip.dart";
 import "package:waywing/modules/clock/time_service.dart";
 import "package:waywing/core/feather.dart";
 import "package:waywing/util/derived_value_notifier.dart";
-import "package:waywing/util/state_positioning.dart";
+import "package:fz_state_positioning/fz_state_positioning.dart";
 
 class ClockFeather extends Feather<ClockConfig> {
   late TimeService service;

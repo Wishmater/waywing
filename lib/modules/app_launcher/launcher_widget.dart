@@ -122,7 +122,7 @@ class _RenderIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: 1 migrate to WingedIcon
+    // TODO: 1 migrate to FzIcon
     if (icon.startsWith("/")) {
       return Image.file(File(icon), height: iconSize?.toDouble(), width: iconSize?.toDouble());
     }

@@ -8,11 +8,9 @@ import "package:waywing/core/feather_registry.dart";
 import "package:waywing/core/service_registry.dart";
 import "package:waywing/services/compositors/compositor.dart";
 import "package:waywing/util/derived_value_notifier.dart";
-import "package:waywing/widgets/icons/symbol_icon.dart";
-import "package:waywing/widgets/icons/text_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/widgets/splash_pulse.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class KeyboardLayoutFeather extends Feather {
   late final CompositorService service;
@@ -73,7 +71,7 @@ class KeyboardLayoutIndicator extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               // final isVertical = constraints.maxHeight > constraints.maxWidth;
-              final icon = WingedIcon(
+              final icon = FzIcon(
                 flutterIcon: SymbolsVaried.keyboard,
                 iconNames: ["input-keyboard-cirtual-off", "input-keyboard"],
                 textIcon: "󰌓", // nf-md-keyboard_variant

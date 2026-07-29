@@ -3,13 +3,13 @@ import "dart:async";
 import "package:flutter/material.dart";
 import "package:material_symbols_icons/symbols.varied.dart";
 import "package:waywing/core/config.dart";
-import "package:waywing/util/state_positioning.dart";
-import "package:waywing/widgets/motion_widgets/motion_opacity.dart";
+import "package:fz_state_positioning/fz_state_positioning.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "package:waywing/widgets/opacity_gradient.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
 
@@ -325,7 +325,7 @@ class WingedContextMenuItem<T> extends StatelessWidget {
             if (submenu != null && submenu!.enabled)
               Transform.translate(
                 offset: Offset(4, 0),
-                child: WingedIcon(
+                child: FzIcon(
                   flutterIcon: SymbolsVaried.chevron_right,
                   iconNames: ["arrow-right"],
                   textIcon: "󰅂", // nf-md-chevron_right

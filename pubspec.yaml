@@ -142,6 +142,18 @@ dependencies:
   http_cache_core: ^1.1.3
   boxy: ^2.2.2
 
+  # from_zero_ui packages
+  fz_animated_widgets:
+    path: ../from_zero_ui/packages/fz_animated_widgets
+  fz_icons:
+    path: ../from_zero_ui/packages/fz_icons
+  fz_motion_widgets:
+    path: ../from_zero_ui/packages/fz_motion_widgets
+  fz_shapes:
+    path: ../from_zero_ui/packages/fz_shapes
+  fz_state_positioning:
+    path: ../from_zero_ui/packages/fz_state_positioning
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -156,11 +168,8 @@ flutter:
 dependency_overrides:
   intl: ^0.20.2
   meta: ^1.16.0
-  # Local fork of material_symbols_icons with support for Flutter 3.44+ (final
-  # IconData) and analyzer >=8. Switch back to the git dependency (and drop this
-  # override) once the changes are pushed to the upstream fork.
-  material_symbols_icons:
-    path: /home/ross/programming/contributions/material_symbols_icons
+  xdg_icons:
+    path: vendor/xdg_icon
   # fl_linux_window_manager:
   #   path: ../fl-linux-window-manager
   # config:

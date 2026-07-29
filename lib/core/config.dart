@@ -14,6 +14,7 @@ import "package:waywing/core/feather_registry.dart";
 import "package:waywing/core/service_registry.dart";
 import "package:waywing/core/theme.dart";
 import "package:waywing/core/wing.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/util/animation_utils.dart";
 import "package:waywing/util/derived_value_notifier.dart";
 import "package:waywing/util/logger.dart";
@@ -211,6 +212,11 @@ Future<MainConfig> reloadConfig(String content, [String? filepath]) async {
       _logger.log(Level.trace, _toPrettyJson(result.values));
       _config = MainConfig.fromBlock(result.values);
       updateLoggerConfig(_config.logging);
+      SymbolIcon.defaultFlutterFill = _config.theme.iconFlutterFill;
+      SymbolIcon.defaultFlutterWeight = _config.theme.iconFlutterWeight;
+      SymbolIcon.defaultFlutterVariation = _config.theme.iconFlutterVariation.variation;
+      FzIcon.defaultIconPriority = _config.theme.iconPriority;
+      FzIcon.defaultShowDebugTooltip = _config.internalDebugIcons;
       return _config;
   }
 }

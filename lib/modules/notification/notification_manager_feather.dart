@@ -7,10 +7,9 @@ import "package:waywing/core/service_registry.dart";
 import "package:waywing/modules/notification/notification_manager_popover.dart";
 import "package:waywing/modules/notification/notification_service.dart";
 import "package:waywing/util/derived_value_notifier.dart";
-import "package:waywing/widgets/icons/composed_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 import "package:waywing/widgets/winged_widgets/winged_context_menu.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover.dart";
 
 class NotificationsManagerFeather extends Feather {
@@ -68,7 +67,7 @@ class NotificationManagerIndicator extends StatelessWidget {
     return WingedContextMenu(
       itemsBuilder: (context) => [
         WingedContextMenuItem(
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: SymbolsVaried.notifications,
             iconNames: ["notifications"],
           ),
@@ -82,11 +81,11 @@ class NotificationManagerIndicator extends StatelessWidget {
           icon: ComposedIcon(
             subiconSize: 0.65,
             subiconAlignment: Alignment.topRight,
-            subicon: WingedIcon(
+            subicon: FzIcon(
               flutterIcon: SymbolsVaried.do_not_disturb_on,
               iconNames: ["audio-volume-muted"],
             ),
-            child: WingedIcon(
+            child: FzIcon(
               flutterIcon: SymbolsVaried.notifications,
               iconNames: ["notifications"],
             ),
@@ -101,11 +100,11 @@ class NotificationManagerIndicator extends StatelessWidget {
           icon: ComposedIcon(
             subiconSize: 0.65,
             subiconAlignment: Alignment.topRight,
-            subicon: WingedIcon(
+            subicon: FzIcon(
               flutterIcon: SymbolsVaried.do_not_disturb_alt,
               iconNames: ["media-playback-stop"],
             ),
-            child: WingedIcon(
+            child: FzIcon(
               flutterIcon: SymbolsVaried.notifications,
               iconNames: ["notifications"],
             ),
@@ -128,18 +127,18 @@ class NotificationManagerIndicator extends StatelessWidget {
               // TODO: 2 ANIMATIONS: add animation to icon change
               // TODO: 2 show a different icon when there are unread notifications?
               return switch (status) {
-                NotificationsStatus.active => WingedIcon(
+                NotificationsStatus.active => FzIcon(
                   flutterIcon: SymbolsVaried.notifications,
                   iconNames: ["notifications"],
                 ),
                 NotificationsStatus.silenced => ComposedIcon(
                   subiconSize: 0.65,
                   subiconAlignment: Alignment.topRight,
-                  subicon: WingedIcon(
+                  subicon: FzIcon(
                     flutterIcon: SymbolsVaried.do_not_disturb_on,
                     iconNames: ["audio-volume-muted"],
                   ),
-                  child: WingedIcon(
+                  child: FzIcon(
                     flutterIcon: SymbolsVaried.notifications,
                     iconNames: ["notifications"],
                   ),
@@ -147,11 +146,11 @@ class NotificationManagerIndicator extends StatelessWidget {
                 NotificationsStatus.dnd => ComposedIcon(
                   subiconSize: 0.65,
                   subiconAlignment: Alignment.topRight,
-                  subicon: WingedIcon(
+                  subicon: FzIcon(
                     flutterIcon: SymbolsVaried.do_not_disturb_alt,
                     iconNames: ["media-playback-stop"],
                   ),
-                  child: WingedIcon(
+                  child: FzIcon(
                     flutterIcon: SymbolsVaried.notifications,
                     iconNames: ["notifications"],
                   ),

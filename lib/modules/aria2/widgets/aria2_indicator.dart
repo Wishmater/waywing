@@ -4,7 +4,7 @@ import "package:waywing/modules/aria2/aria2_feather.dart";
 import "package:waywing/modules/aria2/widgets/aria2_tooltip.dart";
 import "package:waywing/widgets/winged_widgets/icon_indicator.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 
 class Aria2Indicator extends StatelessWidget {
   final Aria2Feather feather;
@@ -20,7 +20,7 @@ class Aria2Indicator extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isVertical = constraints.maxHeight > constraints.maxWidth;
-        Widget result = WingedIcon(
+        Widget result = FzIcon(
           flutterIcon: SymbolsVaried.cloud,
           // TODO: 1 get better icons for aria2
         );

@@ -1,7 +1,6 @@
 import "package:flutter/widgets.dart";
 import "package:motor/motor.dart";
-// ignore: implementation_imports
-import "package:motor/src/simulations/no_motion_simulation.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
 
 enum AnimationFitting { clip, stretch }
 
@@ -178,26 +177,6 @@ extension MaterialSpringMotionMultiplyable on MaterialSpringMotion {
     return copyWith(
       stiffness: this.stiffness * stiffness,
       damping: this.damping * damping,
-    );
-  }
-}
-
-class InstantMotion extends NoMotion {
-  const InstantMotion([super.duration = Duration.zero]);
-
-  @override
-  String toString() => "InstantMotion($duration)";
-
-  @override
-  Simulation createSimulation({
-    double start = 0,
-    double end = 1,
-    double velocity = 0,
-  }) {
-    return NoMotionSimulation(
-      duration: duration,
-      value: end,
-      tolerance: tolerance,
     );
   }
 }

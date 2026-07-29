@@ -11,7 +11,7 @@ import "package:waywing/modules/nm/widgets/nm_popover.dart";
 import "package:waywing/modules/nm/service/nm_service.dart";
 import "package:waywing/modules/nm/widgets/nm_tooltip.dart";
 import "package:waywing/util/derived_value_notifier.dart";
-import "package:waywing/util/state_positioning.dart";
+import "package:fz_state_positioning/fz_state_positioning.dart";
 
 class NetworkManagerFeather extends Feather<NetworkManagerConfig> {
   late NetworkManagerService service;

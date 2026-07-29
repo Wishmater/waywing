@@ -4,9 +4,8 @@ import "package:intl/intl.dart";
 import "package:material_symbols_icons/symbols.varied.dart";
 import "package:waywing/modules/aria2/aria2_feather.dart";
 import "package:waywing/util/human_readable_bytes.dart";
-import "package:waywing/widgets/icons/symbol_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/widgets/winged_widgets/icon_indicator.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class Aria2Tooltip extends StatelessWidget {
   final Aria2Feather feather;
@@ -155,7 +154,7 @@ class WaitingCount extends StatelessWidget {
           layout: layout,
           text: "$value",
           tooltip: "Waiting",
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: SymbolsVaried.timer,
             // TODO: 3 ICONS set a linux and font icon for this
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
@@ -189,7 +188,7 @@ class StoppedCount extends StatelessWidget {
           layout: layout,
           text: "$value",
           tooltip: "Stopped",
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: SymbolsVaried.stop_circle,
             // TODO: 3 ICONS set a linux and font icon for this
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
@@ -232,7 +231,7 @@ class DownloadSpeedWidget extends StatelessWidget {
           padding: padding,
           layout: layout,
           text: "$readableBytes/s",
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: SymbolsVaried.arrow_downward,
             // TODO: 3 ICONS set a linux icon for this
             textIcon: "󰁅", // nf-md-arrow_down
@@ -276,7 +275,7 @@ class UploadSpeedWidget extends StatelessWidget {
           padding: padding,
           layout: layout,
           text: "$readableBytes/s",
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: SymbolsVaried.arrow_upward,
             // TODO: 3 ICONS set a linux icon for this
             textIcon: "󰁝", // nf-md-arrow_up
@@ -322,7 +321,7 @@ class UploadSpeedWidget extends StatelessWidget {
 //             TextSpan(
 //               children: [
 //                 WidgetSpan(
-//                   child: WingedIcon(
+//                   child: FzIcon(
 //                     flutterIcon: SymbolsVaried.swap_vert,
 //                     // TODO: 3 ICONS set a linux icon for this
 //                     textIcon: "󰯎", // nf-md-swap_vertical_bold

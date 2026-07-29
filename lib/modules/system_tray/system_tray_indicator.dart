@@ -5,7 +5,8 @@ import "package:waywing/modules/system_tray/service/status_item.dart";
 import "package:waywing/modules/system_tray/service/system_tray_service.dart";
 import "package:waywing/modules/system_tray/system_tray_feather.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
+import "package:fz_icons/fz_icons.dart";
+import "package:waywing/widgets/pixmap_icon_image_data.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover.dart";
 import "package:xdg_icons/xdg_icons.dart";
 
@@ -156,7 +157,7 @@ class RawSystemTrayIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isAbsolutePath = isAbsolute(path);
-    return WingedIcon(
+    return FzIcon(
       size: size,
       directImageData: [
         if (path.isNotEmpty && isAbsolutePath) AbsolutePathFileImageData(path),

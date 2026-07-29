@@ -14,10 +14,10 @@ import "package:waywing/core/wing.dart";
 import "package:waywing/util/config_fields.dart";
 import "package:waywing/widgets/hideable.dart";
 import "package:waywing/widgets/keyboard_focus.dart";
-import "package:waywing/widgets/motion_widgets/motion_container.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
 
 part "modal.config.dart";
@@ -110,7 +110,7 @@ class ModalWing extends Wing<ModalConfig> {
                       padding: const EdgeInsets.all(16),
                       child: Focus(
                         autofocus: true,
-                        child: WingedIcon(
+                        child: FzIcon(
                           // TODO: 3 add details of the error, maybe show extract this feather error-handling
                           // logic into a widget that can be used in multiple places
                           flutterIcon: SymbolsVaried.error,

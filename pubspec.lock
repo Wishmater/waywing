@@ -25,6 +25,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.11"
+  archive:
+    dependency: "direct overridden"
+    description:
+      name: archive
+      sha256: a96e8b390886ee8abb49b7bd3ac8df6f451c621619f52a26e815fdcf568959ff
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.0.9"
   args:
     dependency: "direct main"
     description:
@@ -545,6 +553,13 @@ packages:
     dependency: "direct main"
     description:
       path: "../from_zero_ui/packages/fz_animated_widgets"
+      relative: true
+    source: path
+    version: "0.1.0"
+  fz_bitsdojo_window:
+    dependency: transitive
+    description:
+      path: "../from_zero_ui/packages/fz_bitsdojo_window"
       relative: true
     source: path
     version: "0.1.0"
@@ -1070,6 +1085,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.1"
+  posix:
+    dependency: transitive
+    description:
+      name: posix
+      sha256: bc1bad54ad2b735816e31f8d4600cfde6c7839975085ddfbca48b6c9f7c4044e
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.5.2"
   process:
     dependency: transitive
     description:

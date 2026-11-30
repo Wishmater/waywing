@@ -9,7 +9,7 @@ import "package:waywing/core/config.dart";
 import "package:waywing/modules/notification/notification_config.dart";
 import "package:waywing/modules/notification/notification_service.dart";
 import "package:waywing/modules/notification/notification_models.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/simple_gesture_detector.dart";
 import "package:waywing/widgets/draggable.dart";
 import "package:waywing/widgets/keyboard_focus.dart";
@@ -17,7 +17,6 @@ import "package:waywing/widgets/motion_layout/motion_column.dart";
 import "package:waywing/widgets/opacity_gradient.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 import "package:xdg_icons/xdg_icons.dart";
 import "package:flutter_html/flutter_html.dart";
 
@@ -412,7 +411,7 @@ class _NotificationTitle extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 8,
                   children: [
-                    // TODO: 1 migrate to WingedIcon
+                    // TODO: 1 migrate to FzIcon
                     if (notification.appIcon.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
@@ -520,7 +519,7 @@ class _NotificationTitle extends StatelessWidget {
                           height: effectiveIconSize * 1.33,
                         ),
                         onTap: (_, _) => onToggleExpand(),
-                        child: WingedIcon(
+                        child: FzIcon(
                           // TODO: 2 ANIMATIONS for flutter icon (or maybe all) implement turning around animation
                           flutterIcon: isExpanded ? Symbols.keyboard_arrow_up : Icons.keyboard_arrow_down,
                           // TODO: 3 add linux and nerdFont icons
@@ -535,7 +534,7 @@ class _NotificationTitle extends StatelessWidget {
                         height: effectiveIconSize * 1.33,
                       ),
                       onTap: (_, _) => service.closeNotification(notification),
-                      child: WingedIcon(
+                      child: FzIcon(
                         flutterIcon: Symbols.close,
                         iconNames: ["window-close"],
                         textIcon: "󰖭", // nf-md-window_close
@@ -698,7 +697,7 @@ class _NotificationAction extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 2,
           children: [
-            WingedIcon(iconNames: [action.key]),
+            FzIcon(iconNames: [action.key]),
             Text(action.value),
           ],
         ),

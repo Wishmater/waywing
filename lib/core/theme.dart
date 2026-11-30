@@ -8,7 +8,7 @@ import "package:flex_seed_scheme/flex_seed_scheme.dart";
 import "package:fz_icons/fz_icons.dart";
 import "package:waywing/core/config.dart";
 import "package:waywing/util/config_fields.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/theme/button_theme.dart";
 
 part "theme.config.dart";

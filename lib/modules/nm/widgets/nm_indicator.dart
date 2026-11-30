@@ -11,7 +11,6 @@ import "package:waywing/widgets/winged_widgets/icon_indicator.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 import "package:waywing/widgets/winged_widgets/winged_context_menu.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class NetworkManagerIndicator extends StatelessWidget {
   final NetworkManagerService service;
@@ -203,17 +202,17 @@ class NetworkIcon extends StatelessWidget {
 
     // TODO: 3 implement icons for other network types
     Widget result = switch (type) {
-      NetworkManagerDeviceType.ethernet => WingedIcon(
+      NetworkManagerDeviceType.ethernet => FzIcon(
         flutterIcon: Symbols.cable,
         iconNames: ["network-wired"],
         textIcon: "󰈀", // nf-md-ethernet
       ),
-      NetworkManagerDeviceType.bluetooth => WingedIcon(
+      NetworkManagerDeviceType.bluetooth => FzIcon(
         flutterIcon: Symbols.bluetooth_connected,
         iconNames: ["network-bluetooth-active", "bluetooth-active", "network-bluetooth", "bluetooth"],
         textIcon: "󰂱", // nf-md-bluetooth_connect
       ),
-      NetworkManagerDeviceType.vlan => WingedIcon(
+      NetworkManagerDeviceType.vlan => FzIcon(
         flutterIcon: Symbols.lan,
         // TODO: 3 set linux and nerdFont icons
         flutterBuilder: (context) => ComposedIcon(
@@ -223,11 +222,11 @@ class NetworkIcon extends StatelessWidget {
           ),
         ),
       ),
-      NetworkManagerDeviceType.bridge => WingedIcon(
+      NetworkManagerDeviceType.bridge => FzIcon(
         flutterIcon: Symbols.lan,
         // TODO: 3 set linux and nerdFont icons
       ),
-      _ => WingedIcon(
+      _ => FzIcon(
         flutterIcon: Symbols.question_mark,
         iconNames: ["dialog-question"],
         textIcon: "", // nf-fa-question
@@ -302,7 +301,7 @@ class WifiIcon extends StatelessWidget {
             _ => "network-wireless-0",
           };
 
-          return WingedIcon(
+          return FzIcon(
             flutterIcon: Symbols.wifi,
             iconNames: [linuxIcon, "network-wireless"],
             textIcon: "", // nf-fa-wifi
@@ -330,14 +329,14 @@ class WifiIcon extends StatelessWidget {
       );
     }
     if (isConnected) {
-      return WingedIcon(
+      return FzIcon(
         flutterIcon: Symbols.wifi,
         iconNames: ["network-wireless"],
         textIcon: "󰖩", // nf-md-wifi
         color: color,
       );
     }
-    return WingedIcon(
+    return FzIcon(
       flutterIcon: Symbols.wifi_off,
       iconNames: ["network-wireless-off", "network-wireless"],
       textIcon: "󰖪", // nf-md-wifi_off
@@ -455,7 +454,7 @@ class TxRxIndicatorOverlay extends StatelessWidget {
   }
 
   Widget buildUpDownIcon(BuildContext context) {
-    return WingedIcon(
+    return FzIcon(
       flutterIcon: Mdi.swapVerticalBold,
       size: 12,
       color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -463,7 +462,7 @@ class TxRxIndicatorOverlay extends StatelessWidget {
   }
 
   Widget buildUpIcon(BuildContext context) {
-    return WingedIcon(
+    return FzIcon(
       flutterIcon: Mdi.arrowUpBold,
       size: 10,
       color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -471,7 +470,7 @@ class TxRxIndicatorOverlay extends StatelessWidget {
   }
 
   Widget buildDownIcon(BuildContext context) {
-    return WingedIcon(
+    return FzIcon(
       flutterIcon: Mdi.arrowDownBold,
       size: 10,
       color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -524,7 +523,7 @@ class ThroughputRateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget? icon;
     if (showIcon) {
-      icon = WingedIcon(
+      icon = FzIcon(
         flutterIcon: Symbols.swap_vert,
         // TODO: 3 ICONS set a linux icon for this
         textIcon: "󰯎", // nf-md-swap_vertical_bold
@@ -592,7 +591,7 @@ class TxRateWidget extends StatelessWidget {
           padding: padding,
           layout: layout,
           text: "$readableBytes/s",
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: Symbols.arrow_upward,
             // TODO: 3 ICONS set a linux icon for this
             textIcon: "󰁝", // nf-md-arrow_up
@@ -636,7 +635,7 @@ class RxRateWidget extends StatelessWidget {
           padding: padding,
           layout: layout,
           text: "$readableBytes/s",
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: Symbols.arrow_downward,
             // TODO: 3 ICONS set a linux icon for this
             textIcon: "󰁅", // nf-md-arrow_down

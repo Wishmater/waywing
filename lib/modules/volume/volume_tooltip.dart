@@ -4,10 +4,9 @@ import "package:waywing/core/config.dart";
 import "package:waywing/modules/volume/volume_config.dart";
 import "package:waywing/modules/volume/volume_indicator.dart";
 import "package:waywing/modules/volume/volume_service.dart";
-import "package:waywing/widgets/motion_widgets/motion_container.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "package:waywing/widgets/text_tooltip_on_overflow.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class VolumeTooltip extends StatelessWidget {
   final VolumeConfig config;
@@ -156,7 +155,7 @@ class VolumeSlider extends StatelessWidget {
                             motion: mainConfig.motions.expressive.effects.normal,
                             color: isMuted ? Theme.of(context).colorScheme.errorContainer : Colors.transparent,
                             padding: dense ? EdgeInsets.zero : const EdgeInsets.all(4),
-                            child: WingedIcon(
+                            child: FzIcon(
                               size: (dense ? 0.95 : 1) * IconTheme.of(context).size!,
                               flutterIcon: Symbols.no_sound,
                               iconNames: ["audio-volume-muted"],

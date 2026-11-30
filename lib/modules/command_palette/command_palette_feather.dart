@@ -8,7 +8,6 @@ import "package:waywing/modules/command_palette/command_palette_widget.dart";
 import "package:waywing/modules/command_palette/user_command_service.dart";
 import "package:waywing/util/derived_value_notifier.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
 
 class CommandPaletteFeather extends Feather {
@@ -42,7 +41,7 @@ class CommandPaletteFeather extends Feather {
       return [
         WingedButton(
           onTap: (_, _) => popover!.togglePopover(),
-          child: WingedIcon(
+          child: FzIcon(
             flutterIcon: Symbols.keyboard_command_key,
           ),
         ),

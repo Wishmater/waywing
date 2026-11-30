@@ -8,8 +8,7 @@ import "package:waywing/core/wing.dart";
 import "package:waywing/modules/notification/notification_config.dart";
 import "package:waywing/modules/notification/notification_service.dart";
 import "package:waywing/modules/notification/notification_widget.dart";
-import "package:waywing/widgets/motion_widgets/motion_align.dart";
-import "package:waywing/widgets/motion_widgets/motion_positioned.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
 
 // TODO 1: Create Notification manager center like the one in swaync. This implies persisting
 // notifications even after they are gone

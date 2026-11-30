@@ -11,7 +11,6 @@ import "package:waywing/services/network_icon/network_icon_service.dart";
 import "package:waywing/widgets/input_region.dart";
 import "package:waywing/widgets/keyboard_focus.dart";
 import "package:waywing/widgets/searchopts/searchopts.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class BitwardenPopover extends StatefulWidget {
   final BitwardenService service;
@@ -206,7 +205,7 @@ class _BitwardenTile extends StatelessWidget {
         final ico = snapshot.hasData ? snapshot.data : null;
         return ListTile(
           leading: ico != null
-              ? WingedIcon(
+              ? FzIcon(
                   directImageData: [RawImageData(ico)],
                 )
               : SizedBox.shrink(),

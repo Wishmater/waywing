@@ -5,17 +5,15 @@ import "package:motor/motor.dart";
 import "package:waywing/core/config.dart";
 import "package:waywing/util/animation_utils.dart";
 import "package:waywing/widgets/better_padding.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/input_region.dart";
-import "package:waywing/widgets/motion_widgets/converters.dart";
-import "package:waywing/widgets/motion_widgets/motion_utils.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
-import "package:waywing/widgets/shapes/shape_clipper.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
 
 class WingedContainer extends StatefulWidget {
   final Motion? motion;
   final bool active;
-  final ValueChanged<AnimationStatus>? onAnimationStatusChanged;
+  final ValueChanged<AnimationStatus?>? onAnimationStatusChanged;
 
   final ShapeBorder? shape;
   final GradientBorderSide? activeBorder;
@@ -161,7 +159,7 @@ class WingedContainerState extends State<WingedContainer> {
 class _WingedContainer extends StatefulWidget {
   final Motion motion;
   final bool active;
-  final ValueChanged<AnimationStatus>? onAnimationStatusChanged;
+  final ValueChanged<AnimationStatus?>? onAnimationStatusChanged;
 
   final ShapeBorder? shape;
 

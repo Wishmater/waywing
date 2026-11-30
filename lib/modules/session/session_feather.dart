@@ -11,7 +11,6 @@ import "package:waywing/core/service_registry.dart";
 import "package:waywing/modules/session/os_info_service.dart";
 import "package:waywing/modules/session/session_service.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class SessionFeather extends Feather {
   late SessionService service;
@@ -68,7 +67,7 @@ class SessionFeather extends Feather {
       return [
         WingedButton(
           onTap: (_, _) => popover!.togglePopover(),
-          child: WingedIcon(
+          child: FzIcon(
             iconNames: [osInfoService.logo ?? "", "distributor-logo-${osInfoService.osId}"],
             textIcon: osInfoService.osIcon,
             flutterIcon: Symbols.power_settings_new,
@@ -114,7 +113,7 @@ class _SessionPopoverState extends State<_SessionPopover> {
           child: Row(
             spacing: 2,
             children: [
-              WingedIcon(
+              FzIcon(
                 flutterIcon: Symbols.lock,
                 iconNames: ["system-lock-screen"],
                 textIcon: "󰌾", // nf-md-lock
@@ -133,7 +132,7 @@ class _SessionPopoverState extends State<_SessionPopover> {
           child: Row(
             spacing: 2,
             children: [
-              WingedIcon(
+              FzIcon(
                 flutterIcon: Symbols.sleep,
                 iconNames: ["system-suspend"],
                 textIcon: "󰒲", // nf-md-sleep
@@ -151,7 +150,7 @@ class _SessionPopoverState extends State<_SessionPopover> {
           child: Row(
             spacing: 2,
             children: [
-              WingedIcon(
+              FzIcon(
                 flutterIcon: Symbols.replay,
                 iconNames: ["system-reboot"],
                 textIcon: "󰑙", // nf-md-replay
@@ -169,7 +168,7 @@ class _SessionPopoverState extends State<_SessionPopover> {
           child: Row(
             spacing: 2,
             children: [
-              WingedIcon(
+              FzIcon(
                 flutterIcon: Symbols.mode_off_on,
                 iconNames: ["system-shutdown"],
                 textIcon: "󰐥", // nf-md-power

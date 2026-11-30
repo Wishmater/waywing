@@ -8,9 +8,8 @@ import "package:waywing/modules/system_tray/service/status_item.dart";
 import "package:waywing/modules/system_tray/service/system_tray_service.dart";
 import "package:waywing/widgets/disposable_builder.dart";
 import "package:waywing/widgets/motion_layout/motion_column.dart";
-import "package:waywing/widgets/motion_widgets/motion_divider.dart";
-import "package:waywing/widgets/motion_widgets/motion_intrinsic_size.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
 import "package:waywing/widgets/winged_widgets/winged_context_menu.dart";
 import "package:xdg_icons/xdg_icons.dart";
@@ -328,7 +327,7 @@ class _SystemTrayMenuIconState extends State<SystemTrayMenuIcon> {
       }
     }
     Widget result;
-    // TODO: 1 migrate to WingedIcon
+    // TODO: 1 migrate to FzIcon
     if (widget.data.isNotEmpty) {
       imageProvider ??= getImageProvider();
       result = SizedBox(

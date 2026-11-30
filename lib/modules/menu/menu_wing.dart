@@ -13,7 +13,7 @@ import "package:waywing/util/derived_value_notifier.dart";
 import "package:waywing/widgets/input_region.dart";
 import "package:waywing/widgets/keyboard_focus.dart";
 import "package:waywing/widgets/searchopts/searchopts.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
 
 import "./byte_line_splitter.dart";

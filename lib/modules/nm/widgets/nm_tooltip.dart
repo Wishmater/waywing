@@ -7,7 +7,6 @@ import "package:waywing/modules/nm/widgets/nm_indicator.dart";
 import "package:waywing/modules/nm/service/nm_service.dart";
 import "package:waywing/util/human_readable_bytes.dart";
 import "package:waywing/widgets/winged_widgets/icon_indicator.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class NetworkManagerTooltip extends StatelessWidget {
   final NetworkManagerConfig config;
@@ -134,7 +133,7 @@ class ThroughputTotalWidget extends StatelessWidget {
               padding: padding,
               layout: layout,
               text: readableBytes,
-              icon: WingedIcon(
+              icon: FzIcon(
                 flutterIcon: Symbols.swap_vertical_circle,
                 // TODO: 3 ICONS set a linux icon for this
                 textIcon: "󰿣", // nf-md-swap_vertical_circle
@@ -180,7 +179,7 @@ class TxTotalWidget extends StatelessWidget {
           padding: padding,
           layout: layout,
           text: readableBytes,
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: Symbols.arrow_circle_up,
             // TODO: 3 ICONS set a linux icon for this
             textIcon: "󰳡", // nf-md-arrow_up_circle
@@ -224,7 +223,7 @@ class RxTotalWidget extends StatelessWidget {
           padding: padding,
           layout: layout,
           text: readableBytes,
-          icon: WingedIcon(
+          icon: FzIcon(
             flutterIcon: Symbols.arrow_circle_down,
             // TODO: 3 ICONS set a linux icon for this
             textIcon: "󰳛", // nf-md-arrow_down_circle

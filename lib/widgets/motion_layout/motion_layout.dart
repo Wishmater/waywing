@@ -4,7 +4,7 @@ import "package:dartx/dartx.dart";
 import "package:flutter/widgets.dart";
 import "package:motor/motor.dart";
 import "package:waywing/util/animation_utils.dart";
-import "package:waywing/util/state_positioning.dart";
+import "package:fz_state_positioning/fz_state_positioning.dart";
 
 typedef ItemBuilder<T> = Widget Function(BuildContext context, T data);
 typedef ItemTransitionBuilder<T> =

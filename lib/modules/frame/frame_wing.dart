@@ -5,8 +5,8 @@ import "package:flutter/material.dart";
 import "package:waywing/core/config.dart";
 import "package:waywing/core/feather_registry.dart";
 import "package:waywing/core/wing.dart";
-import "package:waywing/widgets/motion_widgets/motion_positioned.dart";
-import "package:waywing/widgets/shapes/external_rounded_corners_shape.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
+import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
 
 part "frame_wing.config.dart";

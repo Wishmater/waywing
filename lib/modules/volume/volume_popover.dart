@@ -8,7 +8,6 @@ import "package:waywing/modules/volume/volume_service.dart";
 import "package:waywing/modules/volume/volume_tooltip.dart";
 import "package:waywing/widgets/motion_layout/motion_column.dart";
 import "package:waywing/widgets/opacity_gradient.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class VolumePopover extends StatelessWidget {
   final VolumeConfig config;
@@ -387,7 +386,7 @@ class PopoverVolumeSlider<T extends VolumeInterface> extends StatelessWidget {
                 if (!showIcon || iconName == null) {
                   return SizedBox.square(dimension: TextIcon.getIconEffectiveSize(context));
                 }
-                return WingedIcon(
+                return FzIcon(
                   iconNames: [iconName],
                   notFoundBuilder: (context) => IconSpacer(),
                 );

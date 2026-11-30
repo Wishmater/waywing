@@ -11,7 +11,6 @@ import "package:waywing/modules/bitwarden/bitwarden_service.dart";
 import "package:waywing/services/network_icon/network_icon_service.dart";
 import "package:waywing/util/derived_value_notifier.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
 
 class BitwardenLauncherFeather extends Feather {
@@ -58,7 +57,7 @@ class BitwardenLauncherFeather extends Feather {
       return [
         WingedButton(
           onTap: (_, _) => popover!.togglePopover(),
-          child: WingedIcon(
+          child: FzIcon(
             // iconNames: [],
             // textIcon: "",
             flutterIcon: Symbols.apps,

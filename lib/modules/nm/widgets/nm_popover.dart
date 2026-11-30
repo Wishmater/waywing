@@ -10,11 +10,10 @@ import "package:waywing/modules/nm/service/nm_service.dart";
 import "package:waywing/util/animation_utils.dart";
 import "package:waywing/widgets/keyboard_focus.dart";
 import "package:waywing/widgets/motion_layout/motion_column.dart";
-import "package:waywing/widgets/motion_widgets/motion_container.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "package:waywing/widgets/opacity_gradient.dart";
 import "package:waywing/widgets/simple_shadow.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
-import "package:waywing/widgets/winged_widgets/winged_icon.dart";
 
 class NetworkManagerPopover extends StatefulWidget {
   final NetworkManagerConfig config;
@@ -77,7 +76,7 @@ class _NetworkManagerPopoverState extends State<NetworkManagerPopover> {
                         },
                         onTap: (_, _) => requestScan(),
                         initialFuture: initialRefreshFuture,
-                        child: WingedIcon(
+                        child: FzIcon(
                           flutterIcon: Symbols.refresh,
                           iconNames: ["view-refresh"],
                           textIcon: "󰑐", // nf-md-refresh
@@ -377,7 +376,7 @@ class _APWidgetState extends State<APWidget> {
                           if (widget.ap.isSecured)
                             Padding(
                               padding: const EdgeInsets.only(left: 4),
-                              child: WingedIcon(
+                              child: FzIcon(
                                 flutterIcon: Symbols.lock,
                                 iconNames: ["system-lock-screen"],
                                 textIcon: "󰌾", // nf-md-lock

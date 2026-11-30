@@ -481,7 +481,12 @@ class NMServiceWifiDevice extends NMServiceDevice {
     return ConnectResponse.success;
   }
 
-  Future<ConnectResponse> _createConnection(NMServiceAccessPoint ap, String? userPassword, bool? autoconnect, String? band) async {
+  Future<ConnectResponse> _createConnection(
+    NMServiceAccessPoint ap,
+    String? userPassword,
+    bool? autoconnect,
+    String? band,
+  ) async {
     assert(ap._accessPoint.rsnFlags.isEmpty || userPassword != null);
     _logger.trace(
       "Creating and activating connection: ${_device.interface} ${utf8.decode(ap._accessPoint.ssid)}",
@@ -505,9 +510,11 @@ class NMServiceWifiDevice extends NMServiceDevice {
     final connAndSettings = await _searchForConnection(_device, ap._accessPoint);
     if (connAndSettings != null) {
       final settings = connAndSettings.$2;
+      // print("WIFI BAND 1: ${settings["802-11-wireless"]?["band"]}");
       if (band != null) {
         settings["802-11-wireless"]?["band"] = DBusString(band);
       }
+      // print("WIFI BAND 2: ${settings["802-11-wireless"]?["band"]} -> $band");
       // activate exisiting connection
       return _activateConnection(connAndSettings.$1, connAndSettings.$2, ap, userPassword);
     } else {

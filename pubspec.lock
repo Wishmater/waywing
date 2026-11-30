@@ -25,6 +25,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.11"
+  archive:
+    dependency: "direct overridden"
+    description:
+      name: archive
+      sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.7.1"
   args:
     dependency: "direct main"
     description:
@@ -539,6 +547,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.0"
+  fz_animated_widgets:
+    dependency: "direct main"
+    description:
+      path: "/home/ross/mpg/from_zero_ui/packages/fz_animated_widgets"
+      relative: false
+    source: path
+    version: "0.1.0"
   fz_bitsdojo_window:
     dependency: transitive
     description:
@@ -550,6 +565,13 @@ packages:
     dependency: "direct main"
     description:
       path: "/home/ross/mpg/from_zero_ui/packages/fz_icons"
+      relative: false
+    source: path
+    version: "0.1.0"
+  fz_motion_widgets:
+    dependency: "direct main"
+    description:
+      path: "/home/ross/mpg/from_zero_ui/packages/fz_motion_widgets"
       relative: false
     source: path
     version: "0.1.0"
@@ -572,6 +594,20 @@ packages:
     description:
       path: "../../../mpg/from_zero_ui/packages/fz_scrollbar"
       relative: true
+    source: path
+    version: "0.1.0"
+  fz_shapes:
+    dependency: "direct main"
+    description:
+      path: "/home/ross/mpg/from_zero_ui/packages/fz_shapes"
+      relative: false
+    source: path
+    version: "0.1.0"
+  fz_state_positioning:
+    dependency: "direct main"
+    description:
+      path: "/home/ross/mpg/from_zero_ui/packages/fz_state_positioning"
+      relative: false
     source: path
     version: "0.1.0"
   fz_tooltip:
@@ -1056,6 +1092,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.1"
+  posix:
+    dependency: transitive
+    description:
+      name: posix
+      sha256: "613646d076944f3acc125830af935b48d4b8a57a388691547bbfd25b434f4d63"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.5.4"
   process:
     dependency: transitive
     description:

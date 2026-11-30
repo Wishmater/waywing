@@ -134,6 +134,16 @@ dependencies:
   http_cache_core: ^1.1.3
   boxy: ^2.2.2
 
+  # from_zero_ui packages
+  fz_animated_widgets:
+    path: /home/ross/mpg/from_zero_ui/packages/fz_animated_widgets
+  fz_motion_widgets:
+    path: /home/ross/mpg/from_zero_ui/packages/fz_motion_widgets
+  fz_shapes:
+    path: /home/ross/mpg/from_zero_ui/packages/fz_shapes
+  fz_state_positioning:
+    path: /home/ross/mpg/from_zero_ui/packages/fz_state_positioning
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -146,6 +156,7 @@ flutter:
   uses-material-design: true
 
 dependency_overrides:
+  archive: ^4.0.7
   intl: ^0.20.2
   meta: ^1.16.0
   # config:

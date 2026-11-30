@@ -4,6 +4,15 @@
 
 let
   build = import ./build.nix { inherit pkgs; };
+  pubspecLock = pkgs.lib.importJSON ./../pubspec.lock.json;
+  gitHashes = pkgs.lib.importJSON ./../pubspecGitHashes.json;
+  nucleoDartSrc = pkgs.fetchFromGitHub {
+    owner = "ross96D";
+    repo = "nucleo.dart";
+    rev = pubspecLock.packages.nucleo_dart.description."resolved-ref";
+    sha256 = gitHashes.nucleo_dart;
+  };
+  nucleoRust = import "${nucleoDartSrc}/nix/build.nix" { inherit pkgs; };
 
 in
 pkgs.mkShell {
@@ -47,6 +56,7 @@ pkgs.mkShell {
 
   shellHook = ''
     export LD_LIBRARY_PATH=build/linux/x64/debug/bundle/lib:${pkgs.pulseaudio.out}/lib
+    export NIX_NUCLEO_PRECOMPILED_SO_PATH=${nucleoRust}/lib/libnucleo_dart.so
   '';
 
 }

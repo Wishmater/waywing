@@ -1,11 +1,14 @@
 .{
-    .name = .filo_wayland_host,
+    .name = .waywing_wayland,
     .version = "0.0.0",
-    .fingerprint = 0x7b721435389b530c,
+    .fingerprint = 0xf1bd8d4013165812,
     .minimum_zig_version = "0.17.0",
-    .dependencies = .{ .filo = .{
-        .path = "../../../my/fembed/filo"
-    } },
+    .dependencies = .{
+        .filo = .{
+            .url = "git+https://github.com/ross96d/filo?ref=master#550d13f4c8cd9ef332c634050e6f319138d6f959",
+            .hash = "filo_repository-0.0.0-hhFg5F5WVQAoBfAY0X5FWztndS84JBuGxAfL63BCn3XP",
+        },
+    },
     .paths = .{
         "build.zig",
         "build.zig.zon",

@@ -15,7 +15,7 @@ let
 
   waywingctl = import ./waywingctl.nix {
     inherit pkgs;
-    version = "0.0.20";
+  version = "0.0.20";
   };
 
   runtimeLibraryPath = pkgs.lib.makeLibraryPath [ pkgs.pulseaudio pkgs.vulkan-loader ];

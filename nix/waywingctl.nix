@@ -9,7 +9,7 @@ pkgs.stdenvNoCC.mkDerivation {
 
   src = ../tools/waywingctl;
 
-  nativeBuildInputs = [ pkgs.zig ];
+  nativeBuildInputs = [ pkgs.zigPackages."0.17" ];
 
   strictDeps = true;
   dontConfigure = true;

@@ -31,7 +31,7 @@ flutter.buildFlutterApplication {
   nativeBuildInputs = with pkgs; [
     autoPatchelfHook
     makeWrapper
-    zig
+    zigPackages."0.17"
 
     # required by the GTK plugins and by the GStreamer-backed audio plugin
     gtk-layer-shell

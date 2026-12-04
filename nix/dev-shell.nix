@@ -32,6 +32,7 @@ pkgs.mkShell {
   buildInputs = with pkgs; [
     jq
     yq
+    go-task
 
     flutter.wrapped
     waywingctl

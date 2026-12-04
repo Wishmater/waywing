@@ -25,10 +25,10 @@
         "${engineRevision}"
     ],
     "install": [
-        "/bin/true"
+        "true"
     ],
     "uninstall": [
-        "/bin/true"
+        "true"
     ],
     "runDebug": [
         "build/wayland/${arch}/debug/bundle/${appName}"

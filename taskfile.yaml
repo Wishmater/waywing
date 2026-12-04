@@ -1,16 +1,26 @@
 version: "3"
 
 tasks:
+  register-device:
+    cmds:
+      - XDG_CONFIG_HOME="$PWD/.flutter" flutter config --enable-linux-desktop --enable-native-assets --enable-custom-devices
+      - XDG_CONFIG_HOME="$PWD/.flutter" dart wayland/tool/wayland.dart register-device
+
   frun:
     cmds:
       - FILO_DART_ENTRYPOINT_ARGS=--config=./config puro flutter run -d filo_wayland --pid-file /tmp/flutter.pid {{.CLI_ARGS}}
 
   run:
+    preconditions:
+      - sh: jq -e '.["custom-devices"][] | select(.id == "filo_wayland")' .flutter/custom_devices.json >/dev/null
+        msg: "filo_wayland is not registered in .flutter/custom_devices.json. Run 'task register-device' first."
     cmds:
-      - flutter run --pid-file /tmp/flutter.pid {{.CLI_ARGS}} --dart-entrypoint-args "--config=./config"
+      - XDG_CONFIG_HOME="$PWD/.flutter" FILO_DART_ENTRYPOINT_ARGS=--config=./config flutter run -d filo_wayland --pid-file /tmp/flutter.pid {{.CLI_ARGS}}
+
   gen:
     cmds:
       - flutter pub run build_runner build
+
   build:
     cmds:
       - flutter build linux --release --extra-gen-snapshot-options=--no-strip

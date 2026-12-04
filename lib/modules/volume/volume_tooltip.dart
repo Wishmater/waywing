@@ -171,7 +171,7 @@ class VolumeSlider extends StatelessWidget {
                     ),
                   ],
                 ),
-                VolumeScrollWhellListener(
+                VolumeScrollWheelListener(
                   config: config,
                   model: model,
                   service: service,

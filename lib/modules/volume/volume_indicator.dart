@@ -1,5 +1,4 @@
 import "package:flutter/foundation.dart";
-import "package:flutter/gestures.dart";
 import "package:flutter/material.dart";
 import "package:flutter_mdi_icons/flutter_mdi_icons.dart";
 import "package:fz_icons/fz_icons.dart";
@@ -7,6 +6,7 @@ import "package:waywing/core/config.dart";
 import "package:waywing/modules/volume/volume_config.dart";
 import "package:waywing/modules/volume/volume_service.dart";
 import "package:fz_motion_widgets/fz_motion_widgets.dart";
+import "package:waywing/widgets/scroll_wheel_listener.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover.dart";
 
@@ -298,7 +298,7 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
               child: result,
             );
             if (defaultOutput != null) {
-              button = VolumeScrollWhellListener(
+              button = VolumeScrollWheelListener(
                 model: defaultOutput,
                 config: widget.config,
                 service: widget.service,
@@ -313,13 +313,13 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
   }
 }
 
-class VolumeScrollWhellListener extends StatelessWidget {
+class VolumeScrollWheelListener extends StatelessWidget {
   final VolumeService service;
   final VolumeInterface model;
   final VolumeConfig config;
   final Widget child;
 
-  const VolumeScrollWhellListener({
+  const VolumeScrollWheelListener({
     required this.service,
     required this.model,
     required this.config,
@@ -329,18 +329,16 @@ class VolumeScrollWhellListener extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Listener(
-      child: child,
-      onPointerSignal: (pointerSignal) {
-        if (pointerSignal is PointerScrollEvent) {
-          final step = config.volumeStep ?? service.config.volumeStep;
-          if (pointerSignal.scrollDelta.dy > 0) {
-            model.decreaseVolume(step / 100);
-          } else {
-            model.increaseVolume(step / 100, max: (config.maxVolume ?? service.config.maxVolume) / 100);
-          }
+    return ScrollWheelListener(
+      onScroll: (delta) {
+        final step = config.volumeStep ?? service.config.volumeStep;
+        if (delta > 0) {
+          model.decreaseVolume(step / 100);
+        } else {
+          model.increaseVolume(step / 100, max: (config.maxVolume ?? service.config.maxVolume) / 100);
         }
       },
+      child: child,
     );
   }
 }

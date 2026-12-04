@@ -212,7 +212,7 @@ return $default(_that.entries,_that.actions,_that.id);case _:
 
 
 class _DesktopEntry extends DesktopEntry {
-  const _DesktopEntry({required final  Map<String, Entry> entries, final  Map<String, Map<String, Entry>> actions = const {}, this.id = null}): _entries = entries,_actions = actions,super._();
+  const _DesktopEntry({required Map<String, Entry> entries, Map<String, Map<String, Entry>> actions = const {}, this.id = null}): _entries = entries,_actions = actions,super._();
   
 
 /// Entries from `[Desktop Entry]`.

@@ -1,23 +1,26 @@
 {
-  pkgs ? import <nixpkgs>,
+  pkgs ? import <nixpkgs> { },
 }:
 
 let
-  pubspecLock = pkgs.lib.importJSON ./../pubspec.lock.json;
-  gitHashes = pkgs.lib.importJSON ./../pubspecGitHashes.json;
+  common = import ./common.nix { inherit pkgs; };
+  inherit (common)
+    pubspecLock
+    gitHashes
+    flutter
+    engines
+    waylandDeps
+    nucleoRust
+    ;
 
-  nucleoDartSrc = pkgs.fetchFromGitHub {
-    owner = "ross96D";
-    repo = "nucleo.dart";
-    rev = pubspecLock.packages.nucleo_dart.description."resolved-ref";
-    sha256 = gitHashes.nucleo_dart;
+  waywingctl = import ./waywingctl.nix {
+    inherit pkgs;
+    version = "0.0.20";
   };
 
-  nucleoRust = import "${nucleoDartSrc}/nix/build.nix" { inherit pkgs; };
-
+  runtimeLibraryPath = pkgs.lib.makeLibraryPath [ pkgs.pulseaudio pkgs.vulkan-loader ];
 in
-pkgs.flutter.buildFlutterApplication {
-
+flutter.buildFlutterApplication {
   pname = "waywing";
   version = "0.0.20";
 
@@ -26,11 +29,12 @@ pkgs.flutter.buildFlutterApplication {
   inherit pubspecLock gitHashes;
 
   nativeBuildInputs = with pkgs; [
+    autoPatchelfHook
+    makeWrapper
+    zig
 
-    # required by gtk-layer-shell
+    # required by the GTK plugins and by the GStreamer-backed audio plugin
     gtk-layer-shell
-
-    # required by audioplayers
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-good
@@ -38,29 +42,76 @@ pkgs.flutter.buildFlutterApplication {
     libunwind
     elfutils
     orc
-
-    # required by waywingcli
-    zig
-
   ];
+
+  buildInputs = with pkgs; [
+    wayland
+    libxkbcommon
+    vulkan-loader
+    pulseaudio
+  ];
+
+  # Keep the exported waywing_* and filo_window_* symbols.
+  dontStrip = true;
+  # Flutter/filo dlopen native libraries from the bundle's lib directory.
+  autoPatchelfFlags = [ "--preserve-origin" ];
 
   preBuild = ''
     export NIX_NUCLEO_PRECOMPILED_SO_PATH=${nucleoRust}/lib/libnucleo_dart.so
+    export FILO_ENGINE_LIB_RELEASE=${engines.release}/lib/libflutter_engine.so
+    export FILO_ICU_DATA=${engines.common}/icudtl.dat
+    export ZIG_GLOBAL_CACHE_DIR="$TMPDIR/zig-global-cache"
+    mkdir -p "$ZIG_GLOBAL_CACHE_DIR"
+
+    rm -rf wayland/zig-pkg
+    mkdir -p wayland/zig-pkg
+    cp -r ${waylandDeps}/* wayland/zig-pkg/
+
+    # Zig uses both the project-local zig-pkg directory and the global
+    # package cache, depending on how the dependency graph is loaded.
+    mkdir -p "$ZIG_GLOBAL_CACHE_DIR/p"
+    cp -r ${waylandDeps}/* "$ZIG_GLOBAL_CACHE_DIR/p/"
   '';
 
-  # we have to do the zig stuff in postBuild and postInstall so they don't override
-  # default buildFlutterApplication phases
-  postBuild = ''
-    (cd tools/waywingctl && zig build -Doptimize=ReleaseSmall)
+  buildPhase = ''
+    runHook preBuild
+
+    dart wayland/tool/wayland.dart build-release --optimize fast
+
+    runHook postBuild
+  '';
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p "$out/bin" "$out/app" "$debug"
+    cp -r build/wayland/x64/release/bundle "$out/app/waywing"
+
+    install -Dm755 ${waywingctl}/bin/waywingctl "$out/bin/waywingctl"
+    install -Dm644 wayland/waywing.desktop "$out/share/applications/waywing.desktop"
+
+    runHook postInstall
   '';
 
   postInstall = ''
-    mv tools/waywingctl/zig-out/bin/waywingctl $out/bin/waywingctl
-    # add runtime environment variables to waywing
-    wrapProgram "$out/bin/waywing" \
-      --set LD_LIBRARY_PATH $out/app/waywing/lib:${pkgs.pulseaudio.out}/lib
+    # The real host must stay in the bundle: it resolves the engine, ICU data
+    # and assets relative to its own directory.
+    cat >"$out/bin/waywing" <<'EOF'
+#!@shell@
+export LD_LIBRARY_PATH="@runtimeLibraryPath@''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "@out@/app/waywing/waywing" "$@"
+EOF
+    substituteInPlace "$out/bin/waywing" \
+      --replace-fail "@shell@" "${pkgs.runtimeShell}" \
+      --replace-fail "@runtimeLibraryPath@" "${runtimeLibraryPath}" \
+      --replace-fail "@out@" "$out"
+    chmod +x "$out/bin/waywing"
   '';
 
-  # # env variables accessible to the built app at runtime, this doesn't seem to work...
-  # runtimeEnvironment = { LD_LIBRARY_PATH = "${pkgs.pulseaudio.out}/lib"; };
+  meta = {
+    description = "A Wayland desktop shell made with Flutter";
+    homepage = "https://github.com/Wishmater/waywing";
+    mainProgram = "waywing";
+    platforms = [ "x86_64-linux" ];
+  };
 }

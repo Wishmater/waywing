@@ -217,7 +217,7 @@ return $default(_that.desktopEntry,_that.entries,_that.actions);case _:
 
 
 class _LocalizedDesktopEntry extends LocalizedDesktopEntry {
-  const _LocalizedDesktopEntry({required this.desktopEntry, required final  Map<String, String> entries, final  Map<String, Map<String, String>> actions = const {}}): _entries = entries,_actions = actions,super._();
+  const _LocalizedDesktopEntry({required this.desktopEntry, required Map<String, String> entries, Map<String, Map<String, String>> actions = const {}}): _entries = entries,_actions = actions,super._();
   
 
 @override final  DesktopEntry desktopEntry;

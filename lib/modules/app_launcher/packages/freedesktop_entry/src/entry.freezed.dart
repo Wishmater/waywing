@@ -208,7 +208,7 @@ return $default(_that.name,_that.value,_that.localizedValues);case _:
 
 
 class _Entry extends Entry {
-   _Entry({required this.name, required this.value, required final  Map<Locale, String> localizedValues}): _localizedValues = localizedValues,super._();
+   _Entry({required this.name, required this.value, required Map<Locale, String> localizedValues}): _localizedValues = localizedValues,super._();
   
 
 @override final  String name;

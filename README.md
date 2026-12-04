@@ -1,5 +1,26 @@
 # WayWing
 
+## Nix
+
+The default package builds the filo Wayland host:
+
+```sh
+nix build .#default
+```
+
+`nix build .#gtk` builds the same source with the GTK runner. It is
+compile-only: the Dart entrypoint installs the filo windowing backend, so the
+GTK bundle will not run.
+
+`nix develop` provides Flutter 3.47.7, Zig 0.17.1, the filo engine/ICU data and
+the precompiled nucleo library. To use the flake from a NixOS configuration:
+
+```nix
+inputs.waywing.url = "github:Wishmater/waywing/windowing";
+# ...
+environment.systemPackages = [ inputs.waywing.packages.${pkgs.system}.default ];
+```
+
 # Developing
 
 ## Using custom "Winged" flutter widgets

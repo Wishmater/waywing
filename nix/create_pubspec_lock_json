@@ -23,8 +23,13 @@ OUTPUT_JSON="pubspec.lock.json"
 HASHES_JSON="pubspecGitHashes.json"
 TEMP_JSON="temp.json"
 
-# Convert pubspec.lock to JSON without modifying the original
-yq . "$PUBSPEC_LOCK" -o json >"$OUTPUT_JSON"
+# Convert pubspec.lock to JSON without modifying the original.
+# Support both mikefarah/yq (v4) and kislyuk/yq (v3, a jq wrapper).
+if yq --version 2>&1 | grep -q "mikefarah"; then
+  yq -o=json . "$PUBSPEC_LOCK" >"$OUTPUT_JSON"
+else
+  yq . "$PUBSPEC_LOCK" >"$OUTPUT_JSON"
+fi
 
 # Function to compute sha256 for a git repo at a specific commit using nix-prefetch-url
 compute_sha256() {

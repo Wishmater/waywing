@@ -5,14 +5,17 @@ publish_to: "none"
 version: 0.0.20
 
 environment:
-  sdk: ^3.10.0
+  sdk: ^3.13.5
 
 dependencies:
   flutter:
     sdk: flutter
 
   filo_windowing:
-    path: ../../my/fembed/packages/filo_windowing
+    git:
+      url: https://github.com/ross96D/filo
+      ref: 550d13f4c8cd9ef332c634050e6f319138d6f959
+      path: packages/filo_windowing
 
   # Configuration parser
   config:
@@ -72,7 +75,10 @@ dependencies:
   flex_seed_scheme: ^3.5.1
   # icons
   fz_icons:
-    path: /home/ross/mpg/from_zero_ui/packages/fz_icons
+    git:
+      url: https://github.com/FromZeroDev/from_zero_ui
+      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      path: packages/fz_icons
   flutter_mdi_icons: ^0.1.5 # Material Community Icons
   lucide_icons_flutter: ^3.1.0 # Lucide Icons, for some spice (mostly unused)
 
@@ -136,13 +142,25 @@ dependencies:
 
   # from_zero_ui packages
   fz_animated_widgets:
-    path: /home/ross/mpg/from_zero_ui/packages/fz_animated_widgets
+    git:
+      url: https://github.com/FromZeroDev/from_zero_ui
+      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      path: packages/fz_animated_widgets
   fz_motion_widgets:
-    path: /home/ross/mpg/from_zero_ui/packages/fz_motion_widgets
+    git:
+      url: https://github.com/FromZeroDev/from_zero_ui
+      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      path: packages/fz_motion_widgets
   fz_shapes:
-    path: /home/ross/mpg/from_zero_ui/packages/fz_shapes
+    git:
+      url: https://github.com/FromZeroDev/from_zero_ui
+      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      path: packages/fz_shapes
   fz_state_positioning:
-    path: /home/ross/mpg/from_zero_ui/packages/fz_state_positioning
+    git:
+      url: https://github.com/FromZeroDev/from_zero_ui
+      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      path: packages/fz_state_positioning
 
 dev_dependencies:
   flutter_test:

@@ -559,10 +559,13 @@
     "filo_windowing": {
       "dependency": "direct main",
       "description": {
-        "path": "../../my/fembed/packages/filo_windowing",
-        "relative": true
+        "path": "packages/filo_windowing",
+        "ref": "550d13f4c8cd9ef332c634050e6f319138d6f959",
+        "resolved-ref": "550d13f4c8cd9ef332c634050e6f319138d6f959",
+        "url": "https://github.com/ross96D/filo",
+        "sha256": "sha256-ugaY3wrL9hg4SYzQUfvktM3Z8rSVKlLldZd+LWRgwc8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fixnum": {
@@ -688,91 +691,121 @@
     "fz_animated_widgets": {
       "dependency": "direct main",
       "description": {
-        "path": "/home/ross/mpg/from_zero_ui/packages/fz_animated_widgets",
-        "relative": false
+        "path": "packages/fz_animated_widgets",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_bitsdojo_window": {
       "dependency": "transitive",
       "description": {
-        "path": "../../../mpg/from_zero_ui/packages/fz_bitsdojo_window",
-        "relative": true
+        "path": "packages/fz_bitsdojo_window",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_icons": {
       "dependency": "direct main",
       "description": {
-        "path": "/home/ross/mpg/from_zero_ui/packages/fz_icons",
-        "relative": false
+        "path": "packages/fz_icons",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_motion_widgets": {
       "dependency": "direct main",
       "description": {
-        "path": "/home/ross/mpg/from_zero_ui/packages/fz_motion_widgets",
-        "relative": false
+        "path": "packages/fz_motion_widgets",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_opacity_gradient": {
       "dependency": "transitive",
       "description": {
-        "path": "../../../mpg/from_zero_ui/packages/fz_opacity_gradient",
-        "relative": true
+        "path": "packages/fz_opacity_gradient",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_platform": {
       "dependency": "transitive",
       "description": {
-        "path": "../../../mpg/from_zero_ui/packages/fz_platform",
-        "relative": true
+        "path": "packages/fz_platform",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_scrollbar": {
       "dependency": "transitive",
       "description": {
-        "path": "../../../mpg/from_zero_ui/packages/fz_scrollbar",
-        "relative": true
+        "path": "packages/fz_scrollbar",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_shapes": {
       "dependency": "direct main",
       "description": {
-        "path": "/home/ross/mpg/from_zero_ui/packages/fz_shapes",
-        "relative": false
+        "path": "packages/fz_shapes",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_state_positioning": {
       "dependency": "direct main",
       "description": {
-        "path": "/home/ross/mpg/from_zero_ui/packages/fz_state_positioning",
-        "relative": false
+        "path": "packages/fz_state_positioning",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "fz_tooltip": {
       "dependency": "transitive",
       "description": {
-        "path": "../../../mpg/from_zero_ui/packages/fz_tooltip",
-        "relative": true
+        "path": "packages/fz_tooltip",
+        "ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "resolved-ref": "f236f5a96ab462c578431c0dacbb57a13155cdb7",
+        "url": "https://github.com/FromZeroDev/from_zero_ui",
+        "sha256": "sha256-kpqQUGsEIRWl5P+S+tE68XW/r39UsRHcfPD4cv2Gpr8="
       },
-      "source": "path",
+      "source": "git",
       "version": "0.1.0"
     },
     "glob": {

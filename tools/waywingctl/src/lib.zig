@@ -5,15 +5,28 @@ pub fn testFn(p: []const u8) void {
 }
 
 pub const WaywingClient = struct {
+    io: std.Io,
     buffer: []u8,
-    writer: std.net.Stream.Writer,
-    reader: std.net.Stream.Reader,
+    stream: std.Io.net.Stream,
+    writer: std.Io.net.Stream.Writer,
+    reader: std.Io.net.Stream.Reader,
 
-    pub fn connect(path: []const u8, buffer: []u8) !WaywingClient {
-        const stream = try std.net.connectUnixSocket(path);
-        const reader = stream.reader(buffer);
-        const writer = stream.writer(buffer);
-        return .{ .buffer = buffer, .reader = reader, .writer = writer };
+    pub fn connect(io: std.Io, path: []const u8, buffer: []u8) !WaywingClient {
+        var address = try std.Io.net.UnixAddress.init(path);
+        const stream = try address.connect(io);
+        const reader = stream.reader(io, buffer);
+        const writer = stream.writer(io, buffer);
+        return .{
+            .io = io,
+            .buffer = buffer,
+            .stream = stream,
+            .reader = reader,
+            .writer = writer,
+        };
+    }
+
+    pub fn deinit(self: *WaywingClient) void {
+        self.stream.close(self.io);
     }
 
     pub fn list(self: *WaywingClient, gpa: std.mem.Allocator) !Response {
@@ -24,7 +37,7 @@ pub const WaywingClient = struct {
         return response;
     }
 
-    pub fn sendCmd(self: *WaywingClient, gpa: std.mem.Allocator, cmd: []const u8, body: ?*std.fs.File.Reader) !Response {
+    pub fn sendCmd(self: *WaywingClient, gpa: std.mem.Allocator, cmd: []const u8, body: ?*std.Io.File.Reader) !Response {
         try self.writePath(cmd);
         if (body != null) {
             try self.writeHeader("Transfer-Encoding", "zero-ended");
@@ -65,7 +78,7 @@ pub const WaywingClient = struct {
         var statusBuff: [255]u8 = undefined;
         var statusWriter = std.Io.Writer.fixed(&statusBuff);
 
-        const n = self.reader.interface().streamDelimiter(&statusWriter, '\n') catch |err| {
+        const n = self.reader.interface.streamDelimiter(&statusWriter, '\n') catch |err| {
             switch (err) {
                 error.ReadFailed => @panic("read response ReadFailed unreachable"),
                 error.WriteFailed => @panic("bad status response from server. 255 bytes buffer fill"),
@@ -78,12 +91,12 @@ pub const WaywingClient = struct {
                 inline else => |e| @panic("invalid status response " ++ @errorName(e)),
             }
         };
-        _ = self.reader.interface().discard(std.Io.Limit.limited(1)) catch unreachable;
+        _ = self.reader.interface.discard(std.Io.Limit.limited(1)) catch unreachable;
 
         var lineWriter = std.Io.Writer.Allocating.init(gpa);
         defer lineWriter.deinit();
         while (true) {
-            const data = self.reader.interface().takeDelimiterInclusive('\n') catch break;
+            const data = self.reader.interface.takeDelimiterInclusive('\n') catch break;
             _ = lineWriter.writer.write(data) catch unreachable;
         }
         var bodyList = lineWriter.toArrayList();

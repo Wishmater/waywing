@@ -143,165 +143,169 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
                       );
                     }
                   }
-                  return VolumeScrollWhellListener(
-                    model: defaultOutput,
-                    config: widget.config,
-                    service: widget.service,
-                    child: ValueListenableBuilder(
-                      valueListenable: defaultOutput.volume,
-                      builder: (context, volume, child) {
-                        Widget icon;
-                        Color volTrackColor = Theme.of(context).dividerTheme.color ?? Theme.of(context).dividerColor;
-                        Color volValueColor = Theme.of(context).colorScheme.primary;
-                        if (volume == 0) {
-                          volTrackColor = Color.alphaBlend(Colors.black26, Theme.of(context).dividerTheme.color!);
-                        } else if (volume == 1) {
-                          volValueColor = Theme.of(context).colorScheme.secondary;
-                        }
-                        // TODO: 2 add animation to icon change
-                        if (widget.type == VolumeIndicatorType.input) {
-                          // TODO: 2 find better icons for mic low/med/high volume (or implement a better continuous clipper (similar to wifi) that works for both)
-                          icon = FzIcon(
-                            flutterIcon: Symbols.mic,
-                            iconNames: ["audio-input-microphone-high", "audio-input-microphone"],
-                            textIcon: "", // nf-fa-microphone_lines
-                          );
-                        } else {
-                          if (volume == 0) {
-                            icon = FzIcon(
-                              flutterIcon: Symbols.volume_mute,
-                              iconNames: ["audio-volume-low"],
-                              textIcon: "󰕿", // nf-md-volume_low
-                              flutterBuilder: (context) => FractionalTranslation(
-                                translation: Offset(-0.08, 0),
-                                child: SymbolIcon(Mdi.volumeLow),
-                              ),
-                            );
-                          } else if (volume <= 0.5) {
-                            icon = FzIcon(
-                              flutterIcon: Symbols.volume_down,
-                              iconNames: ["audio-volume-medium"],
-                              textIcon: "󰖀", // nf-md-volume_medium
-                            );
-                          } else {
-                            icon = FzIcon(
-                              flutterIcon: Symbols.volume_up,
-                              iconNames: ["audio-volume-high"],
-                              textIcon: "󰕾", // nf-md-volume_high
-                              flutterBuilder: (context) => FractionalTranslation(
-                                translation: Offset(0.08, 0),
-                                child: SymbolIcon(Symbols.volume_up),
-                              ),
-                            );
-                          }
-                        }
-
-                        final volBarSize = TextIcon.getIconEffectiveSize(context) * 0.15;
-                        Widget result = IntrinsicHeight(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              FractionallySizedBox(
-                                // this breaks hard when changing icon size in config and i'm too tired to find out why
-                                key: ValueKey(volBarSize),
-                                heightFactor: 0.9,
-                                child: MotionContainer(
-                                  clipBehavior: Clip.antiAliasWithSaveLayer,
-                                  motion: mainConfig.motions.expressive.spatial.normal,
-                                  width: volBarSize,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.all(Radius.circular(volBarSize / 2)),
-                                  ),
-                                  child: Stack(
-                                    alignment: Alignment.bottomCenter,
-                                    children: [
-                                      Positioned.fill(
-                                        child: MotionFractionallySizedBox(
-                                          motion: mainConfig.motions.expressive.spatial.normal,
-                                          heightFactor: volume <= 1 ? 0 : (volume - 1) / volume,
-                                          alignment: Alignment.topCenter,
-                                          child: MotionContainer(
-                                            motion: mainConfig.motions.expressive.spatial.normal,
-                                            width: volBarSize,
-                                            color: Theme.of(context).colorScheme.error,
-                                          ),
-                                        ),
-                                      ),
-                                      MotionFractionallySizedBox(
-                                        motion: mainConfig.motions.expressive.spatial.normal,
-                                        heightFactor: volume <= 1 ? 1 : 1 / volume,
-                                        alignment: Alignment.bottomCenter,
-                                        child: Stack(
-                                          alignment: Alignment.bottomCenter,
-                                          children: [
-                                            MotionContainer(
-                                              motion: mainConfig.motions.expressive.spatial.normal,
-                                              width: volBarSize,
-                                              color: volTrackColor,
-                                            ),
-                                            Positioned.fill(
-                                              child: MotionFractionallySizedBox(
-                                                motion: mainConfig.motions.expressive.spatial.normal,
-                                                heightFactor: volume.clamp(0, 1),
-                                                alignment: Alignment.bottomCenter,
-                                                child: MotionContainer(
-                                                  motion: mainConfig.motions.expressive.spatial.normal,
-                                                  color: volValueColor,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              icon,
-                            ],
-                          ),
+                  return ValueListenableBuilder(
+                    valueListenable: defaultOutput.volume,
+                    builder: (context, volume, child) {
+                      Widget icon;
+                      Color volTrackColor = Theme.of(context).dividerTheme.color ?? Theme.of(context).dividerColor;
+                      Color volValueColor = Theme.of(context).colorScheme.primary;
+                      if (volume == 0) {
+                        volTrackColor = Color.alphaBlend(Colors.black26, Theme.of(context).dividerTheme.color!);
+                      } else if (volume == 1) {
+                        volValueColor = Theme.of(context).colorScheme.secondary;
+                      }
+                      // TODO: 2 add animation to icon change
+                      if (widget.type == VolumeIndicatorType.input) {
+                        // TODO: 2 find better icons for mic low/med/high volume (or implement a better continuous clipper (similar to wifi) that works for both)
+                        icon = FzIcon(
+                          flutterIcon: Symbols.mic,
+                          iconNames: ["audio-input-microphone-high", "audio-input-microphone"],
+                          textIcon: "", // nf-fa-microphone_lines
                         );
-                        if (widget.config.showPercentageIndicator && !isMuted) {
-                          final text = Padding(
-                            padding: EdgeInsets.only(left: 3),
-                            // TODO: 2 add animation to text change ?
-                            child: Text(
-                              "${(volume * 100).round()}%",
+                      } else {
+                        if (volume == 0) {
+                          icon = FzIcon(
+                            flutterIcon: Symbols.volume_mute,
+                            iconNames: ["audio-volume-low"],
+                            textIcon: "󰕿", // nf-md-volume_low
+                            flutterBuilder: (context) => FractionalTranslation(
+                              translation: Offset(-0.08, 0),
+                              child: SymbolIcon(Mdi.volumeLow),
                             ),
                           );
-                          if (isVertical) {
-                            result = Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                result,
-                                text,
-                              ],
-                            );
-                          } else {
-                            result = Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                result,
-                                text,
-                              ],
-                            );
-                          }
+                        } else if (volume <= 0.5) {
+                          icon = FzIcon(
+                            flutterIcon: Symbols.volume_down,
+                            iconNames: ["audio-volume-medium"],
+                            textIcon: "󰖀", // nf-md-volume_medium
+                          );
+                        } else {
+                          icon = FzIcon(
+                            flutterIcon: Symbols.volume_up,
+                            iconNames: ["audio-volume-high"],
+                            textIcon: "󰕾", // nf-md-volume_high
+                            flutterBuilder: (context) => FractionalTranslation(
+                              translation: Offset(0.08, 0),
+                              child: SymbolIcon(Symbols.volume_up),
+                            ),
+                          );
                         }
-                        return result;
-                      },
-                    ),
+                      }
+
+                      final volBarSize = TextIcon.getIconEffectiveSize(context) * 0.15;
+                      Widget result = IntrinsicHeight(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            FractionallySizedBox(
+                              // this breaks hard when changing icon size in config and i'm too tired to find out why
+                              key: ValueKey(volBarSize),
+                              heightFactor: 0.9,
+                              child: MotionContainer(
+                                clipBehavior: Clip.antiAliasWithSaveLayer,
+                                motion: mainConfig.motions.expressive.spatial.normal,
+                                width: volBarSize,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.all(Radius.circular(volBarSize / 2)),
+                                ),
+                                child: Stack(
+                                  alignment: Alignment.bottomCenter,
+                                  children: [
+                                    Positioned.fill(
+                                      child: MotionFractionallySizedBox(
+                                        motion: mainConfig.motions.expressive.spatial.normal,
+                                        heightFactor: volume <= 1 ? 0 : (volume - 1) / volume,
+                                        alignment: Alignment.topCenter,
+                                        child: MotionContainer(
+                                          motion: mainConfig.motions.expressive.spatial.normal,
+                                          width: volBarSize,
+                                          color: Theme.of(context).colorScheme.error,
+                                        ),
+                                      ),
+                                    ),
+                                    MotionFractionallySizedBox(
+                                      motion: mainConfig.motions.expressive.spatial.normal,
+                                      heightFactor: volume <= 1 ? 1 : 1 / volume,
+                                      alignment: Alignment.bottomCenter,
+                                      child: Stack(
+                                        alignment: Alignment.bottomCenter,
+                                        children: [
+                                          MotionContainer(
+                                            motion: mainConfig.motions.expressive.spatial.normal,
+                                            width: volBarSize,
+                                            color: volTrackColor,
+                                          ),
+                                          Positioned.fill(
+                                            child: MotionFractionallySizedBox(
+                                              motion: mainConfig.motions.expressive.spatial.normal,
+                                              heightFactor: volume.clamp(0, 1),
+                                              alignment: Alignment.bottomCenter,
+                                              child: MotionContainer(
+                                                motion: mainConfig.motions.expressive.spatial.normal,
+                                                color: volValueColor,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            icon,
+                          ],
+                        ),
+                      );
+                      if (widget.config.showPercentageIndicator && !isMuted) {
+                        final text = Padding(
+                          padding: EdgeInsets.only(left: 3),
+                          // TODO: 2 add animation to text change ?
+                          child: Text(
+                            "${(volume * 100).round()}%",
+                          ),
+                        );
+                        if (isVertical) {
+                          result = Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              result,
+                              text,
+                            ],
+                          );
+                        } else {
+                          result = Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              result,
+                              text,
+                            ],
+                          );
+                        }
+                      }
+                      return result;
+                    },
                   );
                 },
               );
             }
-            return WingedButton(
+            Widget button = WingedButton(
               onTap: (_, _) => widget.popover.togglePopover(),
               onSecondaryTap: defaultOutput == null
                   ? null
                   : (_, _) => defaultOutput.setMuted(!defaultOutput.isMuted.value),
               child: result,
             );
+            if (defaultOutput != null) {
+              button = VolumeScrollWhellListener(
+                model: defaultOutput,
+                config: widget.config,
+                service: widget.service,
+                child: button,
+              );
+            }
+            return button;
           },
         );
       },

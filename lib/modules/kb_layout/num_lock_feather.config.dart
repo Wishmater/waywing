@@ -11,6 +11,7 @@ part of 'num_lock_feather.dart';
 
 mixin NumLockConfigI {
   @ConfigDocDefault<bool>(false)
+  /// Keep the indicator's space reserved even when the lock is inactive.
   bool get reserveSpace;
 }
 

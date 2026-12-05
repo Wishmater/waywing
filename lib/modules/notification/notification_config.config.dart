@@ -11,24 +11,31 @@ part of 'notification_config.dart';
 
 mixin NotificationsConfigI {
   @ConfigDocDefault<Alignment>(Alignment.topLeft)
+  /// Screen alignment where notifications are placed.
   Alignment get alignment;
 
   @ConfigDocDefault<double>(32)
+  /// Margin between notifications and the left screen edge.
   double get marginLeft;
 
   @ConfigDocDefault<double>(32)
+  /// Margin between notifications and the right screen edge.
   double get marginRight;
 
   @ConfigDocDefault<double>(32)
+  /// Margin between notifications and the top screen edge.
   double get marginTop;
 
   @ConfigDocDefault<double>(32)
+  /// Margin between notifications and the bottom screen edge.
   double get marginBottom;
 
   @ConfigDocDefault<bool>(false)
+  /// Whether notifications start expanded instead of showing only the summary.
   bool get autoExpand;
 
   @ConfigDocDefault<bool>(false)
+  /// Show a progress bar for notifications that have a timeout.
   bool get showProgressBar;
 }
 

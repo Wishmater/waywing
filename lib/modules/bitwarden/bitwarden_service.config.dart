@@ -11,7 +11,7 @@ part of 'bitwarden_service.dart';
 
 mixin BitwardenServiceConfigI {
   @ConfigDocDefault<String>("bw")
-  /// Path to the bw cli
+  /// Path to the Bitwarden CLI executable.
   String get bwPath;
 }
 

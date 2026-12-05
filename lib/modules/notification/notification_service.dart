@@ -162,7 +162,7 @@ class NotificationsService extends Service<NotificationsServiceConfig> {
     } else if (notification.hints.soundName case final name?) {
       // TODO: 3 get sound theme from gsetting?
       sound = await SearchSound.lookup(name);
-    } else if (config.soundDefaultFilename case final file?) {
+    } else if (config.defaultSoundFile case final file?) {
       sound = file;
     }
     if (sound == null) {
@@ -287,13 +287,18 @@ enum NotificationsStatus {
   dnd, // do not disturb
 }
 
-@Config()
+/// freedesktop notification server and sound settings.
+@Config(documentationName: "NotificationsService")
 mixin NotificationsServiceConfigBase on NotificationsServiceConfigI {
   // https://notificationsounds.com/
-  static const _soundDefaultFilename = StringField(nullable: true);
 
+  /// Sound file played for notifications that do not specify their own sound.
+  static const _defaultSoundFile = StringField(nullable: true);
+
+  /// Minimum time between repeated sounds for the same application.
   static const _soundCooldown = DurationField(defaultTo: Duration(minutes: 1));
 
+  /// Notification sound volume between 0 and 100.
   static const _soundVolume = IntegerNumberField(defaultTo: 100);
   late final soundVolumeFloat = soundVolume / 100;
 }

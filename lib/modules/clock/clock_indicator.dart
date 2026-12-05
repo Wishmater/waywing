@@ -52,9 +52,9 @@ class _ClockIndicatorState extends State<ClockIndicator> {
     }
     String newValue;
     if (isVertical!) {
-      newValue = DateFormat("${widget.config.militar ? "HH" : "hh"}\nmm").format(widget.service.time.value);
+      newValue = DateFormat("${widget.config.use24HourFormat ? "HH" : "hh"}\nmm").format(widget.service.time.value);
     } else {
-      newValue = DateFormat("${widget.config.militar ? "HH" : "hh"}:mm").format(widget.service.time.value);
+      newValue = DateFormat("${widget.config.use24HourFormat ? "HH" : "hh"}:mm").format(widget.service.time.value);
     }
     if (value != newValue) {
       value = newValue;

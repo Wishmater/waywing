@@ -11,15 +11,17 @@ part of 'theme.dart';
 
 mixin ThemeConfigI {
   @ConfigDocDefault<ThemeMode>(ThemeMode.system)
+  /// Color mode: `system`, `light`, or `dark`.
   ThemeMode get mode;
 
-  /// Use this to set a custom font
+  /// Custom font family. Uses the system default when unset.
   String? get fontFamily;
 
   @ConfigDocDefault<double>(kDefaultFontSize)
-  /// Set the font size
+  /// Base font size in logical pixels. Other UI sizes scale from this value.
   double get fontSize;
 
+  /// Icon size in logical pixels. Defaults to `fontSize` when unset.
   double? get _iconSize;
 
   @ConfigDocDefault<List<IconType>>([
@@ -28,60 +30,81 @@ mixin ThemeConfigI {
     IconType.linux,
     IconType.nerdFont,
   ])
+  /// Order in which icon sources are tried when rendering an icon.
   List<IconType> get iconPriority;
 
   @ConfigDocDefault<ConfigIconVariation>(ConfigIconVariation.normal)
+  /// Flutter icon variation: `normal`, `rounded`, or `sharp`.
   ConfigIconVariation get iconFlutterVariation;
 
   @ConfigDocDefault<bool>(false)
+  /// Use two-tone Flutter icons. Currently not implemented.
   bool get iconFlutterTwoTone;
 
   @ConfigDocDefault<double>(0)
+  /// Flutter icon fill value between 0 and 1.
   double get iconFlutterFill;
 
   @ConfigDocDefault<double>(400)
+  /// Flutter icon weight between 100 and 700.
   double get iconFlutterWeight;
 
   @ConfigDocDefault<MyColor>(MyColor(0xFF2196F3))
+  /// Primary seed color used to derive the Material color scheme.
   MyColor get primaryColor;
 
+  /// Secondary color. Derived from `primaryColor` when unset.
   MyColor? get secondaryColor;
 
+  /// Tertiary color. Derived from `primaryColor` when unset.
   MyColor? get tertiaryColor;
 
+  /// Error color. Derived from `primaryColor` when unset.
   MyColor? get errorColor;
 
+  /// Window background color. Accepts one color or a `[light, dark]` pair.
   AdaptativeColor? get backgroundColor;
 
+  /// Foreground color used for text and icons.
   MyColor? get foregroundColor;
 
   @ConfigDocDefault<double>(1.0)
+  /// Background opacity between 0 and 1.
   double get backgroundOpacity;
 
   @ConfigDocDefault<double>(1.0)
+  /// Shadow strength multiplier for elevated surfaces.
   double get shadows;
 
   @ConfigDocDefault<double>(12)
+  /// Corner radius for buttons.
   double get buttonRounding;
 
   @ConfigDocDefault<double>(24)
+  /// Corner radius for containers, popovers, and other surfaces.
   double get containerRounding;
 
   @ConfigDocDefault<double>(2)
+  /// Border width for active surfaces.
   double get activeBorderSize;
 
+  /// Border width for inactive surfaces. Defaults to `activeBorderSize` when unset.
   double? get _inactiveBorderSize;
 
   @ConfigDocDefault<List<MyColor>>([MyColor(0xee33ccff), MyColor(0xee00ff99)])
+  /// Gradient colors for active borders.
   List<MyColor> get activeBorderColors;
 
   @ConfigDocDefault<List<MyColor>>([MyColor(0xaa595959)])
+  /// Gradient colors for inactive borders.
   List<MyColor> get inactiveBorderColors;
 
   @ConfigDocDefault<double>(45)
+  /// Gradient angle in degrees for active borders.
   double get activeBorderAngle;
 
   @ConfigDocDefault<double>(45)
+  /// Gradient angle in degrees for inactive borders.
   double get inactiveBorderAngle;
 }
 

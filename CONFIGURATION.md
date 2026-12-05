@@ -2,193 +2,299 @@
 
 This document lists all configuration classes marked with `@Config()`.
 
-## ThemeConfig
+## Theme
+
+
+| name                 | description                                                                    | type                | default                                                                |
+| -------------------- | ------------------------------------------------------------------------------ | ------------------- | ---------------------------------------------------------------------- |
+| mode                 | Color mode: `system`, `light`, or `dark`.                                      | ThemeMode           | ThemeMode.system                                                       |
+| fontFamily           | Custom font family. Uses the system default when unset.                        | String?             | null                                                                   |
+| fontSize             | Base font size in logical pixels. Other UI sizes scale from this value.        | double              | 14.00                                                                  |
+| iconSize             | Icon size in logical pixels. Defaults to `fontSize` when unset.                | double?             | null                                                                   |
+| iconPriority         | Order in which icon sources are tried when rendering an icon.                  | List\<IconType\>    | [IconType.flutter, IconType.direct, IconType.linux, IconType.nerdFont] |
+| iconFlutterVariation | Flutter icon variation: `normal`, `rounded`, or `sharp`.                       | ConfigIconVariation | ConfigIconVariation.normal                                             |
+| iconFlutterTwoTone   | Use two-tone Flutter icons. Currently not implemented.                         | bool                | false                                                                  |
+| iconFlutterFill      | Flutter icon fill value between 0 and 1.                                       | double              | 0.00                                                                   |
+| iconFlutterWeight    | Flutter icon weight between 100 and 700.                                       | double              | 400.00                                                                 |
+| primaryColor         | Primary seed color used to derive the Material color scheme.                   | MyColor             | MyColor(0xFF2196F3)                                                    |
+| secondaryColor       | Secondary color. Derived from `primaryColor` when unset.                       | MyColor?            | null                                                                   |
+| tertiaryColor        | Tertiary color. Derived from `primaryColor` when unset.                        | MyColor?            | null                                                                   |
+| errorColor           | Error color. Derived from `primaryColor` when unset.                           | MyColor?            | null                                                                   |
+| backgroundColor      | Window background color. Accepts one color or a `[light, dark]` pair.          | AdaptativeColor?    | null                                                                   |
+| foregroundColor      | Foreground color used for text and icons.                                      | MyColor?            | null                                                                   |
+| backgroundOpacity    | Background opacity between 0 and 1.                                            | double              | 1.00                                                                   |
+| shadows              | Shadow strength multiplier for elevated surfaces.                              | double              | 1.00                                                                   |
+| buttonRounding       | Corner radius for buttons.                                                     | double              | 12.00                                                                  |
+| containerRounding    | Corner radius for containers, popovers, and other surfaces.                    | double              | 24.00                                                                  |
+| activeBorderSize     | Border width for active surfaces.                                              | double              | 2.00                                                                   |
+| inactiveBorderSize   | Border width for inactive surfaces. Defaults to `activeBorderSize` when unset. | double?             | null                                                                   |
+| activeBorderColors   | Gradient colors for active borders.                                            | List\<MyColor\>     | [MyColor(0xee33ccff), MyColor(0xee00ff99)]                             |
+| inactiveBorderColors | Gradient colors for inactive borders.                                          | List\<MyColor\>     | [MyColor(0xaa595959)]                                                  |
+| activeBorderAngle    | Gradient angle in degrees for active borders.                                  | double              | 45.00                                                                  |
+| inactiveBorderAngle  | Gradient angle in degrees for inactive borders.                                | double              | 45.00                                                                  |
+
+## Main
 
 
 |name|description|type|default|
 |--|--|--|--|
-|mode||ThemeMode|ThemeMode.system|
-|fontFamily| Use this to set a custom font|String?|null|
-|fontSize| Set the font size|double|14.00|
-|iconPriority||List\<IconType\>|[IconType.flutter, IconType.direct, IconType.linux, IconType.nerdFont]|
-|iconFlutterVariation||ConfigIconVariation|ConfigIconVariation.normal|
-|iconFlutterTwoTone||bool|false|
-|iconFlutterFill||double|0.00|
-|iconFlutterWeight||double|400.00|
-|primaryColor||MyColor|MyColor(0xFF2196F3)|
-|secondaryColor||MyColor?|null|
-|tertiaryColor||MyColor?|null|
-|errorColor||MyColor?|null|
-|backgroundColor||MyColor?|null|
-|foregroundColor||MyColor?|null|
-|backgroundOpacity||double|1.00|
-|shadows||double|1.00|
-|buttonRounding||double|12.00|
-|containerRounding||double|24.00|
-|activeBorderSize||double|2.00|
-|_inactiveBorderSize||double?|null|
-|activeBorderColors||List\<MyColor\>|[MyColor(0xee33ccff), MyColor(0xee00ff99)]|
-|inactiveBorderColors||List\<MyColor\>|[MyColor(0xaa595959)]|
-|activeBorderAngle||double|45.00|
-|inactiveBorderAngle||double|45.00|
-
-## MainConfig
-
-
-|name|description|type|default|
-|--|--|--|--|
-|monitor||int|0|
-|socket||String?|null|
-|focusGrab||bool|false|
-|focusContainerOnMouseOver||bool|true|
-|animationEnable||bool|true|
-|animationSpeed||double|1.00|
-|animationDamping||double|1.00|
-|animationFitting||AnimationFitting|AnimationFitting.clip|
-|animationSwitching||AnimationSwitching|AnimationSwitching.fadeThrough|
-|requestKeyboardFocus||bool|false|
-|internalUsePainter||bool|false|
-|logging||[LoggingConfig](#LoggingConfig)||
-|theme||[ThemeConfig](#ThemeConfig)||
+|monitor| Index of the output where the layer surfaces are created.|int|0|
+|socketPath| Path to the Unix socket used by the Waywing control server.&#10;&#10; Defaults to `$XDG_RUNTIME_DIR/waywing/waywing.sock`.|String?|null|
+|focusGrab| Whether to add a full-screen input barrier while a popover is open.|bool|false|
+|focusContainerOnMouseOver| Whether containers focus themselves when the pointer enters and unfocus when it leaves.|bool|true|
+|enableAnimations| Master switch for motion and animations.|bool|true|
+|animationSpeed| Animation speed multiplier. Higher values make animations faster.|double|1.00|
+|animationDamping| Animation damping multiplier. Higher values reduce oscillation.|double|1.00|
+|animationFitting| How content that does not fit is animated: `clip` or `stretch`.|AnimationFitting|AnimationFitting.clip|
+|animationSwitching| How switching between views is animated: `fadeThrough` or `slide`.|AnimationSwitching|AnimationSwitching.fadeThrough|
+|requestKeyboardFocus| Whether layer surfaces may request keyboard focus from the compositor.|bool|false|
+|internalDebugIcons| Show debug tooltips describing how icons were resolved.|bool|false|
+|logging| Logging configuration.|[Logging](#Logging)||
+|theme| Theme configuration.|[Theme](#Theme)||
 |dynamicSchemas||List\<(String, Object)\>||
 
-## FeathersContainer
-
-
-|name|description|type|default|
-|--|--|--|--|
-|dynamicSchemas||List\<(String, Object)\>||
-
-## LoggingConfig
-
-
-|name|description|type|default|
-|--|--|--|--|
-|levelFilter||Level|(kDebugMode ? Level.trace : Level.info)|
-|typeLevelFilters||Map\<String, Level\>|{ }|
-|output||String?|null|
-
-## ModalConfig
-
-
-|name|description|type|default|
-|--|--|--|--|
-|barrierColor||MyColor|MyColor(0x8A000000)|
-|barrierDismissable||bool|true|
-|width||double|400.00|
-|height||double|400.00|
-|maxWidth||double?|null|
-|maxHeight||double?|null|
-|dynamicSchemas||List\<(String, Object)\>||
-
-## ClockConfig
-
-
-|name|description|type|default|
-|--|--|--|--|
-|militar||bool|false|
-
-## LauncherConfig
-
-
-|name|description|type|default|
-|--|--|--|--|
-|iconSize||int?|null|
-|showScrollBar||bool|true|
-
-## VolumeConfig
-
-
-|name|description|type|default|
-|--|--|--|--|
-|showPercentageIndicator||bool|true|
-|showSeparateMicIndicator||bool|false|
-|maxVolume||int|100|
-|volumeStep||int|5|
-|showTooltipOnVolumeChange||bool|true|
-
-## BarConfig
-
-
-|name|description|type|default|
-|--|--|--|--|
-|side||ScreenEdge|ScreenEdge.bottom|
-|size||int|30|
-|marginLeft||double|0.00|
-|marginRight||double|0.00|
-|marginTop||double|0.00|
-|marginBottom||double|0.00|
-|_exclusiveSizeLeft||double?|null|
-|_exclusiveSizeRight||double?|null|
-|_exclusiveSizeTop||double?|null|
-|_exclusiveSizeBottom||double?|null|
-|_rounding||double?|null|
-|_indicatorMinSize||double?|null|
-|_indicatorPadding||double?|null|
-|dynamicSchemas||List\<(String, Object)\>||
-
-## BarFeathersContainer
+## Wings & Defaults
 
 
 |name|description|type|default|
 |--|--|--|--|
 |dynamicSchemas||List\<(String, Object)\>||
 
-## NotificationsConfig
+## Logging
 
 
 |name|description|type|default|
 |--|--|--|--|
-|alignment||Alignment|Alignment.topLeft|
-|marginLeft||double|32.00|
-|marginRight||double|32.00|
-|marginTop||double|32.00|
-|marginBottom||double|32.00|
-|autoExpand||bool|false|
-|showProgressBar||bool|false|
+|levelFilter| Minimum level for log messages not covered by `typeLevelFilters`.|Level|(kDebugMode ? Level.trace : Level.info)|
+|typeLevelFilters| Per-logger level overrides, keyed by logger type name.|Map\<String, Level\>|{ }|
+|outputPath| File path to write logs to. When unset, logs are not written to a file.|String?|null|
 
-## SpacerConfig
+## Notifications
 
 
 |name|description|type|default|
 |--|--|--|--|
-|size||double|12.00|
+|alignment| Screen alignment where notifications are placed.|Alignment|Alignment.topLeft|
+|marginLeft| Margin between notifications and the left screen edge.|double|32.00|
+|marginRight| Margin between notifications and the right screen edge.|double|32.00|
+|marginTop| Margin between notifications and the top screen edge.|double|32.00|
+|marginBottom| Margin between notifications and the bottom screen edge.|double|32.00|
+|autoExpand| Whether notifications start expanded instead of showing only the summary.|bool|false|
+|showProgressBar| Show a progress bar for notifications that have a timeout.|bool|false|
 
-## DividerConfig
-
-
-|name|description|type|default|
-|--|--|--|--|
-|size||double|12.00|
-|thickness||double|2.00|
-|indent||double|6.00|
-
-## NetworkManagerConfig
+## NotificationsService
 
 
 |name|description|type|default|
 |--|--|--|--|
-|showConnectionNameIndicator||bool|false|
-|showUploadIndicator||bool|false|
-|showDownloadIndicator||bool|false|
-|showThroughputIndicator||bool|true|
-|deviceTypeFilter||List\<String\>|[ ]|
+|defaultSoundFile| Sound file played for notifications that do not specify their own sound.|String?|null|
+|soundCooldown| Minimum time between repeated sounds for the same application.|Duration|Duration(minutes: 1)|
+|soundVolume| Notification sound volume between 0 and 100.|int|100|
 
-## KbLayoutServiceConfig
+## CapsLock
 
 
 |name|description|type|default|
 |--|--|--|--|
-|pullInterval| pull interval in milliseconds|int|500|
+|reserveSpace| Keep the indicator's space reserved even when the lock is inactive.|bool|false|
 
-## BatteryConfig
+## NumLock
 
 
 |name|description|type|default|
 |--|--|--|--|
-|enableProfile| Enable powerprofile functionality&#10;&#10; this option only matters if powerprofiles is installed in the system&#10; otherwise profile service will be disable nonetheless|bool|true|
-|automaticProfileChanging| Enable automatic handling of powerprofile changing depending on the battery level|bool|true|
-|saverProfile| Profile to be set when the battery level is below the threshold|String|"power-saver"|
-|normalProfile| Profile to be set when the battery level is above the threshold|String|"balanced"|
-|batteryThreshold| Battery level threshold|double|30.00|
+|reserveSpace| Keep the indicator's space reserved even when the lock is inactive.|bool|false|
+
+## Drawer
+
+
+|name|description|type|default|
+|--|--|--|--|
+|side| Screen edge from which the drawer appears.|ScreenEdge|ScreenEdge.bottom|
+|dynamicSchemas||List\<(String, Object)\>||
+
+## Modal
+
+
+|name|description|type|default|
+|--|--|--|--|
+|barrierColor| Color of the backdrop behind the modal.|MyColor|MyColor(0x8A000000)|
+|barrierDismissible| Whether clicking the backdrop closes the modal. Currently not implemented.|bool|true|
+|maxWidth| Maximum modal width.|double?|null|
+|maxHeight| Maximum modal height.|double?|null|
+|dynamicSchemas||List\<(String, Object)\>||
+
+## Battery
+
+
+|name|description|type|default|
+|--|--|--|--|
+|enablePulse| Play a pulse animation in the battery to call the user's attention.|bool|true|
+|enableProfile| Enable power profile functionality.&#10;&#10; This option only matters if power-profiles-daemon is installed. Otherwise&#10; the profile service is disabled regardless.|bool|true|
+|automaticProfileSwitching| Automatically switch power profiles based on the battery level. Currently not implemented.|bool|true|
+|saverProfile| Power profile to use below `profileThreshold`. Currently not implemented.|String|"power-saver"|
+|normalProfile| Power profile to use above `profileThreshold`. Currently not implemented.|String|"balanced"|
+|profileThreshold| Battery percentage below which the saver profile is selected. Currently not implemented.|double|30.00|
+|lightningColor| Color of the lightning icon that indicates the battery is charging.|MyColor|MyColor(0xFFFFC107)|
+
+## BatteryService
+
+
+|name|description|type|default|
+|--|--|--|--|
+|useMock| Use a mock implementation for development only.|bool|false|
+
+## SystemTray
+
+
+|name|description|type|default|
+|--|--|--|--|
+|iconSize| Tray icon size. Defaults to `theme.iconSize`.|double?|null|
+
+## Clock
+
+
+|name|description|type|default|
+|--|--|--|--|
+|use24HourFormat| Use 24-hour time (for example `13:30`) instead of 12-hour time with AM/PM.|bool|false|
+
+## NetworkManager
+
+
+|name|description|type|default|
+|--|--|--|--|
+|showConnectionNameIndicator| Show the active connection name next to the network icon.|bool|false|
+|showUploadIndicator| Show upload throughput.|bool|false|
+|showDownloadIndicator| Show download throughput.|bool|false|
+|showThroughputIndicator| Show a combined throughput indicator.|bool|true|
+|excludedDeviceTypes| NetworkManager device types to exclude, for example `"loopback"`.|List\<String\>|[ ]|
+
+## NetworkManagerService
+
+
+|name|description|type|default|
+|--|--|--|--|
+|excludedDeviceTypes| NetworkManager device types that are hidden from all network indicators.|List\<String\>|[ ]|
+
+## BitwardenService
+
+
+|name|description|type|default|
+|--|--|--|--|
+|bwPath| Path to the Bitwarden CLI executable.|String|"bw"|
+
+## VolumeService
+
+
+|name|description|type|default|
+|--|--|--|--|
+|maxVolume| Maximum volume percentage.|int|100|
+|volumeStep| Step size in percent for volume changes.|int|5|
+|groupByApplication| Group application volume controls by application instead of by stream.|bool|true|
+
+## Volume
+
+
+|name|description|type|default|
+|--|--|--|--|
+|maxVolume| Maximum volume percentage for this Volume feather. Defaults to `VolumeService.maxVolume`.|int?|null|
+|volumeStep| Step size in percent for this Volume feather. Defaults to `VolumeService.volumeStep`.|int?|null|
+|showPercentageIndicator| Show the volume percentage next to the volume icon.|bool|true|
+|showSeparateMicIndicator| Show a separate indicator for microphone/input volume.|bool|false|
+|tooltipOnVolumeChangeDuration| How long the volume tooltip stays visible after a volume change.&#10;&#10; Set to zero to disable the tooltip.|Duration|Duration(milliseconds: 1500)|
+
+## Bar
+
+
+|name|description|type|default|
+|--|--|--|--|
+|side| Screen edge where the bar is anchored.|ScreenEdge|ScreenEdge.bottom|
+|size| Bar thickness in logical pixels.|int|30|
+|marginLeft| Margin between the bar and the left screen edge.|double|0.00|
+|marginRight| Margin between the bar and the right screen edge.|double|0.00|
+|marginTop| Margin between the bar and the top screen edge.|double|0.00|
+|marginBottom| Margin between the bar and the bottom screen edge.|double|0.00|
+|exclusiveSizeLeft| Space reserved on the left edge. Defaults to the bar size when the bar is on the left.|double?|null|
+|exclusiveSizeRight| Space reserved on the right edge. Defaults to the bar size when the bar is on the right.|double?|null|
+|exclusiveSizeTop| Space reserved on the top edge. Defaults to the bar size when the bar is on the top.|double?|null|
+|exclusiveSizeBottom| Space reserved on the bottom edge. Defaults to the bar size when the bar is on the bottom.|double?|null|
+|containerType| How the bar draws its background: `full`, `section`, `button`, or `none`.|BarContainerType|BarContainerType.full|
+|rounding| Corner radius for the bar container. Defaults to `theme.containerRounding`.|double?|null|
+|shadows| Shadow strength multiplier for the bar. Defaults to `1`.|double?|null|
+|indicatorMinSize| Minimum size of bar indicators. Defaults to the bar size.|double?|null|
+|indicatorPadding| Padding between indicators and the bar edge. Defaults to `size / 8`.|double?|null|
+|dynamicSchemas||List\<(String, Object)\>||
+
+## Bar Start / Center / End
+
+
+|name|description|type|default|
+|--|--|--|--|
+|dynamicSchemas||List\<(String, Object)\>||
+
+## Spacer
+
+
+|name|description|type|default|
+|--|--|--|--|
+|size| Spacer length in logical pixels.|double|12.00|
+
+## Divider
+
+
+|name|description|type|default|
+|--|--|--|--|
+|size| Divider length in logical pixels.|double|12.00|
+|thickness| Divider line thickness.|double|2.00|
+|indent| Space between the divider and both ends of the bar.|double|6.00|
+
+## Frame
+
+
+|name|description|type|default|
+|--|--|--|--|
+|size| Frame thickness in logical pixels on all sides.|double|12.00|
+|sizeLeft| Left frame thickness. Defaults to `size`.|double?|null|
+|sizeRight| Right frame thickness. Defaults to `size`.|double?|null|
+|sizeTop| Top frame thickness. Defaults to `size`.|double?|null|
+|sizeBottom| Bottom frame thickness. Defaults to `size`.|double?|null|
+|rounding| Frame corner radius. Defaults to `theme.containerRounding`.|double?|null|
+
+## SessionService
+
+
+|name|description|type|default|
+|--|--|--|--|
+|lockCommand| Command and arguments used to lock the screen. When unset, the systemd&#10; integration is used.|List\<String\>?|null|
+|sleepCommand| Command and arguments used to put the device to sleep. When unset, the&#10; systemd integration is used.|List\<String\>?|null|
+|rebootCommand| Command and arguments used to reboot the device. When unset, the systemd&#10; integration is used.|List\<String\>?|null|
+|poweroffCommand| Command and arguments used to shut the device down. When unset, the&#10; systemd integration is used.|List\<String\>?|null|
+
+## AppLauncher
+
+
+|name|description|type|default|
+|--|--|--|--|
+|terminalCommand| Terminal executable used for applications that request to run in a terminal.|String?|null|
+|iconSize| Application icon size. Defaults to the current XDG icon theme size.|int?|null|
+
+## Aria2Service
+
+
+|name|description|type|default|
+|--|--|--|--|
+|rpcUri| aria2 JSON-RPC endpoint, for example `ws://localhost:6800/jsonrpc`.|String||
+|rpcSecret| aria2 RPC secret. Leave unset when the endpoint has no secret.|String?|null|
+
+## Aria2
+
+
+| name                      | description                                                                             | type | default |
+| ------------------------- | --------------------------------------------------------------------------------------- | ---- | ------- |
+| showDownloadSpeed         | Show the current download speed.                                                        | bool | true    |
+| showUploadSpeed           | Show the current upload speed.                                                          | bool | true    |
+| showActiveCount           | Show the number of active downloads.                                                    | bool | false   |
+| showWaitingCount          | Show the number of waiting downloads.                                                   | bool | false   |
+| showStoppedCount          | Show the number of stopped downloads.                                                   | bool | false   |
+| showOnlyNonZeroIndicators | Hide counters and speed indicators when their value is zero. Currently not implemented. | bool | false   |
 

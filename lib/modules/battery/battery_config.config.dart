@@ -11,34 +11,34 @@ part of 'battery_config.dart';
 
 mixin BatteryConfigI {
   @ConfigDocDefault<bool>(true)
-  /// Play a pulse animation in the battery to call the the user attention.
+  /// Play a pulse animation in the battery to call the user's attention.
   bool get enablePulse;
 
   @ConfigDocDefault<bool>(true)
-  /// Enable powerprofile functionality
+  /// Enable power profile functionality.
   ///
-  /// this option only matters if powerprofiles is installed in the system
-  /// otherwise profile service will be disable nonetheless.
+  /// This option only matters if power-profiles-daemon is installed. Otherwise
+  /// the profile service is disabled regardless.
   bool get enableProfile;
 
   @ConfigDocDefault<bool>(true)
-  /// Enable automatic handling of powerprofile changing depending on the battery level
-  bool get automaticProfileChanging;
+  /// Automatically switch power profiles based on the battery level. Currently not implemented.
+  bool get automaticProfileSwitching;
 
   @ConfigDocDefault<String>("power-saver")
-  /// Profile to be set when the battery level is below the threshold.
+  /// Power profile to use below `profileThreshold`. Currently not implemented.
   String get saverProfile;
 
   @ConfigDocDefault<String>("balanced")
-  /// Profile to be set when the battery level is above the threshold.
+  /// Power profile to use above `profileThreshold`. Currently not implemented.
   String get normalProfile;
 
   @ConfigDocDefault<double>(30)
-  /// Battery level threshold.
-  double get batteryThreshold;
+  /// Battery percentage below which the saver profile is selected. Currently not implemented.
+  double get profileThreshold;
 
   @ConfigDocDefault<MyColor>(MyColor(0xFFFFC107))
-  /// Color of the lightning that indicates that the battery is charging
+  /// Color of the lightning icon that indicates the battery is charging.
   MyColor get lightningColor;
 }
 
@@ -47,10 +47,10 @@ class BatteryConfig extends ConfigBaseI with BatteryConfigI, BatteryConfigBase {
     fields: {
       'enablePulse': BatteryConfigBase._enablePulse,
       'enableProfile': BatteryConfigBase._enableProfile,
-      'automaticProfileChanging': BatteryConfigBase._automaticProfileChanging,
+      'automaticProfileSwitching': BatteryConfigBase._automaticProfileSwitching,
       'saverProfile': BatteryConfigBase._saverProfile,
       'normalProfile': BatteryConfigBase._normalProfile,
-      'batteryThreshold': BatteryConfigBase._batteryThreshold,
+      'profileThreshold': BatteryConfigBase._profileThreshold,
       'lightningColor': BatteryConfigBase._lightningColor,
     },
   );
@@ -62,30 +62,30 @@ class BatteryConfig extends ConfigBaseI with BatteryConfigI, BatteryConfigBase {
   @override
   final bool enableProfile;
   @override
-  final bool automaticProfileChanging;
+  final bool automaticProfileSwitching;
   @override
   final String saverProfile;
   @override
   final String normalProfile;
   @override
-  final double batteryThreshold;
+  final double profileThreshold;
   @override
   final MyColor lightningColor;
 
   BatteryConfig({
     bool? enablePulse,
     bool? enableProfile,
-    bool? automaticProfileChanging,
+    bool? automaticProfileSwitching,
     String? saverProfile,
     String? normalProfile,
-    double? batteryThreshold,
+    double? profileThreshold,
     MyColor? lightningColor,
   }) : enablePulse = enablePulse ?? true,
        enableProfile = enableProfile ?? true,
-       automaticProfileChanging = automaticProfileChanging ?? true,
+       automaticProfileSwitching = automaticProfileSwitching ?? true,
        saverProfile = saverProfile ?? "power-saver",
        normalProfile = normalProfile ?? "balanced",
-       batteryThreshold = batteryThreshold ?? 30,
+       profileThreshold = profileThreshold ?? 30,
        lightningColor = lightningColor ?? MyColor(0xFFFFC107);
 
   factory BatteryConfig.fromBlock(BlockData data) {
@@ -95,10 +95,10 @@ class BatteryConfig extends ConfigBaseI with BatteryConfigI, BatteryConfigBase {
     return BatteryConfig(
       enablePulse: fields['enablePulse'],
       enableProfile: fields['enableProfile'],
-      automaticProfileChanging: fields['automaticProfileChanging'],
+      automaticProfileSwitching: fields['automaticProfileSwitching'],
       saverProfile: fields['saverProfile'],
       normalProfile: fields['normalProfile'],
-      batteryThreshold: fields['batteryThreshold'],
+      profileThreshold: fields['profileThreshold'],
       lightningColor: fields['lightningColor'],
     );
   }
@@ -108,10 +108,10 @@ class BatteryConfig extends ConfigBaseI with BatteryConfigI, BatteryConfigBase {
     return '''BatteryConfig(
 	enablePulse = $enablePulse,
 	enableProfile = $enableProfile,
-	automaticProfileChanging = $automaticProfileChanging,
+	automaticProfileSwitching = $automaticProfileSwitching,
 	saverProfile = $saverProfile,
 	normalProfile = $normalProfile,
-	batteryThreshold = $batteryThreshold,
+	profileThreshold = $profileThreshold,
 	lightningColor = $lightningColor
 )''';
   }
@@ -120,10 +120,10 @@ class BatteryConfig extends ConfigBaseI with BatteryConfigI, BatteryConfigBase {
   bool operator ==(covariant BatteryConfig other) {
     return enablePulse == other.enablePulse &&
         enableProfile == other.enableProfile &&
-        automaticProfileChanging == other.automaticProfileChanging &&
+        automaticProfileSwitching == other.automaticProfileSwitching &&
         saverProfile == other.saverProfile &&
         normalProfile == other.normalProfile &&
-        batteryThreshold == other.batteryThreshold &&
+        profileThreshold == other.profileThreshold &&
         lightningColor == other.lightningColor;
   }
 
@@ -131,17 +131,17 @@ class BatteryConfig extends ConfigBaseI with BatteryConfigI, BatteryConfigBase {
   int get hashCode => Object.hashAll([
     enablePulse,
     enableProfile,
-    automaticProfileChanging,
+    automaticProfileSwitching,
     saverProfile,
     normalProfile,
-    batteryThreshold,
+    profileThreshold,
     lightningColor,
   ]);
 }
 
 mixin BatteryServiceConfigI {
   @ConfigDocDefault<bool>(false)
-  /// Use a mock implementation for development only
+  /// Use a mock implementation for development only.
   bool get useMock;
 }
 

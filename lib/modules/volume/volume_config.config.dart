@@ -11,13 +11,16 @@ part of 'volume_config.dart';
 
 mixin VolumeServiceConfigI {
   @ConfigDocDefault<int>(100)
+  /// Maximum volume percentage.
   int get maxVolume;
 
   @ConfigDocDefault<int>(5)
+  /// Step size in percent for volume changes.
   int get volumeStep;
 
   @ConfigDocDefault<bool>(true)
-  bool get groupByApp;
+  /// Group application volume controls by application instead of by stream.
+  bool get groupByApplication;
 }
 
 class VolumeServiceConfig extends ConfigBaseI
@@ -26,7 +29,7 @@ class VolumeServiceConfig extends ConfigBaseI
     fields: {
       'maxVolume': VolumeServiceConfigBase._maxVolume,
       'volumeStep': VolumeServiceConfigBase._volumeStep,
-      'groupByApp': VolumeServiceConfigBase._groupByApp,
+      'groupByApplication': VolumeServiceConfigBase._groupByApplication,
     },
   );
 
@@ -37,12 +40,15 @@ class VolumeServiceConfig extends ConfigBaseI
   @override
   final int volumeStep;
   @override
-  final bool groupByApp;
+  final bool groupByApplication;
 
-  VolumeServiceConfig({int? maxVolume, int? volumeStep, bool? groupByApp})
-    : maxVolume = maxVolume ?? 100,
-      volumeStep = volumeStep ?? 5,
-      groupByApp = groupByApp ?? true;
+  VolumeServiceConfig({
+    int? maxVolume,
+    int? volumeStep,
+    bool? groupByApplication,
+  }) : maxVolume = maxVolume ?? 100,
+       volumeStep = volumeStep ?? 5,
+       groupByApplication = groupByApplication ?? true;
 
   factory VolumeServiceConfig.fromBlock(BlockData data) {
     Map<String, dynamic> fields = data.fields.map(
@@ -51,7 +57,7 @@ class VolumeServiceConfig extends ConfigBaseI
     return VolumeServiceConfig(
       maxVolume: fields['maxVolume'],
       volumeStep: fields['volumeStep'],
-      groupByApp: fields['groupByApp'],
+      groupByApplication: fields['groupByApplication'],
     );
   }
 
@@ -60,7 +66,7 @@ class VolumeServiceConfig extends ConfigBaseI
     return '''VolumeServiceConfig(
 	maxVolume = $maxVolume,
 	volumeStep = $volumeStep,
-	groupByApp = $groupByApp
+	groupByApplication = $groupByApplication
 )''';
   }
 
@@ -68,28 +74,33 @@ class VolumeServiceConfig extends ConfigBaseI
   bool operator ==(covariant VolumeServiceConfig other) {
     return maxVolume == other.maxVolume &&
         volumeStep == other.volumeStep &&
-        groupByApp == other.groupByApp;
+        groupByApplication == other.groupByApplication;
   }
 
   @override
-  int get hashCode => Object.hashAll([maxVolume, volumeStep, groupByApp]);
+  int get hashCode =>
+      Object.hashAll([maxVolume, volumeStep, groupByApplication]);
 }
 
 mixin VolumeConfigI {
-  /// defaults to VolumeService.maxVolume (which defaults to 100)
+  /// Maximum volume percentage for this Volume feather. Defaults to `VolumeService.maxVolume`.
   int? get maxVolume;
 
-  /// defaults to VolumeService.volumeStep (which defaults to 100)
+  /// Step size in percent for this Volume feather. Defaults to `VolumeService.volumeStep`.
   int? get volumeStep;
 
   @ConfigDocDefault<bool>(true)
+  /// Show the volume percentage next to the volume icon.
   bool get showPercentageIndicator;
 
   @ConfigDocDefault<bool>(false)
+  /// Show a separate indicator for microphone/input volume.
   bool get showSeparateMicIndicator;
 
   @ConfigDocDefault<Duration>(Duration(milliseconds: 1500))
-  /// set duration to zero to disable tooltip on volume change
+  /// How long the volume tooltip stays visible after a volume change.
+  ///
+  /// Set to zero to disable the tooltip.
   Duration get tooltipOnVolumeChangeDuration;
 }
 

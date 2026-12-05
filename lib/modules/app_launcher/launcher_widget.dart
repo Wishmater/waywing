@@ -46,7 +46,7 @@ class LauncherWidget extends StatelessWidget {
 
   void _run(Application app) async {
     try {
-      await service.run(app, config.terminal);
+      await service.run(app, config.terminalCommand);
     } finally {
       close();
     }

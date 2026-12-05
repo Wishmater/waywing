@@ -11,16 +11,22 @@ part of 'frame_wing.dart';
 
 mixin FrameConfigI {
   @ConfigDocDefault<double>(12)
+  /// Frame thickness in logical pixels on all sides.
   double get size;
 
+  /// Left frame thickness. Defaults to `size`.
   double? get _sizeLeft;
 
+  /// Right frame thickness. Defaults to `size`.
   double? get _sizeRight;
 
+  /// Top frame thickness. Defaults to `size`.
   double? get _sizeTop;
 
+  /// Bottom frame thickness. Defaults to `size`.
   double? get _sizeBottom;
 
+  /// Frame corner radius. Defaults to `theme.containerRounding`.
   double? get _rounding;
 }
 

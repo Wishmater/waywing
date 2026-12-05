@@ -10,7 +10,7 @@ part of 'system_tray_feather.dart';
 // **************************************************************************
 
 mixin SystemTrayConfigI {
-  /// Set the tray icon size
+  /// Tray icon size. Defaults to `theme.iconSize`.
   double? get _iconSize;
 }
 

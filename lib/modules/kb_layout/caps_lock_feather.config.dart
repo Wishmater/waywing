@@ -11,6 +11,7 @@ part of 'caps_lock_feather.dart';
 
 mixin CapsLockConfigI {
   @ConfigDocDefault<bool>(false)
+  /// Keep the indicator's space reserved even when the lock is inactive.
   bool get reserveSpace;
 }
 

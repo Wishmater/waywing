@@ -46,7 +46,7 @@ class VolumePopover extends StatelessWidget {
               SizedBox(width: 6),
               if (type == VolumeIndicatorType.output || type == VolumeIndicatorType.single)
                 Expanded(
-                  child: service.config.groupByApp
+                  child: service.config.groupByApplication
                       ? ValueListenableBuilder(
                           valueListenable: service.groupedApps,
                           builder: (context, groupedApps, _) {

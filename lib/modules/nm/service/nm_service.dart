@@ -130,7 +130,7 @@ class NMServiceDevices extends ChangeNotifier implements ValueListenable<List<NM
     if (device.activeConnection?.id == "lo") {
       return true; // ignore loopback interface
     }
-    for (final e in _config.deviceTypeFilter) {
+    for (final e in _config.excludedDeviceTypes) {
       if (device.deviceType.name == e) {
         return true;
       }

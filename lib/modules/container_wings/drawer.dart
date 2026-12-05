@@ -255,8 +255,10 @@ class DrawerWing extends Wing<DrawerConfig> {
   }
 }
 
-@Config()
+/// A wing that slides in from a screen edge and displays a single feather.
+@Config(documentationName: "Drawer")
 mixin DrawerConfigBase on DrawerConfigI {
+  /// Screen edge from which the drawer appears.
   static const _side = EnumField(ScreenEdge.values, defaultTo: ScreenEdge.bottom);
   late final bool isVertical = side == ScreenEdge.left || side == ScreenEdge.right;
 

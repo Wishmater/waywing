@@ -48,14 +48,24 @@ class Aria2Feather extends Feather<Aria2Config> {
   );
 }
 
-@Config()
+/// aria2 download indicators.
+@Config(documentationName: "Aria2")
 mixin Aria2ConfigBase on Aria2ConfigI {
+  /// Show the current download speed.
   static const _showDownloadSpeed = BooleanField(defaultTo: true);
+
+  /// Show the current upload speed.
   static const _showUploadSpeed = BooleanField(defaultTo: true);
 
+  /// Show the number of active downloads.
   static const _showActiveCount = BooleanField(defaultTo: false);
+
+  /// Show the number of waiting downloads.
   static const _showWaitingCount = BooleanField(defaultTo: false);
+
+  /// Show the number of stopped downloads.
   static const _showStoppedCount = BooleanField(defaultTo: false);
 
-  static const _showIndicatorsOnlyWhenNotZero = BooleanField(defaultTo: false);
+  /// Hide counters and speed indicators when their value is zero. Currently not implemented.
+  static const _showOnlyNonZeroIndicators = BooleanField(defaultTo: false);
 }

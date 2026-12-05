@@ -57,7 +57,7 @@ class NetworkManagerFeather extends Feather<NetworkManagerConfig> {
       final result = <FeatherComponent>[];
       final seenDeviceCounts = <NetworkManagerDeviceType, int>{};
       for (final device in service.devices.value) {
-        if (config.deviceTypeFilter.contains(device.deviceType.name)) {
+        if (config.excludedDeviceTypes.contains(device.deviceType.name)) {
           continue;
         }
         String deviceUniqueId = device.path;

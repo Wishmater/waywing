@@ -4,41 +4,44 @@ import "package:waywing/util/config_fields.dart";
 
 part "battery_config.config.dart";
 
-@Config()
+/// Battery status and power profile indicator.
+@Config(documentationName: "Battery")
 mixin BatteryConfigBase {
-  /// Play a pulse animation in the battery to call the the user attention.
+  /// Play a pulse animation in the battery to call the user's attention.
   static const _enablePulse = BooleanField(defaultTo: true);
 
-  /// Enable powerprofile functionality
+  /// Enable power profile functionality.
   ///
-  /// this option only matters if powerprofiles is installed in the system
-  /// otherwise profile service will be disable nonetheless.
+  /// This option only matters if power-profiles-daemon is installed. Otherwise
+  /// the profile service is disabled regardless.
   static const _enableProfile = BooleanField(defaultTo: true);
 
-  /// Enable automatic handling of powerprofile changing depending on the battery level
-  static const _automaticProfileChanging = BooleanField(defaultTo: true);
+  /// Automatically switch power profiles based on the battery level. Currently not implemented.
+  static const _automaticProfileSwitching = BooleanField(defaultTo: true);
 
-  /// Profile to be set when the battery level is below the threshold.
+  /// Power profile to use below `profileThreshold`. Currently not implemented.
   static const _saverProfile = StringField(defaultTo: "power-saver");
 
-  /// Profile to be set when the battery level is above the threshold.
+  /// Power profile to use above `profileThreshold`. Currently not implemented.
   static const _normalProfile = StringField(defaultTo: "balanced");
 
-  /// Battery level threshold.
-  static const _batteryThreshold = DoubleNumberField(defaultTo: 30, validator: _batteryThresholdValidator);
-  static ValidatorResult<double> _batteryThresholdValidator(double v, Position position) {
+  /// Battery percentage below which the saver profile is selected. Currently not implemented.
+  static const _profileThreshold = DoubleNumberField(defaultTo: 30, validator: _profileThresholdValidator);
+
+  static ValidatorResult<double> _profileThresholdValidator(double v, Position position) {
     if (v > 0 && v <= 100) {
       return ValidatorSuccess();
     }
     return ValidatorError(MyValError("Battery threshold must be between 0 and 100, but was $v", position));
   }
 
-  /// Color of the lightning that indicates that the battery is charging
+  /// Color of the lightning icon that indicates the battery is charging.
   static const _lightningColor = ColorField(defaultTo: MyColor(0xFFFFC107));
 }
 
-@Config()
+/// Battery and power profile service.
+@Config(documentationName: "BatteryService")
 mixin BatteryServiceConfigBase {
-  /// Use a mock implementation for development only
+  /// Use a mock implementation for development only.
   static const _useMock = BooleanField(defaultTo: false);
 }

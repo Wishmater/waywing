@@ -11,40 +11,42 @@ part of 'clock_config.dart';
 
 mixin ClockConfigI {
   @ConfigDocDefault<bool>(false)
-  bool get militar;
+  /// Use 24-hour time (for example `13:30`) instead of 12-hour time with AM/PM.
+  bool get use24HourFormat;
 }
 
 class ClockConfig extends ConfigBaseI with ClockConfigI, ClockConfigBase {
   static const BlockSchema staticSchema = BlockSchema(
-    fields: {'militar': ClockConfigBase._militar},
+    fields: {'use24HourFormat': ClockConfigBase._use24HourFormat},
   );
 
   static BlockSchema get schema => staticSchema;
 
   @override
-  final bool militar;
+  final bool use24HourFormat;
 
-  ClockConfig({bool? militar}) : militar = militar ?? false;
+  ClockConfig({bool? use24HourFormat})
+    : use24HourFormat = use24HourFormat ?? false;
 
   factory ClockConfig.fromBlock(BlockData data) {
     Map<String, dynamic> fields = data.fields.map(
       (k, v) => MapEntry(k.value, v),
     );
-    return ClockConfig(militar: fields['militar']);
+    return ClockConfig(use24HourFormat: fields['use24HourFormat']);
   }
 
   @override
   String toString() {
     return '''ClockConfig(
-	militar = $militar
+	use24HourFormat = $use24HourFormat
 )''';
   }
 
   @override
   bool operator ==(covariant ClockConfig other) {
-    return militar == other.militar;
+    return use24HourFormat == other.use24HourFormat;
   }
 
   @override
-  int get hashCode => Object.hashAll([militar]);
+  int get hashCode => Object.hashAll([use24HourFormat]);
 }

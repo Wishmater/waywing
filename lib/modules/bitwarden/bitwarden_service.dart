@@ -308,9 +308,10 @@ class BwRunnerDummy implements BwRunner {
   }
 }
 
-@Config()
+/// Bitwarden CLI integration.
+@Config(documentationName: "BitwardenService")
 mixin BitwardenServiceConfigBase on BitwardenServiceConfigI {
-  /// Path to the bw cli
+  /// Path to the Bitwarden CLI executable.
   static const _bwPath = StringField(defaultTo: "bw");
 }
 

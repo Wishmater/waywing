@@ -22,25 +22,28 @@ enum ConfigIconVariation {
   const ConfigIconVariation(this.variation);
 }
 
-@Config()
+/// Visual theme: colors, typography, icons, rounding, and borders.
+@Config(documentationName: "Theme")
 mixin ThemeConfigBase on ThemeConfigI {
   //===========================================================================
   // Mode (light / dark)
   //===========================================================================
 
+  /// Color mode: `system`, `light`, or `dark`.
   static const _mode = EnumField(ThemeMode.values, defaultTo: ThemeMode.system);
 
   //===========================================================================
   // Font
   //===========================================================================
 
-  /// Use this to set a custom font
+  /// Custom font family. Uses the system default when unset.
   static const _fontFamily = StringField(nullable: true);
 
-  /// Set the font size
+  /// Base font size in logical pixels. Other UI sizes scale from this value.
   static const _fontSize = DoubleNumberField(defaultTo: kDefaultFontSize);
   double get fontSizeScaleFactor => fontSize / kDefaultFontSize;
 
+  /// Icon size in logical pixels. Defaults to `fontSize` when unset.
   static const __iconSize = DoubleNumberField(nullable: true);
   late final double iconSize = _iconSize ?? fontSize;
   late final double iconSizeScaleFactor = iconSize / kDefaultFontSize;
@@ -50,6 +53,7 @@ mixin ThemeConfigBase on ThemeConfigI {
   // Icons
   //===========================================================================
 
+  /// Order in which icon sources are tried when rendering an icon.
   static const _iconPriority = ListField(
     EnumField(IconType.values),
     defaultTo: [
@@ -82,10 +86,13 @@ mixin ThemeConfigBase on ThemeConfigI {
     return ValidatorSuccess();
   }
 
+  /// Flutter icon variation: `normal`, `rounded`, or `sharp`.
   static const _iconFlutterVariation = EnumField(ConfigIconVariation.values, defaultTo: ConfigIconVariation.normal);
 
+  /// Use two-tone Flutter icons. Currently not implemented.
   static const _iconFlutterTwoTone = BooleanField(defaultTo: false);
 
+  /// Flutter icon fill value between 0 and 1.
   static const _iconFlutterFill = DoubleNumberField(
     defaultTo: 0,
     validator: _iconFlutterFillValidator,
@@ -97,6 +104,7 @@ mixin ThemeConfigBase on ThemeConfigI {
     return ValidatorSuccess();
   }
 
+  /// Flutter icon weight between 100 and 700.
   static const _iconFlutterWeight = DoubleNumberField(
     defaultTo: 400,
     validator: _iconFlutterWeightValidator,
@@ -112,13 +120,25 @@ mixin ThemeConfigBase on ThemeConfigI {
   // Colors
   //===========================================================================
 
+  /// Primary seed color used to derive the Material color scheme.
   static const _primaryColor = ColorField(defaultTo: MyColor(0xFF2196F3));
+
+  /// Secondary color. Derived from `primaryColor` when unset.
   static const _secondaryColor = ColorField(nullable: true);
+
+  /// Tertiary color. Derived from `primaryColor` when unset.
   static const _tertiaryColor = ColorField(nullable: true);
+
+  /// Error color. Derived from `primaryColor` when unset.
   static const _errorColor = ColorField(nullable: true);
+
+  /// Window background color. Accepts one color or a `[light, dark]` pair.
   static const _backgroundColor = AdaptativeColorField(nullable: true);
+
+  /// Foreground color used for text and icons.
   static const _foregroundColor = ColorField(nullable: true);
 
+  /// Background opacity between 0 and 1.
   static const _backgroundOpacity = DoubleNumberField(
     defaultTo: 1.0,
     validator: _backgroundOpacityValidator,
@@ -131,6 +151,7 @@ mixin ThemeConfigBase on ThemeConfigI {
     }
   }
 
+  /// Shadow strength multiplier for elevated surfaces.
   static const _shadows = DoubleNumberField(
     defaultTo: 1.0,
     validator: _shadowsValidator,
@@ -147,24 +168,33 @@ mixin ThemeConfigBase on ThemeConfigI {
   // Rounded corners
   //===========================================================================
 
+  /// Corner radius for buttons.
   static const _buttonRounding = DoubleNumberField(defaultTo: 12);
+
+  /// Corner radius for containers, popovers, and other surfaces.
   static const _containerRounding = DoubleNumberField(defaultTo: 24);
 
   //===========================================================================
   // Borders
   //===========================================================================
 
+  /// Border width for active surfaces.
   static const _activeBorderSize = DoubleNumberField(defaultTo: 2);
 
+  /// Border width for inactive surfaces. Defaults to `activeBorderSize` when unset.
   static const __inactiveBorderSize = DoubleNumberField(nullable: true);
   double get inactiveBorderSize => _inactiveBorderSize ?? activeBorderSize;
 
-  // border gradient colors, defaults to hyprland defaults
+  /// Gradient colors for active borders.
   static const _activeBorderColors = ListField(ColorField(), defaultTo: [MyColor(0xee33ccff), MyColor(0xee00ff99)]);
+
+  /// Gradient colors for inactive borders.
   static const _inactiveBorderColors = ListField(ColorField(), defaultTo: [MyColor(0xaa595959)]);
 
-  // gradient angle in degrees (similar to hyprland borders)
+  /// Gradient angle in degrees for active borders.
   static const _activeBorderAngle = DoubleNumberField(defaultTo: 45);
+
+  /// Gradient angle in degrees for inactive borders.
   static const _inactiveBorderAngle = DoubleNumberField(defaultTo: 45);
 
   late final activeBorder = GradientBorderSide(
@@ -338,9 +368,9 @@ class WaywingTheme {
     var result = ThemeData(
       colorScheme: colorScheme,
       fontFamily: config.fontFamily,
-      splashFactory: mainConfig.animationEnable ? InkSparkle.splashFactory : NoSplash.splashFactory,
+      splashFactory: mainConfig.enableAnimations ? InkSparkle.splashFactory : NoSplash.splashFactory,
       splashColor: colorScheme.primary.withValues(alpha: 0.25),
-      highlightColor: mainConfig.animationEnable ? null : Colors.transparent,
+      highlightColor: mainConfig.enableAnimations ? null : Colors.transparent,
       hoverColor: colorScheme.onSurface.withValues(alpha: 0.04),
       focusColor: colorScheme.onSurface.withValues(alpha: colorScheme.brightness == Brightness.light ? 0.12 : 0.08),
       buttonTheme: ButtonThemeData(

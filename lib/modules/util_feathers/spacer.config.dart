@@ -11,6 +11,7 @@ part of 'spacer.dart';
 
 mixin SpacerConfigI {
   @ConfigDocDefault<double>(12)
+  /// Spacer length in logical pixels.
   double get size;
 }
 

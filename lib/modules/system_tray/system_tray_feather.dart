@@ -77,10 +77,12 @@ class SystemTrayFeather extends Feather<SystemTrayConfig> {
   );
 }
 
-@Config()
+/// System tray indicators.
+@Config(documentationName: "SystemTray")
 mixin SystemTrayConfigBase on SystemTrayConfigI {
-  /// Set the tray icon size
+  /// Tray icon size. Defaults to `theme.iconSize`.
   static const __iconSize = DoubleNumberField(nullable: true);
+
   late final double iconSize = _iconSize ?? mainConfig.theme.iconSize;
   late final double iconSizeScaleFactor = iconSize / kDefaultFontSize;
   late final double iconSizeAdapted = iconSize * TextIcon.fontToIconSizeRatio;

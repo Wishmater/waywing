@@ -3,7 +3,9 @@ import "package:config_gen/config_gen.dart";
 
 part "clock_config.config.dart";
 
-@Config()
+/// Clock display.
+@Config(documentationName: "Clock")
 mixin ClockConfigBase on ClockConfigI {
-  static const _militar = BooleanField(defaultTo: false);
+  /// Use 24-hour time (for example `13:30`) instead of 12-hour time with AM/PM.
+  static const _use24HourFormat = BooleanField(defaultTo: false);
 }

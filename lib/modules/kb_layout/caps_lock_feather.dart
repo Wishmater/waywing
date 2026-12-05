@@ -75,8 +75,10 @@ class CapsLockFeather extends Feather<CapsLockConfig> {
   }
 }
 
-@Config()
+/// Caps Lock indicator.
+@Config(documentationName: "CapsLock")
 mixin CapsLockConfigBase on CapsLockConfigI {
+  /// Keep the indicator's space reserved even when the lock is inactive.
   static const _reserveSpace = BooleanField(defaultTo: false);
 }
 

@@ -51,7 +51,7 @@ Future<void> startApp() async {
   await reloadConfig(await getConfigurationString(), path.normalize(path.absolute(getConfigurationFilePath())));
 
   WaywingServer.create(
-    mainConfig.socket ?? path.join(mainRuntimeDir.path, "waywing.sock"),
+    mainConfig.socketPath ?? path.join(mainRuntimeDir.path, "waywing.sock"),
     mainLogger.clone(properties: [LogType("WaywingServer")]),
   );
   WaywingServer.instance.init();
@@ -142,7 +142,7 @@ class AppState extends State<App> {
         themeMode: mainConfig.theme.mode,
         theme: waywingTheme.themeLight,
         darkTheme: waywingTheme.themeDark,
-        themeAnimationStyle: mainConfig.animationEnable ? null : AnimationStyle.noAnimation,
+        themeAnimationStyle: mainConfig.enableAnimations ? null : AnimationStyle.noAnimation,
         themeAnimationDuration: Duration(milliseconds: 1000),
         themeAnimationCurve: Curves.easeOutCubic,
         home: Builder(

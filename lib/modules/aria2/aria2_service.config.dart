@@ -10,8 +10,10 @@ part of 'aria2_service.dart';
 // **************************************************************************
 
 mixin Aria2ServiceConfigI {
+  /// aria2 JSON-RPC endpoint, for example `ws://localhost:6800/jsonrpc`.
   String get rpcUri;
 
+  /// aria2 RPC secret. Leave unset when the endpoint has no secret.
   String? get rpcSecret;
 }
 

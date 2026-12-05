@@ -11,22 +11,28 @@ part of 'aria2_feather.dart';
 
 mixin Aria2ConfigI {
   @ConfigDocDefault<bool>(true)
+  /// Show the current download speed.
   bool get showDownloadSpeed;
 
   @ConfigDocDefault<bool>(true)
+  /// Show the current upload speed.
   bool get showUploadSpeed;
 
   @ConfigDocDefault<bool>(false)
+  /// Show the number of active downloads.
   bool get showActiveCount;
 
   @ConfigDocDefault<bool>(false)
+  /// Show the number of waiting downloads.
   bool get showWaitingCount;
 
   @ConfigDocDefault<bool>(false)
+  /// Show the number of stopped downloads.
   bool get showStoppedCount;
 
   @ConfigDocDefault<bool>(false)
-  bool get showIndicatorsOnlyWhenNotZero;
+  /// Hide counters and speed indicators when their value is zero. Currently not implemented.
+  bool get showOnlyNonZeroIndicators;
 }
 
 class Aria2Config extends ConfigBaseI with Aria2ConfigI, Aria2ConfigBase {
@@ -37,8 +43,7 @@ class Aria2Config extends ConfigBaseI with Aria2ConfigI, Aria2ConfigBase {
       'showActiveCount': Aria2ConfigBase._showActiveCount,
       'showWaitingCount': Aria2ConfigBase._showWaitingCount,
       'showStoppedCount': Aria2ConfigBase._showStoppedCount,
-      'showIndicatorsOnlyWhenNotZero':
-          Aria2ConfigBase._showIndicatorsOnlyWhenNotZero,
+      'showOnlyNonZeroIndicators': Aria2ConfigBase._showOnlyNonZeroIndicators,
     },
   );
 
@@ -55,7 +60,7 @@ class Aria2Config extends ConfigBaseI with Aria2ConfigI, Aria2ConfigBase {
   @override
   final bool showStoppedCount;
   @override
-  final bool showIndicatorsOnlyWhenNotZero;
+  final bool showOnlyNonZeroIndicators;
 
   Aria2Config({
     bool? showDownloadSpeed,
@@ -63,13 +68,13 @@ class Aria2Config extends ConfigBaseI with Aria2ConfigI, Aria2ConfigBase {
     bool? showActiveCount,
     bool? showWaitingCount,
     bool? showStoppedCount,
-    bool? showIndicatorsOnlyWhenNotZero,
+    bool? showOnlyNonZeroIndicators,
   }) : showDownloadSpeed = showDownloadSpeed ?? true,
        showUploadSpeed = showUploadSpeed ?? true,
        showActiveCount = showActiveCount ?? false,
        showWaitingCount = showWaitingCount ?? false,
        showStoppedCount = showStoppedCount ?? false,
-       showIndicatorsOnlyWhenNotZero = showIndicatorsOnlyWhenNotZero ?? false;
+       showOnlyNonZeroIndicators = showOnlyNonZeroIndicators ?? false;
 
   factory Aria2Config.fromBlock(BlockData data) {
     Map<String, dynamic> fields = data.fields.map(
@@ -81,7 +86,7 @@ class Aria2Config extends ConfigBaseI with Aria2ConfigI, Aria2ConfigBase {
       showActiveCount: fields['showActiveCount'],
       showWaitingCount: fields['showWaitingCount'],
       showStoppedCount: fields['showStoppedCount'],
-      showIndicatorsOnlyWhenNotZero: fields['showIndicatorsOnlyWhenNotZero'],
+      showOnlyNonZeroIndicators: fields['showOnlyNonZeroIndicators'],
     );
   }
 
@@ -93,7 +98,7 @@ class Aria2Config extends ConfigBaseI with Aria2ConfigI, Aria2ConfigBase {
 	showActiveCount = $showActiveCount,
 	showWaitingCount = $showWaitingCount,
 	showStoppedCount = $showStoppedCount,
-	showIndicatorsOnlyWhenNotZero = $showIndicatorsOnlyWhenNotZero
+	showOnlyNonZeroIndicators = $showOnlyNonZeroIndicators
 )''';
   }
 
@@ -104,7 +109,7 @@ class Aria2Config extends ConfigBaseI with Aria2ConfigI, Aria2ConfigBase {
         showActiveCount == other.showActiveCount &&
         showWaitingCount == other.showWaitingCount &&
         showStoppedCount == other.showStoppedCount &&
-        showIndicatorsOnlyWhenNotZero == other.showIndicatorsOnlyWhenNotZero;
+        showOnlyNonZeroIndicators == other.showOnlyNonZeroIndicators;
   }
 
   @override
@@ -114,6 +119,6 @@ class Aria2Config extends ConfigBaseI with Aria2ConfigI, Aria2ConfigBase {
     showActiveCount,
     showWaitingCount,
     showStoppedCount,
-    showIndicatorsOnlyWhenNotZero,
+    showOnlyNonZeroIndicators,
   ]);
 }

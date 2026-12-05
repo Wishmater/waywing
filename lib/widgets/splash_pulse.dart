@@ -17,7 +17,7 @@ class SplashPulse extends StatefulWidget {
     bool pulsing = true,
     required this.child,
     super.key,
-  }) : pulsing = !mainConfig.animationEnable ? false : pulsing;
+  }) : pulsing = !mainConfig.enableAnimations ? false : pulsing;
 
   @override
   State<SplashPulse> createState() => _SplashPulseState();

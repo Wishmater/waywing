@@ -11,12 +11,15 @@ part of 'divider.dart';
 
 mixin DividerConfigI {
   @ConfigDocDefault<double>(12)
+  /// Divider length in logical pixels.
   double get size;
 
   @ConfigDocDefault<double>(2)
+  /// Divider line thickness.
   double get thickness;
 
   @ConfigDocDefault<double>(6)
+  /// Space between the divider and both ends of the bar.
   double get indent;
 }
 

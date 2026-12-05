@@ -131,14 +131,14 @@ class ModalWing extends Wing<ModalConfig> {
                     );
                   } else {
                     final screenSize = MediaQuery.sizeOf(context);
-                    final avalilableSize = Size(
+                    final availableSize = Size(
                       screenSize.width - rerservedSpace.horizontal,
                       screenSize.height - rerservedSpace.vertical,
                     );
                     result = ConstrainedBox(
                       constraints: BoxConstraints(
-                        maxWidth: min(avalilableSize.width, config.maxWidth?.toDouble() ?? double.infinity),
-                        maxHeight: max(avalilableSize.width, config.maxHeight?.toDouble() ?? double.infinity),
+                        maxWidth: min(availableSize.width, config.maxWidth?.toDouble() ?? double.infinity),
+                        maxHeight: min(availableSize.height, config.maxHeight?.toDouble() ?? double.infinity),
                       ),
                       child: ValueListenableBuilder(
                         valueListenable: feather.components,
@@ -201,11 +201,19 @@ class ModalWing extends Wing<ModalConfig> {
   }
 }
 
-@Config()
+/// A wing that displays a single feather as a modal overlay.
+@Config(documentationName: "Modal")
 mixin ModalConfigBase on ModalConfigI {
+  /// Color of the backdrop behind the modal.
   static const _barrierColor = ColorField(defaultTo: MyColor(0x8A000000));
-  static const _barrierDismissable = BooleanField(defaultTo: true);
+
+  /// Whether clicking the backdrop closes the modal. Currently not implemented.
+  static const _barrierDismissible = BooleanField(defaultTo: true);
+
+  /// Maximum modal width.
   static const _maxWidth = DoubleNumberField(nullable: true, validator: _heightWidth);
+
+  /// Maximum modal height.
   static const _maxHeight = DoubleNumberField(nullable: true, validator: _heightWidth);
 
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() =>

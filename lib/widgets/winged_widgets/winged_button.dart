@@ -218,7 +218,7 @@ class _WingedButtonState<T> extends State<WingedButton<T>> {
           focusNode: focusNode,
           highlightShape: BoxShape.rectangle,
           // TODO: 2 remove default inkwell hover effect and implement our own (with blackjack and hookers)
-          hoverDuration: mainConfig.animationEnable ? Duration(milliseconds: 200) : Duration.zero,
+          hoverDuration: mainConfig.enableAnimations ? Duration(milliseconds: 200) : Duration.zero,
           // hoverColor: Colors.transparent,
           borderRadius: borderRadius,
           onTap: widget.onTap == null || snapshot.connectionState != ConnectionState.done

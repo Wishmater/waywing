@@ -11,19 +11,24 @@ part of 'nm_config.dart';
 
 mixin NetworkManagerConfigI {
   @ConfigDocDefault<bool>(false)
+  /// Show the active connection name next to the network icon.
   bool get showConnectionNameIndicator;
 
   @ConfigDocDefault<bool>(false)
+  /// Show upload throughput.
   bool get showUploadIndicator;
 
   @ConfigDocDefault<bool>(false)
+  /// Show download throughput.
   bool get showDownloadIndicator;
 
   @ConfigDocDefault<bool>(true)
+  /// Show a combined throughput indicator.
   bool get showThroughputIndicator;
 
   @ConfigDocDefault<List<String>>(<String>[])
-  List<String> get deviceTypeFilter;
+  /// NetworkManager device types to exclude, for example `"loopback"`.
+  List<String> get excludedDeviceTypes;
 }
 
 class NetworkManagerConfig extends ConfigBaseI
@@ -36,7 +41,7 @@ class NetworkManagerConfig extends ConfigBaseI
       'showDownloadIndicator': NetworkManagerConfigBase._showDownloadIndicator,
       'showThroughputIndicator':
           NetworkManagerConfigBase._showThroughputIndicator,
-      'deviceTypeFilter': NetworkManagerConfigBase._deviceTypeFilter,
+      'excludedDeviceTypes': NetworkManagerConfigBase._excludedDeviceTypes,
     },
   );
 
@@ -51,19 +56,19 @@ class NetworkManagerConfig extends ConfigBaseI
   @override
   final bool showThroughputIndicator;
   @override
-  final List<String> deviceTypeFilter;
+  final List<String> excludedDeviceTypes;
 
   NetworkManagerConfig({
     bool? showConnectionNameIndicator,
     bool? showUploadIndicator,
     bool? showDownloadIndicator,
     bool? showThroughputIndicator,
-    List<String>? deviceTypeFilter,
+    List<String>? excludedDeviceTypes,
   }) : showConnectionNameIndicator = showConnectionNameIndicator ?? false,
        showUploadIndicator = showUploadIndicator ?? false,
        showDownloadIndicator = showDownloadIndicator ?? false,
        showThroughputIndicator = showThroughputIndicator ?? true,
-       deviceTypeFilter = deviceTypeFilter ?? <String>[];
+       excludedDeviceTypes = excludedDeviceTypes ?? <String>[];
 
   factory NetworkManagerConfig.fromBlock(BlockData data) {
     Map<String, dynamic> fields = data.fields.map(
@@ -74,7 +79,7 @@ class NetworkManagerConfig extends ConfigBaseI
       showUploadIndicator: fields['showUploadIndicator'],
       showDownloadIndicator: fields['showDownloadIndicator'],
       showThroughputIndicator: fields['showThroughputIndicator'],
-      deviceTypeFilter: fields['deviceTypeFilter'],
+      excludedDeviceTypes: fields['excludedDeviceTypes'],
     );
   }
 
@@ -85,7 +90,7 @@ class NetworkManagerConfig extends ConfigBaseI
 	showUploadIndicator = $showUploadIndicator,
 	showDownloadIndicator = $showDownloadIndicator,
 	showThroughputIndicator = $showThroughputIndicator,
-	deviceTypeFilter = $deviceTypeFilter
+	excludedDeviceTypes = $excludedDeviceTypes
 )''';
   }
 
@@ -95,7 +100,7 @@ class NetworkManagerConfig extends ConfigBaseI
         showUploadIndicator == other.showUploadIndicator &&
         showDownloadIndicator == other.showDownloadIndicator &&
         showThroughputIndicator == other.showThroughputIndicator &&
-        deviceTypeFilter == other.deviceTypeFilter;
+        excludedDeviceTypes == other.excludedDeviceTypes;
   }
 
   @override
@@ -104,52 +109,54 @@ class NetworkManagerConfig extends ConfigBaseI
     showUploadIndicator,
     showDownloadIndicator,
     showThroughputIndicator,
-    deviceTypeFilter,
+    excludedDeviceTypes,
   ]);
 }
 
 mixin NetworkManagerServiceConfigI {
   @ConfigDocDefault<List<String>>(<String>[])
-  List<String> get deviceTypeFilter;
+  /// NetworkManager device types that are hidden from all network indicators.
+  List<String> get excludedDeviceTypes;
 }
 
 class NetworkManagerServiceConfig extends ConfigBaseI
     with NetworkManagerServiceConfigI, NetworkManagerServiceConfigBase {
   static const BlockSchema staticSchema = BlockSchema(
     fields: {
-      'deviceTypeFilter': NetworkManagerServiceConfigBase._deviceTypeFilter,
+      'excludedDeviceTypes':
+          NetworkManagerServiceConfigBase._excludedDeviceTypes,
     },
   );
 
   static BlockSchema get schema => staticSchema;
 
   @override
-  final List<String> deviceTypeFilter;
+  final List<String> excludedDeviceTypes;
 
-  NetworkManagerServiceConfig({List<String>? deviceTypeFilter})
-    : deviceTypeFilter = deviceTypeFilter ?? <String>[];
+  NetworkManagerServiceConfig({List<String>? excludedDeviceTypes})
+    : excludedDeviceTypes = excludedDeviceTypes ?? <String>[];
 
   factory NetworkManagerServiceConfig.fromBlock(BlockData data) {
     Map<String, dynamic> fields = data.fields.map(
       (k, v) => MapEntry(k.value, v),
     );
     return NetworkManagerServiceConfig(
-      deviceTypeFilter: fields['deviceTypeFilter'],
+      excludedDeviceTypes: fields['excludedDeviceTypes'],
     );
   }
 
   @override
   String toString() {
     return '''NetworkManagerServiceConfig(
-	deviceTypeFilter = $deviceTypeFilter
+	excludedDeviceTypes = $excludedDeviceTypes
 )''';
   }
 
   @override
   bool operator ==(covariant NetworkManagerServiceConfig other) {
-    return deviceTypeFilter == other.deviceTypeFilter;
+    return excludedDeviceTypes == other.excludedDeviceTypes;
   }
 
   @override
-  int get hashCode => Object.hashAll([deviceTypeFilter]);
+  int get hashCode => Object.hashAll([excludedDeviceTypes]);
 }

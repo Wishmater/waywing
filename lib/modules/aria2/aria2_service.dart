@@ -139,8 +139,12 @@ class Aria2Service extends Service<Aria2ServiceConfig> {
   }
 }
 
-@Config()
+/// aria2 download service.
+@Config(documentationName: "Aria2Service")
 mixin Aria2ServiceConfigBase on Aria2ServiceConfigI {
+  /// aria2 JSON-RPC endpoint, for example `ws://localhost:6800/jsonrpc`.
   static const _rpcUri = StringField();
+
+  /// aria2 RPC secret. Leave unset when the endpoint has no secret.
   static const _rpcSecret = StringField(nullable: true);
 }

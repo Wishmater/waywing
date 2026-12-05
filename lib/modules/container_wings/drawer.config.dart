@@ -11,6 +11,7 @@ part of 'drawer.dart';
 
 mixin DrawerConfigI {
   @ConfigDocDefault<ScreenEdge>(ScreenEdge.bottom)
+  /// Screen edge from which the drawer appears.
   ScreenEdge get side;
   List<(String, Object)> get dynamicSchemas;
 }

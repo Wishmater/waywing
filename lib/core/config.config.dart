@@ -11,37 +11,54 @@ part of 'config.dart';
 
 mixin MainConfigI {
   @ConfigDocDefault<int>(0)
+  /// Index of the output where the layer surfaces are created.
   int get monitor;
 
-  String? get socket;
+  /// Path to the Unix socket used by the Waywing control server.
+  ///
+  /// Defaults to `$XDG_RUNTIME_DIR/waywing/waywing.sock`.
+  String? get socketPath;
 
   @ConfigDocDefault<bool>(kReleaseMode)
+  /// Whether to add a full-screen input barrier while a popover is open.
   bool get focusGrab;
 
   @ConfigDocDefault<bool>(true)
+  /// Whether containers focus themselves when the pointer enters and unfocus when it leaves.
   bool get focusContainerOnMouseOver;
 
   @ConfigDocDefault<bool>(true)
-  bool get animationEnable;
+  /// Master switch for motion and animations.
+  bool get enableAnimations;
 
   @ConfigDocDefault<double>(1)
+  /// Animation speed multiplier. Higher values make animations faster.
   double get animationSpeed;
 
   @ConfigDocDefault<double>(1)
+  /// Animation damping multiplier. Higher values reduce oscillation.
   double get animationDamping;
 
   @ConfigDocDefault<AnimationFitting>(AnimationFitting.clip)
+  /// How content that does not fit is animated: `clip` or `stretch`.
   AnimationFitting get animationFitting;
 
   @ConfigDocDefault<AnimationSwitching>(AnimationSwitching.fadeThrough)
+  /// How switching between views is animated: `fadeThrough` or `slide`.
   AnimationSwitching get animationSwitching;
 
   @ConfigDocDefault<bool>(false)
+  /// Whether layer surfaces may request keyboard focus from the compositor.
   bool get requestKeyboardFocus;
 
   @ConfigDocDefault<bool>(false)
+  /// Show debug tooltips describing how icons were resolved.
   bool get internalDebugIcons;
+
+  /// Logging configuration.
   LoggingConfig get logging;
+
+  /// Theme configuration.
   ThemeConfig get theme;
   List<(String, Object)> get dynamicSchemas;
 }
@@ -55,10 +72,10 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
     canBeMissingSchemas: {},
     fields: {
       'monitor': MainConfigBase._monitor,
-      'socket': MainConfigBase._socket,
+      'socketPath': MainConfigBase._socketPath,
       'focusGrab': MainConfigBase._focusGrab,
       'focusContainerOnMouseOver': MainConfigBase._focusContainerOnMouseOver,
-      'animationEnable': MainConfigBase._animationEnable,
+      'enableAnimations': MainConfigBase._enableAnimations,
       'animationSpeed': MainConfigBase._animationSpeed,
       'animationDamping': MainConfigBase._animationDamping,
       'animationFitting': MainConfigBase._animationFitting,
@@ -90,13 +107,13 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   @override
   final int monitor;
   @override
-  final String? socket;
+  final String? socketPath;
   @override
   final bool focusGrab;
   @override
   final bool focusContainerOnMouseOver;
   @override
-  final bool animationEnable;
+  final bool enableAnimations;
   @override
   final double animationSpeed;
   @override
@@ -117,10 +134,10 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
 
   MainConfig({
     int? monitor,
-    this.socket,
+    this.socketPath,
     bool? focusGrab,
     bool? focusContainerOnMouseOver,
-    bool? animationEnable,
+    bool? enableAnimations,
     double? animationSpeed,
     double? animationDamping,
     AnimationFitting? animationFitting,
@@ -133,7 +150,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   }) : monitor = monitor ?? 0,
        focusGrab = focusGrab ?? kReleaseMode,
        focusContainerOnMouseOver = focusContainerOnMouseOver ?? true,
-       animationEnable = animationEnable ?? true,
+       enableAnimations = enableAnimations ?? true,
        animationSpeed = animationSpeed ?? 1,
        animationDamping = animationDamping ?? 1,
        animationFitting = animationFitting ?? AnimationFitting.clip,
@@ -161,10 +178,10 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
     return MainConfig(
       dynamicSchemas: dynamicSchemas,
       monitor: fields['monitor'],
-      socket: fields['socket'],
+      socketPath: fields['socketPath'],
       focusGrab: fields['focusGrab'],
       focusContainerOnMouseOver: fields['focusContainerOnMouseOver'],
-      animationEnable: fields['animationEnable'],
+      enableAnimations: fields['enableAnimations'],
       animationSpeed: fields['animationSpeed'],
       animationDamping: fields['animationDamping'],
       animationFitting: fields['animationFitting'],
@@ -180,10 +197,10 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   String toString() {
     return '''MainConfig(
 	monitor = $monitor,
-	socket = $socket,
+	socketPath = $socketPath,
 	focusGrab = $focusGrab,
 	focusContainerOnMouseOver = $focusContainerOnMouseOver,
-	animationEnable = $animationEnable,
+	enableAnimations = $enableAnimations,
 	animationSpeed = $animationSpeed,
 	animationDamping = $animationDamping,
 	animationFitting = $animationFitting,
@@ -199,10 +216,10 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   @override
   bool operator ==(covariant MainConfig other) {
     return monitor == other.monitor &&
-        socket == other.socket &&
+        socketPath == other.socketPath &&
         focusGrab == other.focusGrab &&
         focusContainerOnMouseOver == other.focusContainerOnMouseOver &&
-        animationEnable == other.animationEnable &&
+        enableAnimations == other.enableAnimations &&
         animationSpeed == other.animationSpeed &&
         animationDamping == other.animationDamping &&
         animationFitting == other.animationFitting &&
@@ -217,10 +234,10 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   @override
   int get hashCode => Object.hashAll([
     monitor,
-    socket,
+    socketPath,
     focusGrab,
     focusContainerOnMouseOver,
-    animationEnable,
+    enableAnimations,
     animationSpeed,
     animationDamping,
     animationFitting,

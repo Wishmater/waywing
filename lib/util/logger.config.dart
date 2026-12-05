@@ -11,12 +11,15 @@ part of 'logger.dart';
 
 mixin LoggingConfigI {
   @ConfigDocDefault<Level>((kDebugMode ? Level.trace : Level.info))
+  /// Minimum level for log messages not covered by `typeLevelFilters`.
   Level get levelFilter;
 
   @ConfigDocDefault<Map<String, Level>>(<String, Level>{})
+  /// Per-logger level overrides, keyed by logger type name.
   Map<String, Level> get typeLevelFilters;
 
-  String? get output;
+  /// File path to write logs to. When unset, logs are not written to a file.
+  String? get outputPath;
 }
 
 class LoggingConfig extends ConfigBaseI with LoggingConfigI, LoggingConfigBase {
@@ -24,7 +27,7 @@ class LoggingConfig extends ConfigBaseI with LoggingConfigI, LoggingConfigBase {
     fields: {
       'levelFilter': LoggingConfigBase._levelFilter,
       'typeLevelFilters': LoggingConfigBase._typeLevelFilters,
-      'output': LoggingConfigBase._output,
+      'outputPath': LoggingConfigBase._outputPath,
     },
   );
 
@@ -35,12 +38,12 @@ class LoggingConfig extends ConfigBaseI with LoggingConfigI, LoggingConfigBase {
   @override
   final Map<String, Level> typeLevelFilters;
   @override
-  final String? output;
+  final String? outputPath;
 
   LoggingConfig({
     Level? levelFilter,
     Map<String, Level>? typeLevelFilters,
-    this.output,
+    this.outputPath,
   }) : levelFilter = levelFilter ?? (kDebugMode ? Level.trace : Level.info),
        typeLevelFilters = typeLevelFilters ?? <String, Level>{};
 
@@ -51,7 +54,7 @@ class LoggingConfig extends ConfigBaseI with LoggingConfigI, LoggingConfigBase {
     return LoggingConfig(
       levelFilter: fields['levelFilter'],
       typeLevelFilters: fields['typeLevelFilters'],
-      output: fields['output'],
+      outputPath: fields['outputPath'],
     );
   }
 
@@ -60,7 +63,7 @@ class LoggingConfig extends ConfigBaseI with LoggingConfigI, LoggingConfigBase {
     return '''LoggingConfig(
 	levelFilter = $levelFilter,
 	typeLevelFilters = $typeLevelFilters,
-	output = $output
+	outputPath = $outputPath
 )''';
   }
 
@@ -68,9 +71,10 @@ class LoggingConfig extends ConfigBaseI with LoggingConfigI, LoggingConfigBase {
   bool operator ==(covariant LoggingConfig other) {
     return levelFilter == other.levelFilter &&
         typeLevelFilters == other.typeLevelFilters &&
-        output == other.output;
+        outputPath == other.outputPath;
   }
 
   @override
-  int get hashCode => Object.hashAll([levelFilter, typeLevelFilters, output]);
+  int get hashCode =>
+      Object.hashAll([levelFilter, typeLevelFilters, outputPath]);
 }

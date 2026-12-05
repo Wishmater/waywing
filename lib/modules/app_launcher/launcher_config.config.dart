@@ -10,8 +10,10 @@ part of 'launcher_config.dart';
 // **************************************************************************
 
 mixin LauncherConfigI {
-  String? get terminal;
+  /// Terminal executable used for applications that request to run in a terminal.
+  String? get terminalCommand;
 
+  /// Application icon size. Defaults to the current XDG icon theme size.
   int? get iconSize;
 }
 
@@ -19,7 +21,7 @@ class LauncherConfig extends ConfigBaseI
     with LauncherConfigI, LauncherConfigBase {
   static const BlockSchema staticSchema = BlockSchema(
     fields: {
-      'terminal': LauncherConfigBase._terminal,
+      'terminalCommand': LauncherConfigBase._terminalCommand,
       'iconSize': LauncherConfigBase._iconSize,
     },
   );
@@ -27,18 +29,18 @@ class LauncherConfig extends ConfigBaseI
   static BlockSchema get schema => staticSchema;
 
   @override
-  final String? terminal;
+  final String? terminalCommand;
   @override
   final int? iconSize;
 
-  LauncherConfig({this.terminal, this.iconSize});
+  LauncherConfig({this.terminalCommand, this.iconSize});
 
   factory LauncherConfig.fromBlock(BlockData data) {
     Map<String, dynamic> fields = data.fields.map(
       (k, v) => MapEntry(k.value, v),
     );
     return LauncherConfig(
-      terminal: fields['terminal'],
+      terminalCommand: fields['terminalCommand'],
       iconSize: fields['iconSize'],
     );
   }
@@ -46,16 +48,17 @@ class LauncherConfig extends ConfigBaseI
   @override
   String toString() {
     return '''LauncherConfig(
-	terminal = $terminal,
+	terminalCommand = $terminalCommand,
 	iconSize = $iconSize
 )''';
   }
 
   @override
   bool operator ==(covariant LauncherConfig other) {
-    return terminal == other.terminal && iconSize == other.iconSize;
+    return terminalCommand == other.terminalCommand &&
+        iconSize == other.iconSize;
   }
 
   @override
-  int get hashCode => Object.hashAll([terminal, iconSize]);
+  int get hashCode => Object.hashAll([terminalCommand, iconSize]);
 }

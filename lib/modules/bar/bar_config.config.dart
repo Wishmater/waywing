@@ -11,40 +11,55 @@ part of 'bar_config.dart';
 
 mixin BarConfigI {
   @ConfigDocDefault<ScreenEdge>(ScreenEdge.bottom)
+  /// Screen edge where the bar is anchored.
   ScreenEdge get side;
 
   @ConfigDocDefault<int>(30)
+  /// Bar thickness in logical pixels.
   int get size;
 
   @ConfigDocDefault<double>(0)
+  /// Margin between the bar and the left screen edge.
   double get marginLeft;
 
   @ConfigDocDefault<double>(0)
+  /// Margin between the bar and the right screen edge.
   double get marginRight;
 
   @ConfigDocDefault<double>(0)
+  /// Margin between the bar and the top screen edge.
   double get marginTop;
 
   @ConfigDocDefault<double>(0)
+  /// Margin between the bar and the bottom screen edge.
   double get marginBottom;
 
+  /// Space reserved on the left edge. Defaults to the bar size when the bar is on the left.
   double? get _exclusiveSizeLeft;
 
+  /// Space reserved on the right edge. Defaults to the bar size when the bar is on the right.
   double? get _exclusiveSizeRight;
 
+  /// Space reserved on the top edge. Defaults to the bar size when the bar is on the top.
   double? get _exclusiveSizeTop;
 
+  /// Space reserved on the bottom edge. Defaults to the bar size when the bar is on the bottom.
   double? get _exclusiveSizeBottom;
 
   @ConfigDocDefault<BarContainerType>(BarContainerType.full)
+  /// How the bar draws its background: `full`, `section`, `button`, or `none`.
   BarContainerType get containerType;
 
+  /// Corner radius for the bar container. Defaults to `theme.containerRounding`.
   double? get _rounding;
 
+  /// Shadow strength multiplier for the bar. Defaults to `1`.
   double? get _shadows;
 
+  /// Minimum size of bar indicators. Defaults to the bar size.
   double? get _indicatorMinSize;
 
+  /// Padding between indicators and the bar edge. Defaults to `size / 8`.
   double? get _indicatorPadding;
   List<(String, Object)> get dynamicSchemas;
 }

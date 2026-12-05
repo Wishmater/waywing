@@ -72,7 +72,9 @@ class NumLockFeather extends Feather<NumLockConfig> {
   }
 }
 
-@Config()
+/// Num Lock indicator.
+@Config(documentationName: "NumLock")
 mixin NumLockConfigBase on NumLockConfigI {
+  /// Keep the indicator's space reserved even when the lock is inactive.
   static const _reserveSpace = BooleanField(defaultTo: false);
 }

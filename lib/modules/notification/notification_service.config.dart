@@ -10,12 +10,15 @@ part of 'notification_service.dart';
 // **************************************************************************
 
 mixin NotificationsServiceConfigI {
-  String? get soundDefaultFilename;
+  /// Sound file played for notifications that do not specify their own sound.
+  String? get defaultSoundFile;
 
   @ConfigDocDefault<Duration>(Duration(minutes: 1))
+  /// Minimum time between repeated sounds for the same application.
   Duration get soundCooldown;
 
   @ConfigDocDefault<int>(100)
+  /// Notification sound volume between 0 and 100.
   int get soundVolume;
 }
 
@@ -23,8 +26,7 @@ class NotificationsServiceConfig extends ConfigBaseI
     with NotificationsServiceConfigI, NotificationsServiceConfigBase {
   static const BlockSchema staticSchema = BlockSchema(
     fields: {
-      'soundDefaultFilename':
-          NotificationsServiceConfigBase._soundDefaultFilename,
+      'defaultSoundFile': NotificationsServiceConfigBase._defaultSoundFile,
       'soundCooldown': NotificationsServiceConfigBase._soundCooldown,
       'soundVolume': NotificationsServiceConfigBase._soundVolume,
     },
@@ -33,14 +35,14 @@ class NotificationsServiceConfig extends ConfigBaseI
   static BlockSchema get schema => staticSchema;
 
   @override
-  final String? soundDefaultFilename;
+  final String? defaultSoundFile;
   @override
   final Duration soundCooldown;
   @override
   final int soundVolume;
 
   NotificationsServiceConfig({
-    this.soundDefaultFilename,
+    this.defaultSoundFile,
     Duration? soundCooldown,
     int? soundVolume,
   }) : soundCooldown = soundCooldown ?? Duration(minutes: 1),
@@ -51,7 +53,7 @@ class NotificationsServiceConfig extends ConfigBaseI
       (k, v) => MapEntry(k.value, v),
     );
     return NotificationsServiceConfig(
-      soundDefaultFilename: fields['soundDefaultFilename'],
+      defaultSoundFile: fields['defaultSoundFile'],
       soundCooldown: fields['soundCooldown'],
       soundVolume: fields['soundVolume'],
     );
@@ -60,7 +62,7 @@ class NotificationsServiceConfig extends ConfigBaseI
   @override
   String toString() {
     return '''NotificationsServiceConfig(
-	soundDefaultFilename = $soundDefaultFilename,
+	defaultSoundFile = $defaultSoundFile,
 	soundCooldown = $soundCooldown,
 	soundVolume = $soundVolume
 )''';
@@ -68,12 +70,12 @@ class NotificationsServiceConfig extends ConfigBaseI
 
   @override
   bool operator ==(covariant NotificationsServiceConfig other) {
-    return soundDefaultFilename == other.soundDefaultFilename &&
+    return defaultSoundFile == other.defaultSoundFile &&
         soundCooldown == other.soundCooldown &&
         soundVolume == other.soundVolume;
   }
 
   @override
   int get hashCode =>
-      Object.hashAll([soundDefaultFilename, soundCooldown, soundVolume]);
+      Object.hashAll([defaultSoundFile, soundCooldown, soundVolume]);
 }

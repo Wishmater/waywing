@@ -49,7 +49,9 @@ class SpacerFeather extends Feather<SpacerConfig> {
   );
 }
 
-@Config()
+/// Empty space between feathers.
+@Config(documentationName: "Spacer")
 mixin SpacerConfigBase on SpacerConfigI {
+  /// Spacer length in logical pixels.
   static const _size = DoubleNumberField(defaultTo: 12);
 }

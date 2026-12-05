@@ -61,9 +61,15 @@ class DividerFeather extends Feather<DividerConfig> {
   );
 }
 
-@Config()
+/// Line divider between feathers.
+@Config(documentationName: "Divider")
 mixin DividerConfigBase on DividerConfigI {
+  /// Divider length in logical pixels.
   static const _size = DoubleNumberField(defaultTo: 12);
+
+  /// Divider line thickness.
   static const _thickness = DoubleNumberField(defaultTo: 2);
+
+  /// Space between the divider and both ends of the bar.
   static const _indent = DoubleNumberField(defaultTo: 6);
 }

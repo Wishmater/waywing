@@ -10,20 +10,20 @@ part of 'session_service.dart';
 // **************************************************************************
 
 mixin SessionServiceConfigI {
-  /// The command used to lock the screen, if this is not set then the
-  /// systemd integration will be used
+  /// Command and arguments used to lock the screen. When unset, the systemd
+  /// integration is used.
   List<String>? get lockCommand;
 
-  /// The command used to put the device to sleep, if this is not set then the
-  /// systemd integration will be used
+  /// Command and arguments used to put the device to sleep. When unset, the
+  /// systemd integration is used.
   List<String>? get sleepCommand;
 
-  /// The command used to reboot the device, if this is not set then the
-  /// systemd integration will be used
+  /// Command and arguments used to reboot the device. When unset, the systemd
+  /// integration is used.
   List<String>? get rebootCommand;
 
-  /// The command used to shutdown the device, if this is not set then the
-  /// systemd integration will be used
+  /// Command and arguments used to shut the device down. When unset, the
+  /// systemd integration is used.
   List<String>? get poweroffCommand;
 }
 

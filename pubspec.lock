@@ -279,11 +279,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      resolved-ref: "84b4df54332bfa9898d4a2031de176d7b1d27f82"
+      resolved-ref: "262f0abf44e92f9922503482da54f76a0ee9855e"
       tag-pattern: "{{version}}"
       url: "https://github.com/Wishmater/config_gen"
     source: git
-    version: "0.0.19"
+    version: "0.0.20"
   convert:
     dependency: transitive
     description:

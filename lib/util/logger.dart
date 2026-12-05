@@ -11,14 +11,20 @@ part "logger.config.dart";
 
 late Logger mainLogger;
 
-@Config()
+/// Logging configuration.
+@Config(documentationName: "Logging")
 mixin LoggingConfigBase on LoggingConfigI {
+  /// Minimum level for log messages not covered by `typeLevelFilters`.
   static const _levelFilter = EnumField(
     Level.values,
     defaultTo: (kDebugMode ? Level.trace : Level.info),
   ); // TODO fix in config_gen add automatic parentesis on this cases
+
+  /// Per-logger level overrides, keyed by logger type name.
   static const _typeLevelFilters = MapField(StringField(), EnumField(Level.values), defaultTo: <String, Level>{});
-  static const _output = StringField(nullable: true);
+
+  /// File path to write logs to. When unset, logs are not written to a file.
+  static const _outputPath = StringField(nullable: true);
 }
 
 Future<void> initializeLogger() async {
@@ -31,7 +37,7 @@ Future<void> initializeLogger() async {
 }
 
 void updateLoggerConfig(LoggingConfig config) {
-  (mainLogger.output.value as Output).filePath = config.output;
+  (mainLogger.output.value as Output).filePath = config.outputPath;
   (mainLogger.filter.value as Filter)._defaultLevel = config.levelFilter;
   (mainLogger.filter.value as Filter)._types = config.typeLevelFilters.mapKeys((e) => LogType(e.key));
 }

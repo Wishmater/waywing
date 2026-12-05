@@ -68,21 +68,38 @@ class FrameWing extends Wing<FrameConfig> {
   }
 }
 
-@Config()
+/// A frame wing that draws a border around the screen.
+@Config(documentationName: "Frame")
 mixin FrameConfigBase on FrameConfigI {
   // TODO: 2 validate >= 0
+  /// Frame thickness in logical pixels on all sides.
   static const _size = DoubleNumberField(defaultTo: 12);
+
+  /// Left frame thickness. Defaults to `size`.
   static const __sizeLeft = DoubleNumberField(nullable: true);
+
   double get sizeLeft => _sizeLeft ?? size;
+
+  /// Right frame thickness. Defaults to `size`.
   static const __sizeRight = DoubleNumberField(nullable: true);
+
   double get sizeRight => _sizeRight ?? size;
+
+  /// Top frame thickness. Defaults to `size`.
   static const __sizeTop = DoubleNumberField(nullable: true);
+
   double get sizeTop => _sizeTop ?? size;
+
+  /// Bottom frame thickness. Defaults to `size`.
   static const __sizeBottom = DoubleNumberField(nullable: true);
+
   double get sizeBottom => _sizeBottom ?? size;
+
   EdgeInsets get edgeInsets => EdgeInsets.fromLTRB(sizeLeft, sizeTop, sizeRight, sizeBottom);
 
+  /// Frame corner radius. Defaults to `theme.containerRounding`.
   static const __rounding = DoubleNumberField(nullable: true);
+
   double get rounding => _rounding ?? mainConfig.theme.containerRounding;
 }
 

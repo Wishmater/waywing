@@ -65,14 +65,25 @@ late MainConfig _config;
 typedef SchemaBuilder = BlockSchema Function();
 typedef ConfigBuilder<Conf> = Conf Function(BlockData map);
 
-@Config()
+/// Top-level configuration for the Waywing shell.
+@Config(documentationName: "Main")
 mixin MainConfigBase on MainConfigI {
   // TODO: 2 each wing should declare its monitor, instead of having it here globally
   // This requires a big refactor in window_utils
+
+  /// Index of the output where the layer surfaces are created.
   static const _monitor = IntegerNumberField(defaultTo: 0);
-  static const _socket = StringField(nullable: true);
+
+  /// Path to the Unix socket used by the Waywing control server.
+  ///
+  /// Defaults to `$XDG_RUNTIME_DIR/waywing/waywing.sock`.
+  static const _socketPath = StringField(nullable: true);
+
+  /// Whether to add a full-screen input barrier while a popover is open.
   static const _focusGrab = BooleanField(defaultTo: kReleaseMode);
   // TODO: 2 flutter focus still does some weird shit when this is set to false, needs some debugging
+
+  /// Whether containers focus themselves when the pointer enters and unfocus when it leaves.
   static const _focusContainerOnMouseOver = BooleanField(defaultTo: true);
 
   // TODO: 3 validate that at least 1 wing is added (at least warn, prefer hard error)
@@ -81,18 +92,26 @@ mixin MainConfigBase on MainConfigI {
   // Animations
   //===========================================================================
 
-  static const _animationEnable = BooleanField(defaultTo: true);
+  /// Master switch for motion and animations.
+  static const _enableAnimations = BooleanField(defaultTo: true);
+
+  /// Animation speed multiplier. Higher values make animations faster.
   static const _animationSpeed = DoubleNumberField(defaultTo: 1); // stiffness
-  static const _animationDamping = DoubleNumberField(defaultTo: 1);
   // TODO: 3 validate that these () are >=0 and maybe an upper bound as well
 
+  /// Animation damping multiplier. Higher values reduce oscillation.
+  static const _animationDamping = DoubleNumberField(defaultTo: 1);
+
+  /// How content that does not fit is animated: `clip` or `stretch`.
   static const _animationFitting = EnumField(AnimationFitting.values, defaultTo: AnimationFitting.clip);
+
+  /// How switching between views is animated: `fadeThrough` or `slide`.
   static const _animationSwitching = EnumField(AnimationSwitching.values, defaultTo: AnimationSwitching.fadeThrough);
 
   late final motions = MaterialSpringMotionValues(
     // increasing damping will still speed and decreasing dambing will increase speed,
     // multiplying stiffness by damping causes damping changes to not affect speed as much.
-    enableAnimations: animationEnable, // TODO: 1 This does not get affected by configuration changes. Fix it.
+    enableAnimations: enableAnimations, // TODO: 1 This does not get affected by configuration changes. Fix it.
     stiffness: animationSpeed * animationDamping,
     damping: animationDamping,
   );
@@ -101,6 +120,7 @@ mixin MainConfigBase on MainConfigI {
   // Layer settings
   //===========================================================================
 
+  /// Whether layer surfaces may request keyboard focus from the compositor.
   static const _requestKeyboardFocus = BooleanField(defaultTo: false);
 
   late final ValueListenable<EdgeInsets> exclusiveSize = DerivedValueNotifier(
@@ -120,8 +140,11 @@ mixin MainConfigBase on MainConfigI {
   // Add config tables defined in other files
   //===========================================================================
 
+  /// Logging configuration.
   @SchemaFieldAnnot()
   static const _Logging = LoggingConfig.staticSchema; // ignore: constant_identifier_names
+
+  /// Theme configuration.
   @SchemaFieldAnnot()
   static const _Theme = ThemeConfig.staticSchema; // ignore: constant_identifier_names
 
@@ -138,6 +161,8 @@ mixin MainConfigBase on MainConfigI {
   //===========================================================================
   // Internal experimental options
   //===========================================================================
+
+  /// Show debug tooltips describing how icons were resolved.
   static const _internalDebugIcons = BooleanField(defaultTo: false);
 
   //===========================================================================
@@ -165,7 +190,8 @@ mixin MainConfigBase on MainConfigI {
   }
 }
 
-@Config()
+/// Container for the `Wings` and `Defaults` blocks.
+@Config(documentationName: "Wings & Defaults")
 mixin FeathersContainerBase on FeathersContainerI {
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() =>
       featherRegistry.getDynamicFeathersSchemas();

@@ -11,13 +11,17 @@ part of 'modal.dart';
 
 mixin ModalConfigI {
   @ConfigDocDefault<MyColor>(MyColor(0x8A000000))
+  /// Color of the backdrop behind the modal.
   MyColor get barrierColor;
 
   @ConfigDocDefault<bool>(true)
-  bool get barrierDismissable;
+  /// Whether clicking the backdrop closes the modal. Currently not implemented.
+  bool get barrierDismissible;
 
+  /// Maximum modal width.
   double? get maxWidth;
 
+  /// Maximum modal height.
   double? get maxHeight;
   List<(String, Object)> get dynamicSchemas;
 }
@@ -26,7 +30,7 @@ class ModalConfig extends ConfigBaseI with ModalConfigI, ModalConfigBase {
   static const BlockSchema staticSchema = BlockSchema(
     fields: {
       'barrierColor': ModalConfigBase._barrierColor,
-      'barrierDismissable': ModalConfigBase._barrierDismissable,
+      'barrierDismissible': ModalConfigBase._barrierDismissible,
       'maxWidth': ModalConfigBase._maxWidth,
       'maxHeight': ModalConfigBase._maxHeight,
     },
@@ -54,7 +58,7 @@ class ModalConfig extends ConfigBaseI with ModalConfigI, ModalConfigBase {
   @override
   final MyColor barrierColor;
   @override
-  final bool barrierDismissable;
+  final bool barrierDismissible;
   @override
   final double? maxWidth;
   @override
@@ -62,12 +66,12 @@ class ModalConfig extends ConfigBaseI with ModalConfigI, ModalConfigBase {
 
   ModalConfig({
     MyColor? barrierColor,
-    bool? barrierDismissable,
+    bool? barrierDismissible,
     this.maxWidth,
     this.maxHeight,
     required this.dynamicSchemas,
   }) : barrierColor = barrierColor ?? MyColor(0x8A000000),
-       barrierDismissable = barrierDismissable ?? true;
+       barrierDismissible = barrierDismissible ?? true;
 
   factory ModalConfig.fromBlock(BlockData data) {
     Map<String, dynamic> fields = data.fields.map(
@@ -88,7 +92,7 @@ class ModalConfig extends ConfigBaseI with ModalConfigI, ModalConfigBase {
     return ModalConfig(
       dynamicSchemas: dynamicSchemas,
       barrierColor: fields['barrierColor'],
-      barrierDismissable: fields['barrierDismissable'],
+      barrierDismissible: fields['barrierDismissible'],
       maxWidth: fields['maxWidth'],
       maxHeight: fields['maxHeight'],
     );
@@ -98,7 +102,7 @@ class ModalConfig extends ConfigBaseI with ModalConfigI, ModalConfigBase {
   String toString() {
     return '''ModalConfig(
 	barrierColor = $barrierColor,
-	barrierDismissable = $barrierDismissable,
+	barrierDismissible = $barrierDismissible,
 	maxWidth = $maxWidth,
 	maxHeight = $maxHeight,
 	dynamicSchemas = ${dynamicSchemas.toString().split("\n").join("\n\t")}
@@ -108,7 +112,7 @@ class ModalConfig extends ConfigBaseI with ModalConfigI, ModalConfigBase {
   @override
   bool operator ==(covariant ModalConfig other) {
     return barrierColor == other.barrierColor &&
-        barrierDismissable == other.barrierDismissable &&
+        barrierDismissible == other.barrierDismissible &&
         maxWidth == other.maxWidth &&
         maxHeight == other.maxHeight &&
         configListEqual(dynamicSchemas, other.dynamicSchemas);
@@ -117,7 +121,7 @@ class ModalConfig extends ConfigBaseI with ModalConfigI, ModalConfigBase {
   @override
   int get hashCode => Object.hashAll([
     barrierColor,
-    barrierDismissable,
+    barrierDismissible,
     maxWidth,
     maxHeight,
     dynamicSchemas,

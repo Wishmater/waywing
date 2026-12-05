@@ -25,6 +25,7 @@ class WaywingWindowManager extends ChangeNotifier {
 
   late FiloLayerWindowController main;
   final Map<ScreenEdge, FiloLayerWindowController> _edges = {};
+  late Map<int, GlobalKey> savedGlobalKeys = {};
 
   bool _initialized = false;
   bool _updateScheduled = false;
@@ -101,15 +102,22 @@ class WaywingWindowManager extends ChangeNotifier {
   /// Builds the views for the main window and every active edge spacer.
   List<Widget> buildViews(Widget mainContent) {
     assert(_initialized);
-    return [
+    final Map<int, GlobalKey> globalKeys = {};
+    final mainGlobalKey = savedGlobalKeys[main.viewId] ?? GlobalKey();
+    globalKeys[main.viewId] = mainGlobalKey;
+    final result = [
       FiloLayerWindow(
-        key: ValueKey(main.viewId),
+        key: mainGlobalKey,
         controller: main,
         child: mainContent,
       ),
-      for (final controller in _edges.values)
+    ];
+    for (final controller in _edges.values) {
+      final globalKey = savedGlobalKeys[controller.viewId] ?? GlobalKey();
+      globalKeys[controller.viewId] = globalKey;
+      result.add(
         FiloLayerWindow(
-          key: ValueKey(controller.viewId),
+          key: globalKey,
           controller: controller,
           child: const ColoredBox(
             // Paint at least one frame so the layer surface is mapped and its
@@ -118,7 +126,10 @@ class WaywingWindowManager extends ChangeNotifier {
             child: SizedBox.expand(),
           ),
         ),
-    ];
+      );
+    }
+    savedGlobalKeys = globalKeys;
+    return result;
   }
 
   void _recreateAll(int requestedOutput) {

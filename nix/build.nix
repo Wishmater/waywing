@@ -32,16 +32,6 @@ flutter.buildFlutterApplication {
     autoPatchelfHook
     makeWrapper
     zigPackages."0.17"
-
-    # required by the GTK plugins and by the GStreamer-backed audio plugin
-    gtk-layer-shell
-    gst_all_1.gstreamer
-    gst_all_1.gst-plugins-base
-    gst_all_1.gst-plugins-good
-    gst_all_1.gst-libav
-    libunwind
-    elfutils
-    orc
   ];
 
   buildInputs = with pkgs; [
@@ -98,11 +88,13 @@ flutter.buildFlutterApplication {
     # and assets relative to its own directory.
     cat >"$out/bin/waywing" <<'EOF'
 #!@shell@
+export PATH="@pulseaudioBin@''${PATH:+:$PATH}"
 export LD_LIBRARY_PATH="@runtimeLibraryPath@''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 exec "@out@/app/waywing/waywing" "$@"
 EOF
     substituteInPlace "$out/bin/waywing" \
       --replace-fail "@shell@" "${pkgs.runtimeShell}" \
+      --replace-fail "@pulseaudioBin@" "${pkgs.pulseaudio}/bin" \
       --replace-fail "@runtimeLibraryPath@" "${runtimeLibraryPath}" \
       --replace-fail "@out@" "$out"
     chmod +x "$out/bin/waywing"

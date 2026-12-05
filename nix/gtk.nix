@@ -44,17 +44,10 @@ flutter.buildFlutterApplication {
 
   nativeBuildInputs = with pkgs; [
     gtk-layer-shell
-    libunwind
-    elfutils
   ];
 
   buildInputs = with pkgs; [
     gtk-layer-shell
-    gst_all_1.gstreamer
-    gst_all_1.gst-plugins-base
-    gst_all_1.gst-plugins-good
-    gst_all_1.gst-libav
-    orc
   ];
 
   postInstall = ''

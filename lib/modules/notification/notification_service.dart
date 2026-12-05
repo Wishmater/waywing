@@ -1,4 +1,6 @@
-import "package:audioplayers/audioplayers.dart";
+import "dart:async";
+import "dart:io";
+
 import "package:config/config.dart";
 import "package:config_gen/config_gen.dart";
 import "package:dbus/dbus.dart";
@@ -149,23 +151,21 @@ class NotificationsService extends Service<NotificationsServiceConfig> {
   }
 
   late final Map<String, DateTime> _lastAppSound = {};
+
   Future<void> playSound(Notification notification) async {
     if (status.value != NotificationsStatus.active) {
       return;
     }
-    Source? source;
+    String? sound;
     if (notification.hints.soundFile case final file?) {
-      source = DeviceFileSource(file);
+      sound = file;
     } else if (notification.hints.soundName case final name?) {
       // TODO: 3 get sound theme from gsetting?
-      final path = await SearchSound.lookup(name);
-      if (path != null) {
-        source = DeviceFileSource(path);
-      }
+      sound = await SearchSound.lookup(name);
     } else if (config.soundDefaultFilename case final file?) {
-      source = DeviceFileSource(file);
+      sound = file;
     }
-    if (source == null) {
+    if (sound == null) {
       return;
     }
     if (_lastAppSound[notification.appName] case final lastSound?) {
@@ -178,12 +178,25 @@ class NotificationsService extends Service<NotificationsServiceConfig> {
     }
     // TODO: 3 should we use something other than .appName to identify app?
     _lastAppSound[notification.appName] = DateTime.now();
-    // TODO: 3 maybe we should have a persistant AudioPlayer instance and avoid playing multiple sounds at once
-    final player = AudioPlayer();
-    await player.setVolume(config.soundVolumeFloat);
-    await player.play(source);
-    await player.onPlayerComplete.first;
-    await player.dispose();
+    final volume = (config.soundVolumeFloat * 65536).round().clamp(0, 65536);
+    unawaited(
+      Process.run("paplay", ["--volume=$volume", sound])
+          .then((result) {
+            if (result.exitCode != 0) {
+              logger.warning(
+                "paplay failed for notification sound $sound",
+                error: result.stderr,
+              );
+            }
+          })
+          .catchError((Object error, StackTrace stackTrace) {
+            logger.warning(
+              "failed to play notification sound $sound",
+              error: error,
+              stackTrace: stackTrace,
+            );
+          }),
+    );
   }
 }
 

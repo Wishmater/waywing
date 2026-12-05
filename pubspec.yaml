@@ -111,8 +111,6 @@ dependencies:
     git:
       url: https://github.com/ross96D/pulseaudio.dart
       ref: ed2dcce81c8e2031192f23c5925209ab7e0da6dc
-  # plays audio in notifications
-  audioplayers: ^6.5.0
   sembast: ^3.8.5+1
   aria2c: ^0.0.5
 

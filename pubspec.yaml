@@ -24,7 +24,7 @@ dependencies:
       url: https://github.com/ross96D/config.dart
       tag_pattern: "{{version}}"
   config_gen:
-    version: ^0.0.20
+    version: ^0.0.21
     git:
       url: https://github.com/Wishmater/config_gen
       tag_pattern: "{{version}}"
@@ -116,7 +116,7 @@ dependencies:
 
   # code generation package
   freezed_annotation: ^3.1.0
-  json_annotation: ^4.9.0
+  json_annotation: ^4.12.0
   ffi: ^2.1.4
   bitwarden_vault_api:
     # path: ../../repos/bitwarden_api
@@ -165,7 +165,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^5.0.0
   build_runner: ^2.7.1
-  freezed: ^3.2.3
+  freezed: ^4.0.1
   json_serializable: ^6.11.1
 
 flutter:
@@ -174,7 +174,7 @@ flutter:
 dependency_overrides:
   archive: ^4.0.7
   intl: ^0.20.2
-  meta: ^1.16.0
+  meta: ^1.18.3
   # config:
   #   path: ../config.dart
   # config_gen:

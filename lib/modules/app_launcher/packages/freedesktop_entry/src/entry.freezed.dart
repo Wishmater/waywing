@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'entry.dart';
@@ -9,6 +9,7 @@ part of 'entry.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $EntryCopyWith<Entry> get copyWith => _$EntryCopyWithImpl<Entry>(this as Entry, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Entry&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value)&&const DeepCollectionEquality().equals(other.localizedValues, localizedValues));
+  final _this = this as Entry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Entry&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.value, _this.value) || other.value == _this.value)&&const DeepCollectionEquality().equals(other.localizedValues, _this.localizedValues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,value,const DeepCollectionEquality().hash(localizedValues));
+int get hashCode {
+  final _this = this as Entry;
+  return Object.hash(runtimeType,_this.name,_this.value,const DeepCollectionEquality().hash(_this.localizedValues));
+}
 
 @override
 String toString() {
-  return 'Entry(name: $name, value: $value, localizedValues: $localizedValues)';
+  final _this = this as Entry;
+  return 'Entry(name: ${_this.name}, value: ${_this.value}, localizedValues: ${_this.localizedValues})';
 }
 
 
@@ -63,7 +69,7 @@ class _$EntryCopyWithImpl<$Res>
 /// Create a copy of Entry
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? value = null,Object? localizedValues = null,}) {
-  return _then(_self.copyWith(
+  return _then(Entry(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
 as String,localizedValues: null == localizedValues ? _self.localizedValues : localizedValues // ignore: cast_nullable_to_non_nullable
@@ -208,7 +214,7 @@ return $default(_that.name,_that.value,_that.localizedValues);case _:
 
 
 class _Entry extends Entry {
-   _Entry({required this.name, required this.value, required Map<Locale, String> localizedValues}): _localizedValues = localizedValues,super._();
+   _Entry({required this.name, required this.value, required  Map<Locale, String> localizedValues}): _localizedValues = localizedValues,super._();
   
 
 @override final  String name;
@@ -231,16 +237,18 @@ _$EntryCopyWith<_Entry> get copyWith => __$EntryCopyWithImpl<_Entry>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Entry&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value)&&const DeepCollectionEquality().equals(other._localizedValues, _localizedValues));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Entry&&(identical(other.name, name) || other.name == name)&&(identical(other.value, value) || other.value == value)&&const DeepCollectionEquality().equals(other.localizedValues, _localizedValues));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,value,const DeepCollectionEquality().hash(_localizedValues));
+int get hashCode {
+    return Object.hash(runtimeType,name,value,const DeepCollectionEquality().hash(_localizedValues));
+}
 
 @override
 String toString() {
-  return 'Entry(name: $name, value: $value, localizedValues: $localizedValues)';
+    return 'Entry(name: $name, value: $value, localizedValues: $localizedValues)';
 }
 
 

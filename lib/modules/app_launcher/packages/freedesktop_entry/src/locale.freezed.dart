@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'locale.dart';
@@ -9,6 +9,7 @@ part of 'locale.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $LocaleCopyWith<Locale> get copyWith => _$LocaleCopyWithImpl<Locale>(this as Loc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Locale&&(identical(other.lang, lang) || other.lang == lang)&&(identical(other.country, country) || other.country == country)&&(identical(other.encoding, encoding) || other.encoding == encoding)&&(identical(other.modifier, modifier) || other.modifier == modifier));
+  final _this = this as Locale;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Locale&&(identical(other.lang, _this.lang) || other.lang == _this.lang)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.encoding, _this.encoding) || other.encoding == _this.encoding)&&(identical(other.modifier, _this.modifier) || other.modifier == _this.modifier));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,lang,country,encoding,modifier);
+int get hashCode {
+  final _this = this as Locale;
+  return Object.hash(runtimeType,_this.lang,_this.country,_this.encoding,_this.modifier);
+}
 
 @override
 String toString() {
-  return 'Locale(lang: $lang, country: $country, encoding: $encoding, modifier: $modifier)';
+  final _this = this as Locale;
+  return 'Locale(lang: ${_this.lang}, country: ${_this.country}, encoding: ${_this.encoding}, modifier: ${_this.modifier})';
 }
 
 
@@ -63,7 +69,7 @@ class _$LocaleCopyWithImpl<$Res>
 /// Create a copy of Locale
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? lang = null,Object? country = freezed,Object? encoding = freezed,Object? modifier = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Locale(
 lang: null == lang ? _self.lang : lang // ignore: cast_nullable_to_non_nullable
 as String,country: freezed == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String?,encoding: freezed == encoding ? _self.encoding : encoding // ignore: cast_nullable_to_non_nullable
@@ -227,16 +233,18 @@ _$LocaleCopyWith<_Locale> get copyWith => __$LocaleCopyWithImpl<_Locale>(this, _
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Locale&&(identical(other.lang, lang) || other.lang == lang)&&(identical(other.country, country) || other.country == country)&&(identical(other.encoding, encoding) || other.encoding == encoding)&&(identical(other.modifier, modifier) || other.modifier == modifier));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Locale&&(identical(other.lang, lang) || other.lang == lang)&&(identical(other.country, country) || other.country == country)&&(identical(other.encoding, encoding) || other.encoding == encoding)&&(identical(other.modifier, modifier) || other.modifier == modifier));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,lang,country,encoding,modifier);
+int get hashCode {
+    return Object.hash(runtimeType,lang,country,encoding,modifier);
+}
 
 @override
 String toString() {
-  return 'Locale(lang: $lang, country: $country, encoding: $encoding, modifier: $modifier)';
+    return 'Locale(lang: $lang, country: $country, encoding: $encoding, modifier: $modifier)';
 }
 
 

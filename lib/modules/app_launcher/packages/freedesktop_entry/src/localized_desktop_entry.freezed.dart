@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'localized_desktop_entry.dart';
@@ -9,6 +9,7 @@ part of 'localized_desktop_entry.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $LocalizedDesktopEntryCopyWith<LocalizedDesktopEntry> get copyWith => _$Localize
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizedDesktopEntry&&(identical(other.desktopEntry, desktopEntry) || other.desktopEntry == desktopEntry)&&const DeepCollectionEquality().equals(other.entries, entries)&&const DeepCollectionEquality().equals(other.actions, actions));
+  final _this = this as LocalizedDesktopEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LocalizedDesktopEntry&&(identical(other.desktopEntry, _this.desktopEntry) || other.desktopEntry == _this.desktopEntry)&&const DeepCollectionEquality().equals(other.entries, _this.entries)&&const DeepCollectionEquality().equals(other.actions, _this.actions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,desktopEntry,const DeepCollectionEquality().hash(entries),const DeepCollectionEquality().hash(actions));
+int get hashCode {
+  final _this = this as LocalizedDesktopEntry;
+  return Object.hash(runtimeType,_this.desktopEntry,const DeepCollectionEquality().hash(_this.entries),const DeepCollectionEquality().hash(_this.actions));
+}
 
 @override
 String toString() {
-  return 'LocalizedDesktopEntry(desktopEntry: $desktopEntry, entries: $entries, actions: $actions)';
+  final _this = this as LocalizedDesktopEntry;
+  return 'LocalizedDesktopEntry(desktopEntry: ${_this.desktopEntry}, entries: ${_this.entries}, actions: ${_this.actions})';
 }
 
 
@@ -63,7 +69,7 @@ class _$LocalizedDesktopEntryCopyWithImpl<$Res>
 /// Create a copy of LocalizedDesktopEntry
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? desktopEntry = null,Object? entries = null,Object? actions = null,}) {
-  return _then(_self.copyWith(
+  return _then(LocalizedDesktopEntry(
 desktopEntry: null == desktopEntry ? _self.desktopEntry : desktopEntry // ignore: cast_nullable_to_non_nullable
 as DesktopEntry,entries: null == entries ? _self.entries : entries // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,actions: null == actions ? _self.actions : actions // ignore: cast_nullable_to_non_nullable
@@ -217,7 +223,7 @@ return $default(_that.desktopEntry,_that.entries,_that.actions);case _:
 
 
 class _LocalizedDesktopEntry extends LocalizedDesktopEntry {
-  const _LocalizedDesktopEntry({required this.desktopEntry, required Map<String, String> entries, Map<String, Map<String, String>> actions = const {}}): _entries = entries,_actions = actions,super._();
+  const _LocalizedDesktopEntry({required this.desktopEntry, required  Map<String, String> entries,  Map<String, Map<String, String>> actions = const {}}): _entries = entries,_actions = actions,super._();
   
 
 @override final  DesktopEntry desktopEntry;
@@ -246,16 +252,18 @@ _$LocalizedDesktopEntryCopyWith<_LocalizedDesktopEntry> get copyWith => __$Local
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizedDesktopEntry&&(identical(other.desktopEntry, desktopEntry) || other.desktopEntry == desktopEntry)&&const DeepCollectionEquality().equals(other._entries, _entries)&&const DeepCollectionEquality().equals(other._actions, _actions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocalizedDesktopEntry&&(identical(other.desktopEntry, desktopEntry) || other.desktopEntry == desktopEntry)&&const DeepCollectionEquality().equals(other.entries, _entries)&&const DeepCollectionEquality().equals(other.actions, _actions));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,desktopEntry,const DeepCollectionEquality().hash(_entries),const DeepCollectionEquality().hash(_actions));
+int get hashCode {
+    return Object.hash(runtimeType,desktopEntry,const DeepCollectionEquality().hash(_entries),const DeepCollectionEquality().hash(_actions));
+}
 
 @override
 String toString() {
-  return 'LocalizedDesktopEntry(desktopEntry: $desktopEntry, entries: $entries, actions: $actions)';
+    return 'LocalizedDesktopEntry(desktopEntry: $desktopEntry, entries: $entries, actions: $actions)';
 }
 
 

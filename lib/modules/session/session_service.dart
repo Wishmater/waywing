@@ -74,7 +74,7 @@ class SessionService extends Service<SessionServiceConfig> {
     canLock = await _canLockSession();
     canSleep = config.sleepCommand == null ? CanAction.fromString(await _manager.callCanSleep()) : CanAction.yes;
     canReboot = config.rebootCommand == null ? CanAction.fromString(await _manager.callCanReboot()) : CanAction.yes;
-    canPowerOff = config.poweroffCommand != null
+    canPowerOff = config.poweroffCommand == null
         ? CanAction.fromString(await _manager.callCanPowerOff())
         : CanAction.yes;
 

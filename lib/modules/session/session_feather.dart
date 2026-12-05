@@ -11,6 +11,8 @@ import "package:waywing/core/service_registry.dart";
 import "package:waywing/modules/session/os_info_service.dart";
 import "package:waywing/modules/session/session_service.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
+import "package:waywing/widgets/winged_widgets/winged_modal.dart";
+import "package:waywing/widgets/winged_widgets/winged_popover.dart";
 
 class SessionFeather extends Feather {
   late SessionService service;
@@ -92,99 +94,203 @@ class SessionFeather extends Feather {
   );
 }
 
-class _SessionPopover extends StatefulWidget {
+class _SessionPopover extends StatelessWidget {
   final SessionService service;
 
   const _SessionPopover(this.service);
 
   @override
-  State<_SessionPopover> createState() => _SessionPopoverState();
+  Widget build(BuildContext context) {
+    final actions = <_SessionAction>[
+      if (service.canLock.canDo)
+        _SessionAction(
+          label: "Lock",
+          flutterIcon: Symbols.lock,
+          iconNames: ["system-lock-screen"],
+          textIcon: "󰌾", // nf-md-lock
+          run: service.lock,
+        ),
+      if (service.canSleep.canDo)
+        _SessionAction(
+          label: "Sleep",
+          flutterIcon: Symbols.sleep,
+          iconNames: ["system-suspend"],
+          textIcon: "󰒲", // nf-md-sleep
+          run: service.sleep,
+          confirm: "Sleep this computer?",
+        ),
+      if (service.canReboot.canDo)
+        _SessionAction(
+          label: "Reboot",
+          flutterIcon: Symbols.replay,
+          iconNames: ["system-reboot"],
+          textIcon: "󰑙", // nf-md-replay
+          run: service.reboot,
+          confirm: "Reboot this computer?",
+          dangerous: true,
+        ),
+      if (service.canPowerOff.canDo)
+        _SessionAction(
+          label: "Shutdown",
+          flutterIcon: Symbols.mode_off_on,
+          iconNames: ["system-shutdown"],
+          textIcon: "󰐥", // nf-md-power
+          run: service.powerOff,
+          confirm: "Shut down this computer?",
+          dangerous: true,
+        ),
+    ];
+    return SizedBox(
+      width: 200,
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 8,
+          children: [
+            for (var i = 0; i < actions.length; i += 2)
+              Row(
+                spacing: 8,
+                children: [
+                  for (final action in actions.skip(i).take(2)) Expanded(child: _SessionActionTile(action)),
+                  if (actions.length - i == 1) const Spacer(),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-class _SessionPopoverState extends State<_SessionPopover> {
-  SessionService get service => widget.service;
+class _SessionAction {
+  final String label;
+  final IconData flutterIcon;
+  final List<String> iconNames;
+  final String textIcon;
+  final Future<void> Function() run;
+
+  /// Question shown in a confirmation dialog before running the action.
+  /// If null, the action runs immediately.
+  final String? confirm;
+
+  /// Tints the action with the theme error colors.
+  final bool dangerous;
+
+  const _SessionAction({
+    required this.label,
+    required this.flutterIcon,
+    required this.iconNames,
+    required this.textIcon,
+    required this.run,
+    this.confirm,
+    this.dangerous = false,
+  });
+}
+
+class _SessionActionTile extends StatelessWidget {
+  final _SessionAction action;
+
+  const _SessionActionTile(this.action);
 
   @override
   Widget build(BuildContext context) {
-    final children = <Widget>[];
-    if (service.canLock.canDo) {
-      children.add(
-        WingedButton(
-          child: Row(
-            spacing: 2,
-            children: [
-              FzIcon(
-                flutterIcon: Symbols.lock,
-                iconNames: ["system-lock-screen"],
-                textIcon: "󰌾", // nf-md-lock
-              ),
-              Text("lock"),
-            ],
+    if (action.confirm == null) {
+      return _buildButton(context, onTap: (_, _) => action.run());
+    }
+    return WingedModal(
+      fixedDestinationAnchor: null,
+      builder: (context, modal, _) {
+        return _buildButton(context, onTap: (_, _) => modal.showPopover());
+      },
+      dialogBuilder: (context, modal, _, _) {
+        return _SessionConfirmDialog(action: action, modal: modal);
+      },
+    );
+  }
+
+  Widget _buildButton(BuildContext context, {required WingedActionCallback<void> onTap}) {
+    final colors = Theme.of(context).colorScheme;
+    Widget result = WingedButton(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 4,
+        children: [
+          FzIcon(
+            flutterIcon: action.flutterIcon,
+            iconNames: action.iconNames,
+            textIcon: action.textIcon,
           ),
-          onTap: (_, _) => service.lock(),
+          Text(
+            action.label,
+            style: TextStyle(color: colors.onSurface.withValues(alpha: 0.7)),
+          ),
+        ],
+      ),
+    );
+    if (action.dangerous) {
+      // Ink instead of WingedButton.color so the splash isn't hidden behind
+      // the background and can extend past the button.
+      result = Ink(
+        decoration: BoxDecoration(
+          color: colors.errorContainer.withValues(alpha: 0.4),
+          borderRadius: BorderRadius.all(Radius.circular(mainConfig.theme.buttonRounding)),
         ),
+        child: result,
       );
     }
-    if (service.canSleep.canDo) {
-      children.add(
-        WingedButton(
-          onTap: (_, _) => service.sleep(),
-          child: Row(
-            spacing: 2,
-            children: [
-              FzIcon(
-                flutterIcon: Symbols.sleep,
-                iconNames: ["system-suspend"],
-                textIcon: "󰒲", // nf-md-sleep
-              ),
-              Text("sleep"),
-            ],
-          ),
-        ),
-      );
-    }
-    if (service.canReboot.canDo) {
-      children.add(
-        WingedButton(
-          onTap: (_, _) => service.reboot(),
-          child: Row(
-            spacing: 2,
-            children: [
-              FzIcon(
-                flutterIcon: Symbols.replay,
-                iconNames: ["system-reboot"],
-                textIcon: "󰑙", // nf-md-replay
-              ),
-              Text("reboot"),
-            ],
-          ),
-        ),
-      );
-    }
-    if (service.canPowerOff.canDo) {
-      children.add(
-        WingedButton(
-          onTap: (_, _) => service.powerOff(),
-          child: Row(
-            spacing: 2,
-            children: [
-              FzIcon(
-                flutterIcon: Symbols.mode_off_on,
-                iconNames: ["system-shutdown"],
-                textIcon: "󰐥", // nf-md-power
-              ),
-              Text("shutdown"),
-            ],
-          ),
-        ),
-      );
-    }
-    return IntrinsicHeight(
-      child: SizedBox(
-        width: 180,
-        child: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: children),
+    return result;
+  }
+}
+
+class _SessionConfirmDialog extends StatelessWidget {
+  final _SessionAction action;
+  final WingedPopoverController modal;
+
+  const _SessionConfirmDialog({
+    required this.action,
+    required this.modal,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicWidth(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(action.confirm!),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              spacing: 8,
+              children: [
+                WingedButton(
+                  autofocus: true,
+                  containedInkWell: true,
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  onTap: (_, _) => modal.hidePopover(),
+                  child: const Text("Cancel"),
+                ),
+                WingedButton(
+                  containedInkWell: true,
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  color: action.dangerous ? Theme.of(context).colorScheme.errorContainer.withValues(alpha: 0.4) : null,
+                  onTap: (_, _) {
+                    modal.hidePopover();
+                    Future.delayed(Duration.zero, action.run);
+                  },
+                  child: Text(action.label),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

@@ -48,6 +48,10 @@ class FeatherRegistration<T extends Feather<Conf>, Conf> {
     this.schemaBuilder,
     this.configBuilder,
   }) : assert(schemaBuilder == null && configBuilder == null || schemaBuilder != null && configBuilder != null);
+
+  /// Whether this registration creates a [Wing] instead of a regular [Feather].
+  /// Function return types are covariant, so this is true exactly when [constructor] returns a [Wing].
+  bool get isWing => constructor is Wing Function();
 }
 
 /// FeatherRegistry keeps track of all feather types and can map name strings to instances
@@ -69,6 +73,8 @@ class FeatherRegistry {
     assert(!_registeredFeathers.containsKey(name), "Trying to register a Feather that already exists: $name");
     _registeredFeathers[name] = registration;
   }
+
+  bool isWing(String featherName) => _registeredFeathers[featherName]?.isWing ?? false;
 
   Map<Feather, dynamic> _feathersPendingConfigUpdate = {};
   Feather getFeatherInstance(

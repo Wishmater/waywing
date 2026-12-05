@@ -148,8 +148,20 @@ mixin MainConfigBase on MainConfigI {
   List<Wing> _getWings() {
     // TODO: 3 validate that Wings is added and that it has at least 1 wing
     final feathersContainer = dynamicSchemas.firstOrNullWhere((e) => e.$1 == "Wings")?.$2 as FeathersContainer?;
-    // TODO: 3 make it so the error is prettier if a non-wing feather is added as a wing
-    return feathersContainer?.getFeatherInstances<Wing>(null) ?? [];
+    if (feathersContainer == null) return [];
+
+    final wingEntries = <(String, Object)>[];
+    for (final feather in feathersContainer.rawFeathers) {
+      if (featherRegistry.isWing(feather.$1)) {
+        wingEntries.add(feather);
+      } else {
+        _logger.error(
+          "'${feather.$1}' is a Feather, but only Wings can be added directly to 'Wings'. Skipping it. "
+          "Put it inside another Wing (for example Bar, Drawer, Modal or Notifications) instead.",
+        );
+      }
+    }
+    return getFeatherInstancesStatic<Wing>(wingEntries, null);
   }
 }
 

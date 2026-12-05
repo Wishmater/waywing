@@ -60,6 +60,7 @@ class ClockFeather extends Feather<ClockConfig> {
               child: RememberMaxSize(
                 alignment: Alignment.center,
                 constraints: savedConstraints,
+                resetOnConstraintsChange: true,
                 child: ClockIndicator(config: config, service: service, popover: popover!),
               ),
             );

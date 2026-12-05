@@ -80,6 +80,7 @@ class NetworkManagerFeather extends Feather<NetworkManagerConfig> {
                     return RepaintBoundary(
                       child: RememberMaxSize(
                         constraints: constraints,
+                        resetOnConstraintsChange: true,
                         alignment: isVertical ? Alignment.topCenter : Alignment.centerLeft,
                         child: NetworkManagerIndicator(
                           service: service,

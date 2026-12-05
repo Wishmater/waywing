@@ -77,7 +77,7 @@ dependencies:
   fz_icons:
     git:
       url: https://github.com/FromZeroDev/from_zero_ui
-      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
       path: packages/fz_icons
   flutter_mdi_icons: ^0.1.5 # Material Community Icons
   lucide_icons_flutter: ^3.1.0 # Lucide Icons, for some spice (mostly unused)
@@ -142,22 +142,22 @@ dependencies:
   fz_animated_widgets:
     git:
       url: https://github.com/FromZeroDev/from_zero_ui
-      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
       path: packages/fz_animated_widgets
   fz_motion_widgets:
     git:
       url: https://github.com/FromZeroDev/from_zero_ui
-      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
       path: packages/fz_motion_widgets
   fz_shapes:
     git:
       url: https://github.com/FromZeroDev/from_zero_ui
-      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
       path: packages/fz_shapes
   fz_state_positioning:
     git:
       url: https://github.com/FromZeroDev/from_zero_ui
-      ref: f236f5a96ab462c578431c0dacbb57a13155cdb7
+      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
       path: packages/fz_state_positioning
 
 dev_dependencies:

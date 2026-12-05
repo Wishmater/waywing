@@ -376,6 +376,11 @@ class DBusValueSignalNotifier<T> extends ChangeNotifier implements ValueListenab
         logger.debug("[$debugLabel] Error calling method: ", error: e);
       } on DBusInvalidArgsException catch (e) {
         logger.debug("[$debugLabel] Error calling method: ", error: e);
+      } on DBusFailedException catch (e) {
+        // Chromium/Electron apps (e.g. Discord) answer Get for properties they don't
+        // implement with org.freedesktop.DBus.Error.Failed "error occurred in Get"
+        // instead of UnknownProperty, like IconName when they only provide IconPixmap.
+        logger.debug("[$debugLabel] Error calling method: ", error: e);
       } catch (e, st) {
         logger.error(
           "[$debugLabel] Error calling method. Canceling subscrption, value will recieve no more updates",
@@ -395,7 +400,8 @@ class DBusValueSignalNotifier<T> extends ChangeNotifier implements ValueListenab
           }
         })
         .onError((e, st) {
-          if (e is DBusUnknownPropertyException || e is DBusInvalidArgsException) {
+          if (e is DBusUnknownPropertyException || e is DBusInvalidArgsException || e is DBusFailedException) {
+            // DBusFailedException covers the Chromium/Electron "error occurred in Get" quirk described above.
             logger.debug("[$debugLabel] Error calling method: ", error: e);
           } else {
             logger.error("[$debugLabel] Error calling method: ", error: e, stackTrace: st);

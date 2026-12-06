@@ -214,7 +214,7 @@ class _SystemTrayMenuItemState extends State<SystemTrayMenuItem> {
               ];
             },
           ),
-          // TODO: ContextMenu: 1 add a callback on about to show submenu and call this
+          // TODO: 1 call aboutToShow before showing a submenu; without it nm-applet submenus close on refresh (see #30)
           // widget.trayItem.dbusmenu!.aboutToShow(widget.item);
           icon: AnimatedIntrinsicSize(
             motion: mainConfig.motions.standard.spatial.normal,

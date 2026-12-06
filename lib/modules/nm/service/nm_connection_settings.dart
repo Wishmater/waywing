@@ -55,7 +55,7 @@ class NMAccessPointSettingConnection {
   ///
   /// Currently, only VPN connections are supported.
   ///
-  /// TODO: not used yet
+  /// TODO: 3 decide whether to support connection.secondaries (VPN) (see #31)
   List<String>? secondaries;
 
   /// The time, in seconds since the Unix Epoch, that the connection was last _successfully_

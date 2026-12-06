@@ -317,8 +317,8 @@ class FreedesktopNotificationsServer extends DBusObject {
 
     if (expire_timeout <= 0) {
       expire_timeout = switch (parsedHints.urgency) {
-        NotificationUrgency.low => 3 * 1000, // TODO get default time from configuration
-        NotificationUrgency.normal => 5 * 1000, // TODO get default time from configuration
+        NotificationUrgency.low => 3 * 1000, // TODO: 1 default expiry should come from config (see #27)
+        NotificationUrgency.normal => 5 * 1000, // TODO: 1 default expiry should come from config (see #27)
         NotificationUrgency.critical => 0,
       };
     }

@@ -219,7 +219,7 @@ class _SearchOptionsState<T extends Object> extends State<SearchOptions<T>> with
   void _initNucleo() {
     nucleoPrimary = NucleoDart(() {});
     nucleoSecondary = NucleoDart(() {});
-    // TODO maybe we can use the secondaryValue using the multicolumn feature of nucleo
+    // TODO: 3 use nucleo's multicolumn support instead of separate primary/secondary matchers (see #25)
     // nucleo.addAll(widget.options.map((e) => e.primaryValue));
     for (int i = 0; i < widget.options.length; i++) {
       final e = widget.options[i];

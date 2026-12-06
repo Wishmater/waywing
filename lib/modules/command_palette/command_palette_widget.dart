@@ -2,7 +2,7 @@ import "package:flutter/material.dart";
 import "package:waywing/modules/command_palette/user_command_service.dart";
 import "package:waywing/widgets/searchopts/searchopts.dart";
 
-/// TODO design a way to pass arguments to the command
+/// TODO: 3 implement a Command Runner feather with argument support and rename this module (see #33)
 class CommandPaletteWidget extends StatefulWidget {
   final List<UserCommand> commands;
   final void Function() close;

@@ -34,10 +34,7 @@ class DMenuWing extends Wing {
   @override
   String get name => "DMenu";
 
-  // TODO 1
-  // The dart ffi arena implementation is dog shit
-  // we will be better using the zig std arena for this
-  // as we seem to be expending a lot of time in allocations
+  // TODO: 2 replace the dart:ffi Arena with a zig std arena to cut per-line allocations (see #26)
   Arena _arena = Arena(malloc);
 
   @override

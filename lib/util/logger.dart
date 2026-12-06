@@ -18,7 +18,7 @@ mixin LoggingConfigBase on LoggingConfigI {
   static const _levelFilter = EnumField(
     Level.values,
     defaultTo: (kDebugMode ? Level.trace : Level.info),
-  ); // TODO fix in config_gen add automatic parentesis on this cases
+  ); // TODO: 2 config_gen should add parentheses to conditional defaults automatically (see #23)
 
   /// Per-logger level overrides, keyed by logger type name.
   static const _typeLevelFilters = MapField(StringField(), EnumField(Level.values), defaultTo: <String, Level>{});
@@ -92,7 +92,7 @@ class Filter extends LogFilter {
   }
 }
 
-// TODO 3.. create a buffered implementation for a performance gain oportunity
+// TODO: 3 buffer FileOutput writes to cut per-line syscalls (see #24)
 class FileOutput extends LogOutput {
   late final RandomAccessFile _file;
   final String path;

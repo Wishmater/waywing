@@ -585,7 +585,7 @@ class NMServiceWifiDevice extends NMServiceDevice {
       }
       if (connSettings["id"]?.asString().startsWith("waywing-") != true) {
         // reject all connection not created by this project
-        // TODO 3 there are bugs when working with connections from other apps. We need to fix this
+        // TODO: 3 support connections created by other apps; needs reproducible examples (see #32)
         _logger.trace("Connection rejected because was not created in this application. File: ${conn.filename}");
         continue;
       }

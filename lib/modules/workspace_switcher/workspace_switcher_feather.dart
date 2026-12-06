@@ -31,7 +31,7 @@ class WorkspaceSwitcherFeather extends Feather {
   }
 
   @override
-  // TODO: implement components
+  // TODO: 3 implement the feather; only an indicator exists today (see #29)
   late ValueListenable<List<FeatherComponent>> components = DummyValueNotifier([
     FeatherComponent(
       buildIndicators: (context, _) {

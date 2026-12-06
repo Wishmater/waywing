@@ -120,6 +120,7 @@ class ConfigWatcherController {
         featherRegistry.onConfigUpdated(context);
       }
       serviceRegistry.onConfigUpdated();
+      refreshWindowContent();
 
       generation.value++;
     } catch (error, stackTrace) {

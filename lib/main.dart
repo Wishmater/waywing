@@ -105,14 +105,11 @@ class AppState extends State<App> {
       builder: (context, child) {
         return ViewCollection(
           views: windowManager.buildViews(
-            (monitor, layer, controller) {
-              print("PASS $monitor $layer");
-              return WindowApp(
-                controller: controller,
-                monitorId: monitor,
-                layerType: layer,
-              );
-            },
+            (controller, monitor, layer) => WindowApp(
+              controller: controller,
+              monitor: monitor,
+              layer: layer,
+            ),
           ),
         );
       },
@@ -126,13 +123,13 @@ class AppState extends State<App> {
 /// listener, so a config reload only rebuilds this window.
 class WindowApp extends StatefulWidget {
   final FiloLayerWindowController controller;
-  final int monitorId;
-  final FiloLayer layerType;
+  final Monitor monitor;
+  final Layer layer;
 
   const WindowApp({
     required this.controller,
-    required this.monitorId,
-    required this.layerType,
+    required this.monitor,
+    required this.layer,
     super.key,
   });
 
@@ -148,24 +145,8 @@ class _WindowAppState extends State<WindowApp> {
     super.initState();
     _keyboardService = KeyboardFocusService(
       widget.controller,
-      requestKeyboardFocus: _currentLayer?.requestKeyboardFocus ?? mainConfig.defaultRequestKeyboardFocus,
+      requestKeyboardFocus: widget.layer.requestKeyboardFocus,
     );
-  }
-
-  Monitor? get _currentMonitor {
-    for (final monitor in mainConfig.monitors) {
-      if (monitor.id == widget.monitorId) return monitor;
-    }
-    return null;
-  }
-
-  Layer? get _currentLayer {
-    final monitor = _currentMonitor;
-    if (monitor == null) return null;
-    for (final layer in monitor.layers) {
-      if (layer.layer == widget.layerType) return layer;
-    }
-    return null;
   }
 
   @override
@@ -174,13 +155,8 @@ class _WindowAppState extends State<WindowApp> {
       viewId: widget.controller.viewId,
       child: ConfigChangeWatcher(
         builder: (context) {
-          final monitor = _currentMonitor;
-          final layer = _currentLayer;
-          if (monitor == null || layer == null) {
-            return const SizedBox.shrink();
-          }
-          _keyboardService.updateRequestKeyboardFocus(layer.requestKeyboardFocus);
-          return _buildApp(context, monitor, layer);
+          _keyboardService.updateRequestKeyboardFocus(widget.layer.requestKeyboardFocus);
+          return _buildApp(context, widget.monitor, widget.layer);
         },
       ),
     );

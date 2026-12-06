@@ -1,3 +1,4 @@
+import "package:filo_windowing/filo_windowing.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:tronco/tronco.dart";
 import "package:waywing/core/config.dart";
@@ -14,7 +15,7 @@ void main() {
   test("non-wing feather in Wings is skipped", () async {
     final config = await reloadConfig("Wings { SystemTray }");
 
-    expect(config.wings, isEmpty);
+    expect(config.allWings, isEmpty);
   });
 
   test("registry reports which feathers are wings", () {
@@ -26,6 +27,105 @@ void main() {
   test("valid wings still load when a non-wing feather is present", () async {
     final config = await reloadConfig("Wings { Bar {} SystemTray }");
 
-    expect(config.wings.map((e) => e.name), ["Bar"]);
+    expect(config.allWings.map((e) => e.name), ["Bar"]);
+  });
+
+  test("root Wings use defaultMonitor and the top layer", () async {
+    final config = await reloadConfig("defaultMonitor = 2\nWings { Bar {} }");
+
+    expect(config.monitors, hasLength(1));
+    final monitor = config.monitors.single;
+    expect(monitor.id, 2);
+    expect(monitor.layers, hasLength(1));
+    expect(monitor.layers.single.layer, FiloLayer.top);
+    expect(monitor.layers.single.wings.map((e) => e.name), ["Bar"]);
+  });
+
+  test("monitors and nested layers are normalized", () async {
+    final config = await reloadConfig("""
+      Monitor {
+        id = 1
+        Wings { Bar {} }
+        Layer {
+          layer = "overlay"
+          requestKeyboardFocus = true
+          Wings { Notifications }
+        }
+      }
+    """);
+
+    expect(config.monitors, hasLength(1));
+    final monitor = config.monitors.single;
+    expect(monitor.id, 1);
+    expect(monitor.layers.map((e) => e.layer), [FiloLayer.top, FiloLayer.overlay]);
+    expect(monitor.layers.map((e) => e.requestKeyboardFocus), [false, true]);
+    expect(monitor.wings.map((e) => e.name), ["Bar", "Notifications"]);
+  });
+
+  test("root Layer applies to defaultMonitor", () async {
+    final config = await reloadConfig("""
+      defaultMonitor = 3
+      Layer {
+        layer = "background"
+        Wings { Notifications }
+      }
+    """);
+
+    expect(config.monitors, hasLength(1));
+    expect(config.monitors.single.id, 3);
+    expect(config.monitors.single.layers.single.layer, FiloLayer.background);
+  });
+
+  test("wings on different monitors get different ids", () async {
+    final config = await reloadConfig("""
+      Monitor {
+        id = 1
+        Wings { Bar {} }
+      }
+      Monitor {
+        id = 2
+        Wings { Bar {} }
+      }
+    """);
+
+    final wings = config.allWings;
+    expect(wings, hasLength(2));
+    expect(wings[0].uniqueId, isNot(wings[1].uniqueId));
+    expect(wings.map((e) => e.monitor), [1, 2]);
+  });
+
+  test("implicit and explicit default monitor groups merge", () async {
+    final config = await reloadConfig("""
+      defaultMonitor = 1
+      Wings { Bar {} }
+      Monitor {
+        id = 1
+        Wings { Notifications }
+      }
+    """);
+
+    expect(config.monitors, hasLength(1));
+    expect(config.monitors.single.id, 1);
+    expect(config.monitors.single.layers, hasLength(1));
+    expect(config.monitors.single.wings.map((e) => e.name), ["Bar", "Notifications"]);
+  });
+
+  test("repeated layers on the same monitor merge", () async {
+    final config = await reloadConfig("""
+      Monitor {
+        id = 1
+        Layer {
+          layer = "overlay"
+          Wings { Notifications }
+        }
+        Layer {
+          layer = "overlay"
+          Wings { Notifications }
+        }
+      }
+    """);
+
+    expect(config.monitors.single.layers, hasLength(1));
+    expect(config.monitors.single.layers.single.wings, hasLength(2));
   });
 }

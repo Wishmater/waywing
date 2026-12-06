@@ -7,6 +7,11 @@ import "package:waywing/util/derived_value_notifier.dart";
 /// it has the responsibility to place itself and its widgets directly on the screen.
 /// Similarly to feathers, it has its own service dependencies, logging, and config.
 abstract class Wing<Conf> extends Feather<Conf> {
+  /// Output index this wing belongs to. Assigned when the config is normalized.
+  int? monitor;
+
+  static final ValueListenable<EdgeInsets> _emptyExclusiveSize = DummyValueNotifier(EdgeInsets.zero);
+
   @override
   bool operator ==(Object other) => other is Wing && name == other.name && uniqueId == other.uniqueId;
   @override
@@ -24,7 +29,7 @@ abstract class Wing<Conf> extends Feather<Conf> {
   List<Feather> getFeathers() => [];
 
   /// exclusiveSize reserved by this Wing. This will be passed to wings layed out before this one.
-  ValueListenable<EdgeInsets> get exclusiveSize => DummyValueNotifier(EdgeInsets.zero);
+  ValueListenable<EdgeInsets> get exclusiveSize => _emptyExclusiveSize;
 
   // this is optional on wings
   @override

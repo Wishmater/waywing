@@ -1,5 +1,6 @@
 import "package:flutter/src/widgets/_window.dart";
 import "package:dartx/dartx.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:motor/motor.dart";
 import "package:waywing/modules/bar/bar_config.dart";
@@ -100,6 +101,9 @@ class Bar extends StatefulWidget {
 
 class _BarState extends State<Bar> {
   Motion get motion => mainConfig.motions.expressive.spatial.normal;
+
+  ValueListenable<EdgeInsets> get exclusiveSize =>
+      mainConfig.exclusiveSizeForMonitor(widget.wing.monitor ?? mainConfig.defaultMonitor);
 
   late final Map<String, (ExternalRoundedCornersBorder, PositioningNotifierController)> builtContainers = {};
 
@@ -489,7 +493,7 @@ class _BarState extends State<Bar> {
         borderRadius: BorderRadius.all(Radius.circular(mainConfig.theme.containerRounding)),
       );
       // TODO: 2 we should probably listen to this, or have PopoverProvider receive the listenable and listen to it
-      final screenPadding = mainConfig.exclusiveSize.value;
+      final screenPadding = exclusiveSize.value;
       // // this limits the popovers to have the same margin as the Bar. This was necessary with
       // // the old Shapes model because it didn't support going over. Now it is not necessary, but
       // // maybe it can still be optional??
@@ -696,7 +700,7 @@ class _BarState extends State<Bar> {
           child: child,
           builder: (context, targetChildContainerPositioning, child) {
             return ValueListenableBuilder(
-              valueListenable: mainConfig.exclusiveSize,
+              valueListenable: exclusiveSize,
               child: child,
               builder: (context, mainExclusiveSize, child) {
                 if (isClosed) {

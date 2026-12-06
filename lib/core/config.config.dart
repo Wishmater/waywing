@@ -11,8 +11,11 @@ part of 'config.dart';
 
 mixin MainConfigI {
   @ConfigDocDefault<int>(0)
-  /// Index of the output where the layer surfaces are created.
-  int get monitor;
+  /// Index of the output used for root-level `Wings` and `Layer` blocks.
+  ///
+  /// `Monitor { id = ... }` blocks target an output explicitly. Root blocks use
+  /// this value.
+  int get defaultMonitor;
 
   /// Path to the Unix socket used by the Waywing control server.
   ///
@@ -48,8 +51,10 @@ mixin MainConfigI {
   AnimationSwitching get animationSwitching;
 
   @ConfigDocDefault<bool>(false)
-  /// Whether layer surfaces may request keyboard focus from the compositor.
-  bool get requestKeyboardFocus;
+  /// Default for [LayerConfig.requestKeyboardFocus].
+  ///
+  /// Individual `Layer` blocks can override this.
+  bool get defaultRequestKeyboardFocus;
 
   @ConfigDocDefault<bool>(false)
   /// Show debug tooltips describing how icons were resolved.
@@ -71,7 +76,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
     },
     canBeMissingSchemas: {},
     fields: {
-      'monitor': MainConfigBase._monitor,
+      'defaultMonitor': MainConfigBase._defaultMonitor,
       'socketPath': MainConfigBase._socketPath,
       'focusGrab': MainConfigBase._focusGrab,
       'focusContainerOnMouseOver': MainConfigBase._focusContainerOnMouseOver,
@@ -80,7 +85,8 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
       'animationDamping': MainConfigBase._animationDamping,
       'animationFitting': MainConfigBase._animationFitting,
       'animationSwitching': MainConfigBase._animationSwitching,
-      'requestKeyboardFocus': MainConfigBase._requestKeyboardFocus,
+      'defaultRequestKeyboardFocus':
+          MainConfigBase._defaultRequestKeyboardFocus,
       'internalDebugIcons': MainConfigBase._internalDebugIcons,
     },
   );
@@ -105,7 +111,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   final List<(String, Object)> dynamicSchemas;
 
   @override
-  final int monitor;
+  final int defaultMonitor;
   @override
   final String? socketPath;
   @override
@@ -123,7 +129,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   @override
   final AnimationSwitching animationSwitching;
   @override
-  final bool requestKeyboardFocus;
+  final bool defaultRequestKeyboardFocus;
   @override
   final bool internalDebugIcons;
 
@@ -133,7 +139,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   final ThemeConfig theme;
 
   MainConfig({
-    int? monitor,
+    int? defaultMonitor,
     this.socketPath,
     bool? focusGrab,
     bool? focusContainerOnMouseOver,
@@ -142,12 +148,12 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
     double? animationDamping,
     AnimationFitting? animationFitting,
     AnimationSwitching? animationSwitching,
-    bool? requestKeyboardFocus,
+    bool? defaultRequestKeyboardFocus,
     bool? internalDebugIcons,
     required this.logging,
     required this.theme,
     required this.dynamicSchemas,
-  }) : monitor = monitor ?? 0,
+  }) : defaultMonitor = defaultMonitor ?? 0,
        focusGrab = focusGrab ?? kReleaseMode,
        focusContainerOnMouseOver = focusContainerOnMouseOver ?? true,
        enableAnimations = enableAnimations ?? true,
@@ -156,7 +162,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
        animationFitting = animationFitting ?? AnimationFitting.clip,
        animationSwitching =
            animationSwitching ?? AnimationSwitching.fadeThrough,
-       requestKeyboardFocus = requestKeyboardFocus ?? false,
+       defaultRequestKeyboardFocus = defaultRequestKeyboardFocus ?? false,
        internalDebugIcons = internalDebugIcons ?? false;
 
   factory MainConfig.fromBlock(BlockData data) {
@@ -177,7 +183,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
 
     return MainConfig(
       dynamicSchemas: dynamicSchemas,
-      monitor: fields['monitor'],
+      defaultMonitor: fields['defaultMonitor'],
       socketPath: fields['socketPath'],
       focusGrab: fields['focusGrab'],
       focusContainerOnMouseOver: fields['focusContainerOnMouseOver'],
@@ -186,7 +192,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
       animationDamping: fields['animationDamping'],
       animationFitting: fields['animationFitting'],
       animationSwitching: fields['animationSwitching'],
-      requestKeyboardFocus: fields['requestKeyboardFocus'],
+      defaultRequestKeyboardFocus: fields['defaultRequestKeyboardFocus'],
       internalDebugIcons: fields['internalDebugIcons'],
       logging: LoggingConfig.fromBlock(data.firstBlockWith('Logging')!),
       theme: ThemeConfig.fromBlock(data.firstBlockWith('Theme')!),
@@ -196,7 +202,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   @override
   String toString() {
     return '''MainConfig(
-	monitor = $monitor,
+	defaultMonitor = $defaultMonitor,
 	socketPath = $socketPath,
 	focusGrab = $focusGrab,
 	focusContainerOnMouseOver = $focusContainerOnMouseOver,
@@ -205,7 +211,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
 	animationDamping = $animationDamping,
 	animationFitting = $animationFitting,
 	animationSwitching = $animationSwitching,
-	requestKeyboardFocus = $requestKeyboardFocus,
+	defaultRequestKeyboardFocus = $defaultRequestKeyboardFocus,
 	internalDebugIcons = $internalDebugIcons,
 	logging = ${logging.toString().split("\n").join("\n\t")},
 	theme = ${theme.toString().split("\n").join("\n\t")},
@@ -215,7 +221,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
 
   @override
   bool operator ==(covariant MainConfig other) {
-    return monitor == other.monitor &&
+    return defaultMonitor == other.defaultMonitor &&
         socketPath == other.socketPath &&
         focusGrab == other.focusGrab &&
         focusContainerOnMouseOver == other.focusContainerOnMouseOver &&
@@ -224,7 +230,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
         animationDamping == other.animationDamping &&
         animationFitting == other.animationFitting &&
         animationSwitching == other.animationSwitching &&
-        requestKeyboardFocus == other.requestKeyboardFocus &&
+        defaultRequestKeyboardFocus == other.defaultRequestKeyboardFocus &&
         internalDebugIcons == other.internalDebugIcons &&
         logging == other.logging &&
         theme == other.theme &&
@@ -233,7 +239,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
 
   @override
   int get hashCode => Object.hashAll([
-    monitor,
+    defaultMonitor,
     socketPath,
     focusGrab,
     focusContainerOnMouseOver,
@@ -242,12 +248,179 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
     animationDamping,
     animationFitting,
     animationSwitching,
-    requestKeyboardFocus,
+    defaultRequestKeyboardFocus,
     internalDebugIcons,
     logging,
     theme,
     dynamicSchemas,
   ]);
+}
+
+mixin LayerConfigI {
+  @ConfigDocDefault<FiloLayer>(FiloLayer.top)
+  /// Layer where this surface is rendered: `background`, `bottom`, `top` or `overlay`.
+  FiloLayer get layer;
+
+  /// Whether this layer may request keyboard focus.
+  ///
+  /// Defaults to `defaultRequestKeyboardFocus`.
+  bool? get _requestKeyboardFocus;
+  List<(String, Object)> get dynamicSchemas;
+}
+
+class LayerConfig extends ConfigBaseI with LayerConfigI, LayerConfigBase {
+  static const BlockSchema staticSchema = BlockSchema(
+    fields: {
+      'layer': LayerConfigBase._layer,
+      'requestKeyboardFocus': LayerConfigBase.__requestKeyboardFocus,
+    },
+  );
+
+  static BlockSchema get schema => LazySchema(
+    blocksGetter: () => {
+      ...staticSchema.blocks,
+      ...LayerConfigBase._getDynamicSchemaTables().map(
+        (k, v) => MapEntry(k, v.schema),
+      ),
+    },
+    fields: staticSchema.fields,
+    validator: staticSchema.validator,
+    ignoreNotInSchema: staticSchema.ignoreNotInSchema,
+    canBeMissingSchemasGetter: () => <String>{
+      ...staticSchema.canBeMissingSchemas,
+      ...LayerConfigBase._getDynamicSchemaTables().keys,
+    },
+  );
+
+  @override
+  final List<(String, Object)> dynamicSchemas;
+
+  @override
+  final FiloLayer layer;
+  @override
+  final bool? _requestKeyboardFocus;
+
+  LayerConfig({
+    FiloLayer? layer,
+    bool? requestKeyboardFocus,
+    required this.dynamicSchemas,
+  }) : layer = layer ?? FiloLayer.top,
+       _requestKeyboardFocus = requestKeyboardFocus;
+
+  factory LayerConfig.fromBlock(BlockData data) {
+    Map<String, dynamic> fields = data.fields.map(
+      (k, v) => MapEntry(k.value, v),
+    );
+
+    final dynamicSchemas = <(String, Object)>[];
+    final schemas = LayerConfigBase._getDynamicSchemaTables();
+
+    for (final block in data.blocks) {
+      final key = block.$1.value;
+      if (!schemas.containsKey(key)) {
+        continue;
+      }
+      dynamicSchemas.add((key, schemas[key]!.from(block.$2)));
+    }
+
+    return LayerConfig(
+      dynamicSchemas: dynamicSchemas,
+      layer: fields['layer'],
+      requestKeyboardFocus: fields['requestKeyboardFocus'],
+    );
+  }
+
+  @override
+  String toString() {
+    return '''LayerConfig(
+	layer = $layer,
+	_requestKeyboardFocus = $_requestKeyboardFocus,
+	dynamicSchemas = ${dynamicSchemas.toString().split("\n").join("\n\t")}
+)''';
+  }
+
+  @override
+  bool operator ==(covariant LayerConfig other) {
+    return layer == other.layer &&
+        _requestKeyboardFocus == other._requestKeyboardFocus &&
+        configListEqual(dynamicSchemas, other.dynamicSchemas);
+  }
+
+  @override
+  int get hashCode =>
+      Object.hashAll([layer, _requestKeyboardFocus, dynamicSchemas]);
+}
+
+mixin MonitorConfigI {
+  /// Output index for this monitor. Defaults to `defaultMonitor`.
+  int? get _id;
+  List<(String, Object)> get dynamicSchemas;
+}
+
+class MonitorConfig extends ConfigBaseI with MonitorConfigI, MonitorConfigBase {
+  static const BlockSchema staticSchema = BlockSchema(
+    fields: {'id': MonitorConfigBase.__id},
+  );
+
+  static BlockSchema get schema => LazySchema(
+    blocksGetter: () => {
+      ...staticSchema.blocks,
+      ...MonitorConfigBase._getDynamicSchemaTables().map(
+        (k, v) => MapEntry(k, v.schema),
+      ),
+    },
+    fields: staticSchema.fields,
+    validator: staticSchema.validator,
+    ignoreNotInSchema: staticSchema.ignoreNotInSchema,
+    canBeMissingSchemasGetter: () => <String>{
+      ...staticSchema.canBeMissingSchemas,
+      ...MonitorConfigBase._getDynamicSchemaTables().keys,
+    },
+  );
+
+  @override
+  final List<(String, Object)> dynamicSchemas;
+
+  @override
+  final int? _id;
+
+  MonitorConfig({int? id, required this.dynamicSchemas}) : _id = id;
+
+  factory MonitorConfig.fromBlock(BlockData data) {
+    Map<String, dynamic> fields = data.fields.map(
+      (k, v) => MapEntry(k.value, v),
+    );
+
+    final dynamicSchemas = <(String, Object)>[];
+    final schemas = MonitorConfigBase._getDynamicSchemaTables();
+
+    for (final block in data.blocks) {
+      final key = block.$1.value;
+      if (!schemas.containsKey(key)) {
+        continue;
+      }
+      dynamicSchemas.add((key, schemas[key]!.from(block.$2)));
+    }
+
+    return MonitorConfig(dynamicSchemas: dynamicSchemas, id: fields['id']);
+  }
+
+  @override
+  String toString() {
+    return '''MonitorConfig(
+	_id = $_id,
+	dynamicSchemas = ${dynamicSchemas.toString().split("\n").join("\n\t")}
+)''';
+  }
+
+  @override
+  bool operator ==(covariant MonitorConfig other) {
+    return _id == other._id &&
+        configListEqual(dynamicSchemas, other.dynamicSchemas);
+  }
+
+  @override
+  int get hashCode => Object.hashAll([_id, dynamicSchemas]);
 }
 
 mixin FeathersContainerI {

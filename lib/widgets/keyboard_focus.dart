@@ -1,7 +1,6 @@
 import "package:filo_windowing/filo_windowing.dart";
 import "package:flutter/material.dart";
 import "package:tronco/tronco.dart";
-import "package:waywing/core/config.dart";
 import "package:waywing/util/logger.dart";
 
 final _logger = mainLogger.clone(properties: [LogType("KeyboardFocus")]);
@@ -171,9 +170,10 @@ class KeyboardFocusService {
   final FiloLayerWindowController controller;
   final Map<int, KeyboardFocusMode> _modes;
   int? _currentId;
+  bool _requestKeyboardFocus;
 
   FiloLayerKeyboardInteractivity getDefaultMode() =>
-      mainConfig.requestKeyboardFocus ? FiloLayerKeyboardInteractivity.onDemand : FiloLayerKeyboardInteractivity.none;
+      _requestKeyboardFocus ? FiloLayerKeyboardInteractivity.onDemand : FiloLayerKeyboardInteractivity.none;
 
   FiloLayerKeyboardInteractivity get _currentMode {
     if (_currentId != null) {
@@ -182,7 +182,20 @@ class KeyboardFocusService {
     return getDefaultMode();
   }
 
-  KeyboardFocusService(this.controller) : _modes = {}, _currentId = null;
+  KeyboardFocusService(FiloLayerWindowController controller, {required bool requestKeyboardFocus})
+    : this._internal(controller, requestKeyboardFocus);
+
+  KeyboardFocusService._internal(this.controller, this._requestKeyboardFocus) : _modes = {}, _currentId = null;
+
+  /// Updates the fallback mode for this window without disturbing an active
+  /// popover/modal focus request.
+  void updateRequestKeyboardFocus(bool requestKeyboardFocus) {
+    if (_requestKeyboardFocus == requestKeyboardFocus) return;
+    _requestKeyboardFocus = requestKeyboardFocus;
+    if (_currentId == null) {
+      controller.setKeyboardInteractivity(getDefaultMode());
+    }
+  }
 
   /// Sets a keyboard mode.
   /// Returns the id of the request, this allow other services to request a keyboard mode

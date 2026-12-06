@@ -14,74 +14,95 @@ final _logger = mainLogger.clone(properties: [LogType("WaywingWindows")]);
 /// root widget is built.
 late final WaywingWindowManager windowManager;
 
+typedef LayerWindowKey = ({int monitor, FiloLayer layer});
+
 /// Owns the layer windows that make up the shell.
 ///
-/// The main window renders the wings. One additional layer surface per screen
-/// edge reserves space for that side's exclusive size.
+/// There is one main window per configured `(monitor, layer)` pair. One
+/// additional layer surface per screen edge and output reserves space for that
+/// side's exclusive size.
 class WaywingWindowManager extends ChangeNotifier {
   WaywingWindowManager(this.owner);
 
   final FiloWindowingOwner owner;
 
-  late FiloLayerWindowController main;
-  final Map<ScreenEdge, FiloLayerWindowController> _edges = {};
+  final Map<LayerWindowKey, _LayerWindow> _windows = {};
+  final Map<int, Map<ScreenEdge, FiloLayerWindowController>> _edges = {};
+
   late Map<int, GlobalKey> savedGlobalKeys = {};
 
   bool _initialized = false;
   bool _updateScheduled = false;
 
-  int _requestedOutput = -1;
-  int _surfaceOutput = -1;
-
   bool get isInitialized => _initialized;
 
-  Iterable<FiloLayerWindowController> get edgeControllers => _edges.values;
+  Iterable<FiloLayerWindowController> get layerControllers => _windows.values.map((e) => e.controller);
 
-  /// Creates the main layer window. Must be called once, after the windowing
-  /// owner is installed and the config is loaded.
+  Iterable<FiloLayerWindowController> get edgeControllers => _edges.values.expand((e) => e.values);
+
+  /// Creates the initial layer windows. Must be called once, after the
+  /// windowing owner is installed and the config is loaded.
   void initialize() {
     if (_initialized) return;
     _initialized = true;
-    _requestedOutput = mainConfig.monitor;
 
-    final (:controller, :output) = _createMainWithFallback(_requestedOutput);
-    main = controller;
-    _surfaceOutput = output;
+    for (final monitor in mainConfig.monitors) {
+      for (final layer in monitor.layers) {
+        final key = (monitor: monitor.id, layer: layer.layer);
+        _windows.putIfAbsent(
+          key,
+          () => _createWindow(monitor.id, layer.layer, layer.requestKeyboardFocus),
+        );
+      }
+    }
   }
 
   /// Applies the current config to the layer windows.
   ///
-  /// Layer surfaces cannot change output after creation, so a monitor change
-  /// recreates all of them.
+  /// A layer surface's output and layer cannot change after creation, so those
+  /// windows are recreated. If only the wings of an existing window changed,
+  /// the window is left alone and the per-window config watcher rebuilds its
+  /// contents.
   void update() {
     if (!_initialized) return;
 
-    if (mainConfig.monitor != _requestedOutput) {
-      _recreateAll(mainConfig.monitor);
-      return;
-    }
-
-    for (final side in ScreenEdge.values) {
-      final exclusiveSize = _exclusiveSize(side);
-      final existing = _edges[side];
-
-      if (exclusiveSize > 0 && existing == null) {
-        _logger.trace("Creating edge layer for $side with exclusive size $exclusiveSize");
-        final controller = _tryCreateEdge(side, _surfaceOutput, exclusiveSize);
-        if (controller != null) {
-          _edges[side] = controller;
-          notifyListeners();
-        }
-      } else if (exclusiveSize <= 0 && existing != null) {
-        _logger.trace("Removing edge layer for $side");
-        _removeEdge(side, existing);
-      } else if (exclusiveSize > 0 && existing != null) {
-        existing.setExclusiveZone(exclusiveSize);
+    final desired = <LayerWindowKey, Layer>{};
+    for (final monitor in mainConfig.monitors) {
+      for (final layer in monitor.layers) {
+        desired[(monitor: monitor.id, layer: layer.layer)] = layer;
       }
     }
 
-    // Wings may have moved or changed size after the exclusive zones changed.
-    InputRegionController.notifyConfigChange(main.viewId);
+    var changed = false;
+
+    for (final key in _windows.keys.toList()) {
+      if (!desired.containsKey(key)) {
+        _logger.debug("Removing layer window for monitor ${key.monitor} layer ${key.layer.name}");
+        final old = _windows.remove(key)!;
+        _scheduleDestroy(old.controller);
+        changed = true;
+      }
+    }
+
+    for (final entry in desired.entries) {
+      if (_windows.containsKey(entry.key)) continue;
+      _logger.debug("Creating layer window for monitor ${entry.key.monitor} layer ${entry.key.layer.name}");
+      _windows[entry.key] = _createWindow(
+        entry.key.monitor,
+        entry.key.layer,
+        entry.value.requestKeyboardFocus,
+      );
+      changed = true;
+    }
+
+    if (_reconcileEdges()) changed = true;
+
+    // Wings may have moved or changed size after the exclusive zones changed. // TODO: 1 what????
+    for (final window in _windows.values) {
+      InputRegionController.notifyConfigChange(window.controller.viewId);
+    }
+
+    if (changed) notifyListeners();
   }
 
   /// Schedules [update] for after the current frame.
@@ -99,91 +120,149 @@ class WaywingWindowManager extends ChangeNotifier {
     WidgetsBinding.instance.scheduleFrame();
   }
 
-  /// Builds the views for the main window and every active edge spacer.
-  List<Widget> buildViews(Widget mainContent) {
+  /// Builds the views for every layer window and active edge spacer.
+  List<Widget> buildViews(
+    Widget Function(int monitor, FiloLayer layer, FiloLayerWindowController controller) buildLayer,
+  ) {
     assert(_initialized);
     final Map<int, GlobalKey> globalKeys = {};
-    final mainGlobalKey = savedGlobalKeys[main.viewId] ?? GlobalKey();
-    globalKeys[main.viewId] = mainGlobalKey;
-    final result = [
-      FiloLayerWindow(
-        key: mainGlobalKey,
-        controller: main,
-        child: mainContent,
-      ),
-    ];
-    for (final controller in _edges.values) {
+    final result = <Widget>[];
+
+    for (final entry in _windows.entries) {
+      final controller = entry.value.controller;
       final globalKey = savedGlobalKeys[controller.viewId] ?? GlobalKey();
       globalKeys[controller.viewId] = globalKey;
       result.add(
         FiloLayerWindow(
           key: globalKey,
           controller: controller,
-          child: const ColoredBox(
-            // Paint at least one frame so the layer surface is mapped and its
-            // exclusive zone is applied. The surface is only one pixel thick.
-            color: Color(0x00000000),
-            child: SizedBox.expand(),
-          ),
+          child: buildLayer(entry.key.monitor, entry.key.layer, controller),
         ),
       );
     }
+
+    for (final edges in _edges.values) {
+      for (final controller in edges.values) {
+        final globalKey = savedGlobalKeys[controller.viewId] ?? GlobalKey();
+        globalKeys[controller.viewId] = globalKey;
+        result.add(
+          FiloLayerWindow(
+            key: globalKey,
+            controller: controller,
+            child: const ColoredBox(
+              // Paint at least one frame so the layer surface is mapped and its
+              // exclusive zone is applied. The surface is only one pixel thick.
+              color: Color(0x00000000),
+              child: SizedBox.expand(),
+            ),
+          ),
+        );
+      }
+    }
+
     savedGlobalKeys = globalKeys;
     return result;
   }
 
-  void _recreateAll(int requestedOutput) {
-    _logger.debug("Recreating layer windows for monitor $requestedOutput");
-
-    final (:controller, :output) = _createMainWithFallback(requestedOutput);
-    final oldControllers = [main, ..._edges.values];
-
-    main = controller;
-    _edges.clear();
-    _requestedOutput = requestedOutput;
-    _surfaceOutput = output;
-
-    for (final side in ScreenEdge.values) {
-      final exclusiveSize = _exclusiveSize(side);
-      if (exclusiveSize > 0) {
-        final controller = _tryCreateEdge(side, _surfaceOutput, exclusiveSize);
-        if (controller != null) _edges[side] = controller;
-      }
-    }
-
-    notifyListeners();
-
-    // Remove the old views from the tree before their native windows go away.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      for (final controller in oldControllers) {
-        controller.destroy();
-      }
-    });
-    WidgetsBinding.instance.scheduleFrame();
+  _LayerWindow _createWindow(int monitor, FiloLayer layer, bool requestKeyboardFocus) {
+    final (:controller, :output) = _createWithFallback(monitor, layer, requestKeyboardFocus);
+    return _LayerWindow(controller: controller, actualOutput: output);
   }
 
-  void _removeEdge(ScreenEdge side, FiloLayerWindowController controller) {
-    _edges.remove(side);
-    notifyListeners();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.destroy();
-    });
-    WidgetsBinding.instance.scheduleFrame();
-  }
-
-  ({FiloLayerWindowController controller, int output}) _createMainWithFallback(int requestedOutput) {
+  ({FiloLayerWindowController controller, int output}) _createWithFallback(
+    int requestedOutput,
+    FiloLayer layer,
+    bool requestKeyboardFocus,
+  ) {
     try {
-      return (controller: _createMain(requestedOutput), output: requestedOutput);
+      return (
+        controller: _createLayerWindow(requestedOutput, layer, requestKeyboardFocus),
+        output: requestedOutput,
+      );
     } on FiloWindowingException catch (error, stackTrace) {
       if (requestedOutput == -1) rethrow;
       _logger.error(
-        "Failed to create the main layer on output $requestedOutput, falling back to the compositor default",
+        "Failed to create the ${layer.name} layer on output $requestedOutput, falling back to the compositor default",
         error: error,
         stackTrace: stackTrace,
       );
-      return (controller: _createMain(-1), output: -1);
+      return (
+        controller: _createLayerWindow(-1, layer, requestKeyboardFocus),
+        output: -1,
+      );
     }
+  }
+
+  FiloLayerWindowController _createLayerWindow(int output, FiloLayer layer, bool requestKeyboardFocus) {
+    return owner.createLayerWindowController(
+      delegate: _LayerWindowDelegate(),
+      layerSurface: FiloLayerSurface(
+        layer: layer,
+        anchors: FiloLayerAnchors.all,
+        exclusiveZone: -1,
+        keyboardInteractivity: requestKeyboardFocus
+            ? FiloLayerKeyboardInteractivity.onDemand
+            : FiloLayerKeyboardInteractivity.none,
+        namespace: "waywing-$output-$layer.",
+        acceptsInput: false,
+        output: output,
+      ),
+      // Both axes are anchored to opposite edges, so the compositor owns them.
+      size: Size.zero,
+      sizedToContent: true,
+      reuseImplicitView: false,
+    );
+  }
+
+  /// Reconciles the edge spacers and returns whether the set of controllers
+  /// changed.
+  bool _reconcileEdges() {
+    final sizesByOutput = <int, EdgeInsets>{};
+    final seenMonitors = <int>{};
+    for (final entry in _windows.entries) {
+      final monitor = entry.key.monitor;
+      if (!seenMonitors.add(monitor)) continue;
+      final size = mainConfig.exclusiveSizeForMonitor(monitor).value;
+      sizesByOutput.update(entry.value.actualOutput, (value) => value + size, ifAbsent: () => size);
+    }
+
+    var changed = false;
+
+    for (final output in _edges.keys.toList()) {
+      if (sizesByOutput.containsKey(output)) continue;
+      _logger.debug("Removing all edge layers for output $output");
+      for (final controller in _edges.remove(output)!.values) {
+        _scheduleDestroy(controller);
+      }
+      changed = true;
+    }
+
+    for (final entry in sizesByOutput.entries) {
+      final output = entry.key;
+      final edges = _edges.putIfAbsent(output, () => {});
+      for (final side in ScreenEdge.values) {
+        final exclusiveSize = _edgeValue(entry.value, side).round();
+        final existing = edges[side];
+
+        if (exclusiveSize > 0 && existing == null) {
+          _logger.trace("Creating edge layer for $side on output $output with exclusive size $exclusiveSize");
+          final controller = _tryCreateEdge(side, output, exclusiveSize);
+          if (controller != null) {
+            edges[side] = controller;
+            changed = true;
+          }
+        } else if (exclusiveSize <= 0 && existing != null) {
+          _logger.trace("Removing edge layer for $side on output $output");
+          edges.remove(side);
+          _scheduleDestroy(existing);
+          changed = true;
+        } else if (exclusiveSize > 0 && existing != null) {
+          existing.setExclusiveZone(exclusiveSize);
+        }
+      }
+    }
+
+    return changed;
   }
 
   FiloLayerWindowController? _tryCreateEdge(ScreenEdge side, int output, int exclusiveSize) {
@@ -199,33 +278,13 @@ class WaywingWindowManager extends ChangeNotifier {
     }
   }
 
-  FiloLayerWindowController _createMain(int output) {
-    return owner.createLayerWindowController(
-      delegate: _LayerWindowDelegate(),
-      layerSurface: FiloLayerSurface(
-        layer: FiloLayer.top,
-        anchors: FiloLayerAnchors.all,
-        exclusiveZone: -1,
-        keyboardInteractivity: mainConfig.requestKeyboardFocus
-            ? FiloLayerKeyboardInteractivity.onDemand
-            : FiloLayerKeyboardInteractivity.none,
-        namespace: "waywing-main",
-        acceptsInput: false,
-        output: output,
-      ),
-      // Both axes are anchored to opposite edges, so the compositor owns them.
-      size: Size.zero,
-      sizedToContent: true,
-      reuseImplicitView: false,
-    );
-  }
-
   FiloLayerWindowController _createEdge(ScreenEdge side, int output, int exclusiveSize) {
     late final FiloLayerWindowController controller;
     controller = owner.createLayerWindowController(
       delegate: _LayerWindowDelegate(() {
-        if (identical(_edges[side], controller)) {
-          _edges.remove(side);
+        final edges = _edges[output];
+        if (identical(edges?[side], controller)) {
+          edges!.remove(side);
           notifyListeners();
         }
       }),
@@ -234,7 +293,7 @@ class WaywingWindowManager extends ChangeNotifier {
         anchors: side.layerAnchors,
         exclusiveZone: exclusiveSize,
         keyboardInteractivity: FiloLayerKeyboardInteractivity.none,
-        namespace: "waywing-edge-${side.name}-z",
+        namespace: "waywing-$output-edge-${side.name}",
         acceptsInput: false,
         output: output,
       ),
@@ -245,14 +304,21 @@ class WaywingWindowManager extends ChangeNotifier {
     return controller;
   }
 
-  int _exclusiveSize(ScreenEdge side) {
-    return mainConfig.getExclusiveSizeForSide(side)?.round() ?? 0;
+  void _scheduleDestroy(FiloLayerWindowController controller) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.destroy();
+    });
+    WidgetsBinding.instance.scheduleFrame();
   }
 
   @override
   void dispose() {
     if (_initialized) {
-      final controllers = [main, ..._edges.values];
+      final controllers = [
+        ..._windows.values.map((e) => e.controller),
+        ..._edges.values.expand((e) => e.values),
+      ];
+      _windows.clear();
       _edges.clear();
       _initialized = false;
       for (final controller in controllers) {
@@ -261,6 +327,22 @@ class WaywingWindowManager extends ChangeNotifier {
     }
     super.dispose();
   }
+}
+
+class _LayerWindow {
+  _LayerWindow({required this.controller, required this.actualOutput});
+
+  final FiloLayerWindowController controller;
+  final int actualOutput;
+}
+
+double _edgeValue(EdgeInsets insets, ScreenEdge side) {
+  return switch (side) {
+    ScreenEdge.left => insets.left,
+    ScreenEdge.right => insets.right,
+    ScreenEdge.top => insets.top,
+    ScreenEdge.bottom => insets.bottom,
+  };
 }
 
 Size _edgeSize(ScreenEdge side) {

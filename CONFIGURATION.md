@@ -38,7 +38,7 @@ This document lists all configuration classes marked with `@Config()`.
 
 |name|description|type|default|
 |--|--|--|--|
-|monitor| Index of the output where the layer surfaces are created.|int|0|
+|defaultMonitor| Index of the output used for root-level `Wings` and `Layer` blocks.&#10;&#10; `Monitor { id = ... }` blocks target an output explicitly. Root blocks use&#10; this value.|int|0|
 |socketPath| Path to the Unix socket used by the Waywing control server.&#10;&#10; Defaults to `$XDG_RUNTIME_DIR/waywing/waywing.sock`.|String?|null|
 |focusGrab| Whether to add a full-screen input barrier while a popover is open.|bool|false|
 |focusContainerOnMouseOver| Whether containers focus themselves when the pointer enters and unfocus when it leaves.|bool|true|
@@ -47,10 +47,27 @@ This document lists all configuration classes marked with `@Config()`.
 |animationDamping| Animation damping multiplier. Higher values reduce oscillation.|double|1.00|
 |animationFitting| How content that does not fit is animated: `clip` or `stretch`.|AnimationFitting|AnimationFitting.clip|
 |animationSwitching| How switching between views is animated: `fadeThrough` or `slide`.|AnimationSwitching|AnimationSwitching.fadeThrough|
-|requestKeyboardFocus| Whether layer surfaces may request keyboard focus from the compositor.|bool|false|
+|defaultRequestKeyboardFocus| Default for [LayerConfig.requestKeyboardFocus].&#10;&#10; Individual `Layer` blocks can override this.|bool|false|
 |internalDebugIcons| Show debug tooltips describing how icons were resolved.|bool|false|
 |logging| Logging configuration.|[Logging](#Logging)||
 |theme| Theme configuration.|[Theme](#Theme)||
+|dynamicSchemas||List\<(String, Object)\>||
+
+## Layer
+
+
+|name|description|type|default|
+|--|--|--|--|
+|layer| Layer where this surface is rendered: `background`, `bottom`, `top` or `overlay`.|FiloLayer|FiloLayer.top|
+|requestKeyboardFocus| Whether this layer may request keyboard focus.&#10;&#10; Defaults to `defaultRequestKeyboardFocus`.|bool?|null|
+|dynamicSchemas||List\<(String, Object)\>||
+
+## Monitor
+
+
+|name|description|type|default|
+|--|--|--|--|
+|id| Output index for this monitor. Defaults to `defaultMonitor`.|int?|null|
 |dynamicSchemas||List\<(String, Object)\>||
 
 ## Wings & Defaults

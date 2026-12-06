@@ -1,15 +1,139 @@
 import "dart:async";
 import "dart:io";
 
+import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart";
 import "package:watcher/watcher.dart" as watcher;
-import "package:waywing/core/feather_registry.dart";
 import "package:waywing/core/config.dart";
+import "package:waywing/core/feather_registry.dart";
 import "package:waywing/core/service_registry.dart";
 import "package:waywing/util/logger.dart";
 import "package:waywing/util/window_utils.dart";
 
 final _logger = mainLogger.clone(properties: [LogType("ConfigWatcher")]);
+
+/// Reloads the config and rebuilds every window that is listening.
+///
+/// The file watcher and reload pipeline are shared, so having one
+/// [ConfigChangeWatcher] per window does not cause multiple reloads.
+class ConfigWatcherController {
+  ConfigWatcherController._();
+
+  static final ConfigWatcherController instance = ConfigWatcherController._();
+
+  /// Incremented after a successful config reload.
+  final ValueNotifier<int> generation = ValueNotifier(0);
+
+  bool _started = false;
+  BuildContext? _context;
+  Future<void>? _running;
+  Future<void>? _waiting;
+
+  /// Starts watching the config file once. Safe to call on every root build.
+  void start(BuildContext context) {
+    _context = context;
+    if (_started) return;
+    _started = true;
+    mainConfig.exclusiveSizeChanges.addListener(updateWindows);
+    featherRegistry.onConfigUpdated(context);
+    updateWindows();
+    _watch();
+  }
+
+  Future<void> _watch() async {
+    final filepath = getConfigurationFilePath();
+    while (true) {
+      final watcherInstance = watcher.DirectoryWatcher(File(filepath).parent.path);
+      _logger.trace("watching directory for configuration reset ${watcherInstance.path}");
+      final completer = Completer<void>();
+      watcherInstance.events.listen(
+        (event) {
+          if (event.path == filepath) {
+            if (event.type == watcher.ChangeType.REMOVE) {
+              return;
+            }
+            _logger.trace("watch configuration file event $event");
+            reload();
+          }
+        },
+        onError: (e) {
+          _logger.error("watching directory error $e");
+        },
+        onDone: () async {
+          _logger.debug("watching directory end");
+          completer.complete();
+        },
+        cancelOnError: false,
+      );
+      await completer.future;
+      await Future.delayed(Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> reload() async {
+    final id = DateTime.now().microsecondsSinceEpoch;
+    _logger.debug("call reload() $id");
+    final completer = Completer<void>();
+    if (_running != null) {
+      if (_waiting != null) {
+        return _waiting;
+      }
+      _waiting = completer.future;
+      await _running;
+      _waiting = null;
+    }
+    _running = completer.future;
+    _logger.debug("execute reload() $id");
+
+    final context = _context;
+    final oldConfig = mainConfig;
+    oldConfig.exclusiveSizeChanges.removeListener(updateWindows);
+    var listenerAdded = false;
+    try {
+      if (context == null) {
+        _logger.error("Trying to reload the config before the app is mounted");
+        return;
+      }
+
+      String content = defaultConfig;
+      final file = File(getConfigurationFilePath());
+      if (file.existsSync()) {
+        content = await file.readAsString();
+      } else {
+        _logger.warning("Configuration file not found");
+      }
+      await reloadConfig(content, file.existsSync() ? file.absolute.path : null);
+
+      final newConfig = mainConfig;
+      final layoutChanged = !listEquals(oldConfig.windowLayout, newConfig.windowLayout);
+      newConfig.exclusiveSizeChanges.addListener(updateWindows);
+      listenerAdded = true;
+
+      // Adding the listener before feathers are updated means a wing whose
+      // exclusive size changes during the update already schedules the edge
+      // reconciliation. Only a structural change needs an explicit update.
+      if (layoutChanged) {
+        updateWindows();
+      }
+
+      if (context.mounted) {
+        featherRegistry.onConfigUpdated(context);
+      }
+      serviceRegistry.onConfigUpdated();
+
+      generation.value++;
+    } catch (error, stackTrace) {
+      _logger.error("Failed to reload config", error: error, stackTrace: stackTrace);
+    } finally {
+      if (!listenerAdded) {
+        // Keep the old config listening so a later edit can recover.
+        mainConfig.exclusiveSizeChanges.addListener(updateWindows);
+      }
+      completer.complete();
+      _running = null;
+    }
+  }
+}
 
 class ConfigChangeWatcher extends StatefulWidget {
   final WidgetBuilder builder;
@@ -21,91 +145,20 @@ class ConfigChangeWatcher extends StatefulWidget {
 }
 
 class _ConfigChangeWatcherState extends State<ConfigChangeWatcher> {
-  void _watch() async {
-    final filepath = getConfigurationFilePath();
-    while (true) {
-      final w = watcher.DirectoryWatcher(File(filepath).parent.path);
-      _logger.trace("watching directory for configuration reset ${w.path}");
-      final completer = Completer<()>();
-      w.events.listen(
-        (event) {
-          if (event.path == filepath) {
-            if (event.type == watcher.ChangeType.REMOVE) {
-              return;
-            }
-            _logger.trace("watch configuration file event $event");
-            onConfigUpdated();
-          }
-        },
-        onError: (e) {
-          _logger.error("watching directory error $e");
-        },
-        onDone: () async {
-          _logger.debug("watching directory end");
-          completer.complete(());
-        },
-        cancelOnError: false,
-      );
-      await completer.future;
-      await Future.delayed(Duration(milliseconds: 100));
-    }
-  }
-
   @override
   void initState() {
     super.initState();
-
-    // Initialize feathers. This has to be done here, because we don't have a BuildContext in main()
-    featherRegistry.onConfigUpdated(context);
-    mainConfig.exclusiveSize.addListener(updateWindows);
-    updateWindows();
-
-    _watch();
+    ConfigWatcherController.instance.generation.addListener(_onGenerationChanged);
   }
 
-  Future<void>? _running; // rudimentary safety mechanism to make sure updates don't run at the same time
-  Future<void>? _waiting; // if another update is already waiting, this one is just not necessary
-  Future<void> onConfigUpdated() async {
-    final id = DateTime.now().microsecondsSinceEpoch;
-    _logger.debug("call onConfigUpdated() $id");
-    final completer = Completer();
-    if (_running != null) {
-      if (_waiting != null) {
-        return _waiting;
-      }
-      _waiting = completer.future;
-      await _running;
-      _waiting = null;
-    }
-    _running = completer.future;
-    _logger.debug("execute onConfigUpdated() $id");
+  void _onGenerationChanged() {
+    if (mounted) setState(() {});
+  }
 
-    final context = this.context; // declare local reference to please the linter
-    final oldConfig = mainConfig;
-    final oldExclusiveSize = oldConfig.exclusiveSize.value;
-    oldConfig.exclusiveSize.removeListener(updateWindows);
-    String content = defaultConfig;
-    final file = File(getConfigurationFilePath());
-    if (file.existsSync()) {
-      content = await file.readAsString();
-    } else {
-      _logger.warning("Configuration file not found");
-    }
-    await reloadConfig(content, file.existsSync() ? file.absolute.path : null);
-    if (!context.mounted) return; // something weird happened, probably the app was just closed
-    final newConfig = mainConfig;
-
-    featherRegistry.onConfigUpdated(context);
-    serviceRegistry.onConfigUpdated();
-
-    if (newConfig.exclusiveSize.value != oldExclusiveSize || newConfig.monitor != oldConfig.monitor) {
-      updateWindows();
-    }
-    newConfig.exclusiveSize.addListener(updateWindows);
-
-    setState(() {});
-    completer.complete();
-    _running = null;
+  @override
+  void dispose() {
+    ConfigWatcherController.instance.generation.removeListener(_onGenerationChanged);
+    super.dispose();
   }
 
   @override

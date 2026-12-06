@@ -2,9 +2,45 @@
 
 ## [0.0.21] - Unreleased
 
+### Multi-monitor and layered windows
+
+WayWing can now run a separate shell surface for every monitor, and stack
+surfaces on the different wlr-layer-shell layers.
+
+```text
+defaultMonitor = 1
+
+Wings {
+  # Still the simple case: everything here goes to monitor 1, top layer.
+}
+
+Monitor {
+  id = 2
+  Wings { Bar { ... } }
+
+  Layer {
+    layer = "overlay"
+    Wings { Notifications }
+  }
+}
+```
+
+- `Monitor` groups wings for one output. Its `id` is the output index and
+  defaults to `defaultMonitor`.
+- `Layer` chooses the layer: `background`, `bottom`, `top` (the default) or
+  `overlay`. It can be nested in `Monitor` or used at the root.
+- Root `Wings` still work unchanged and are treated as
+  `Monitor(defaultMonitor) -> Layer(top) -> Wings`.
+- Duplicate monitors or duplicate layers on the same monitor are merged, with
+  a warning in the logs.
+- `Layer.requestKeyboardFocus` can override
+  `defaultRequestKeyboardFocus` for that one surface.
+
 ### Breaking Changes
 
 - `animationEnable` → `enableAnimations`
+- `monitor` → `defaultMonitor`
+- `requestKeyboardFocus` → `defaultRequestKeyboardFocus`
 - `socket` → `socketPath`
 - `Clock.militar` → `Clock.use24HourFormat`
 - `Modal.barrierDismissable` → `Modal.barrierDismissible`

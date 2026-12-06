@@ -119,7 +119,7 @@ class FeatherRegistry {
   /// Dispose and remove those no longer in config; add and initialize new ones.
   void onConfigUpdated(BuildContext context) {
     _logger.debug("onConfigUpdated");
-    final configFeathers = <Feather>[...mainConfig.wings];
+    final configFeathers = <Feather>[...mainConfig.allWings];
     _logger.trace("getting all feathers from starting wings: ${listToString(configFeathers)}");
     _executePendingFeathersConfigUpdate();
     for (int i = 0; i < configFeathers.length; i++) {

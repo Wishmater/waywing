@@ -11,7 +11,6 @@ import "package:tronco/tronco.dart";
 import "package:waywing/core/feather.dart";
 import "package:waywing/core/feather_registry.dart";
 import "package:waywing/core/service_registry.dart";
-import "package:waywing/core/screen_edge.dart";
 import "package:waywing/core/theme.dart";
 import "package:waywing/core/wing.dart";
 import "package:fz_icons/fz_icons.dart";
@@ -20,6 +19,7 @@ import "package:waywing/util/derived_value_notifier.dart";
 import "package:waywing/util/logger.dart";
 import "package:waywing/util/xdg_dirs.dart";
 import "package:miga/miga.dart";
+import "package:filo_windowing/filo_windowing.dart";
 
 part "config.config.dart";
 
@@ -68,11 +68,11 @@ typedef ConfigBuilder<Conf> = Conf Function(BlockData map);
 /// Top-level configuration for the Waywing shell.
 @Config(documentationName: "Main")
 mixin MainConfigBase on MainConfigI {
-  // TODO: 2 each wing should declare its monitor, instead of having it here globally
-  // This requires a big refactor in window_utils
-
-  /// Index of the output where the layer surfaces are created.
-  static const _monitor = IntegerNumberField(defaultTo: 0);
+  /// Index of the output used for root-level `Wings` and `Layer` blocks.
+  ///
+  /// `Monitor { id = ... }` blocks target an output explicitly. Root blocks use
+  /// this value.
+  static const _defaultMonitor = IntegerNumberField(defaultTo: 0);
 
   /// Path to the Unix socket used by the Waywing control server.
   ///
@@ -120,21 +120,19 @@ mixin MainConfigBase on MainConfigI {
   // Layer settings
   //===========================================================================
 
-  /// Whether layer surfaces may request keyboard focus from the compositor.
-  static const _requestKeyboardFocus = BooleanField(defaultTo: false);
+  /// Default for [LayerConfig.requestKeyboardFocus].
+  ///
+  /// Individual `Layer` blocks can override this.
+  static const _defaultRequestKeyboardFocus = BooleanField(defaultTo: false);
 
-  late final ValueListenable<EdgeInsets> exclusiveSize = DerivedValueNotifier(
-    dependencies: wings.map((e) => e.exclusiveSize).toList(),
-    derive: () => wings.map((e) => e.exclusiveSize.value).fold(EdgeInsets.zero, (a, b) => a + b),
-  );
-  double? getExclusiveSizeForSide(ScreenEdge side) {
-    return switch (side) {
-      ScreenEdge.left => exclusiveSize.value.left,
-      ScreenEdge.right => exclusiveSize.value.right,
-      ScreenEdge.top => exclusiveSize.value.top,
-      ScreenEdge.bottom => exclusiveSize.value.bottom,
-    };
-  }
+  late final Map<int, ValueListenable<EdgeInsets>> _exclusiveSizeByMonitor = _buildExclusiveSizes();
+  late final Listenable exclusiveSizeChanges = Listenable.merge(_exclusiveSizeByMonitor.values);
+
+  static final ValueListenable<EdgeInsets> _zeroExclusiveSize = ValueNotifier(EdgeInsets.zero);
+
+  /// Space reserved by all wings of [monitor], across every layer.
+  ValueListenable<EdgeInsets> exclusiveSizeForMonitor(int monitor) =>
+      _exclusiveSizeByMonitor[monitor] ?? _zeroExclusiveSize;
 
   //===========================================================================
   // Add config tables defined in other files
@@ -149,10 +147,11 @@ mixin MainConfigBase on MainConfigI {
   static const _Theme = ThemeConfig.staticSchema; // ignore: constant_identifier_names
 
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() => {
-    // TODO: 3 validate that "Wings" is only added once
+    // TODO: 3 validate that each of these is only added once
     "Wings": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),
-    // TODO: 3 validate that "Defaults" is only added once
     "Defaults": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),
+    "Monitor": (schema: MonitorConfig.schema, from: MonitorConfig.fromBlock),
+    "Layer": (schema: LayerConfig.schema, from: LayerConfig.fromBlock),
     ...serviceRegistry.getSchemaTables(),
   };
   FeathersContainer? get featherDefaults =>
@@ -166,28 +165,237 @@ mixin MainConfigBase on MainConfigI {
   static const _internalDebugIcons = BooleanField(defaultTo: false);
 
   //===========================================================================
-  // Wings
+  // Monitors, layers and wings
   //===========================================================================
 
-  late final List<Wing> wings = _getWings();
-  List<Wing> _getWings() {
-    // TODO: 3 validate that Wings is added and that it has at least 1 wing
-    final feathersContainer = dynamicSchemas.firstOrNullWhere((e) => e.$1 == "Wings")?.$2 as FeathersContainer?;
-    if (feathersContainer == null) return [];
+  /// Every monitor, layer and wing after implicit groups have been filled in.
+  late final List<Monitor> monitors = _buildMonitors();
 
-    final wingEntries = <(String, Object)>[];
-    for (final feather in feathersContainer.rawFeathers) {
-      if (featherRegistry.isWing(feather.$1)) {
-        wingEntries.add(feather);
-      } else {
-        _logger.error(
-          "'${feather.$1}' is a Feather, but only Wings can be added directly to 'Wings'. Skipping it. "
-          "Put it inside another Wing (for example Bar, Drawer, Modal or Notifications) instead.",
+  /// Every configured wing, across all monitors and layers.
+  ///
+  /// This is used for the global feather lifecycle, not for rendering.
+  late final List<Wing> allWings = [for (final monitor in monitors) ...monitor.wings];
+
+  /// The window structure. The window manager only needs to reconcile when
+  /// this changes.
+  List<(int, FiloLayer, bool)> get windowLayout => [
+    for (final monitor in monitors)
+      for (final layer in monitor.layers) (monitor.id, layer.layer, layer.requestKeyboardFocus),
+  ];
+
+  Map<int, ValueListenable<EdgeInsets>> _buildExclusiveSizes() {
+    final result = <int, ValueListenable<EdgeInsets>>{};
+    for (final monitor in monitors) {
+      final dependencies = [for (final wing in monitor.wings) wing.exclusiveSize];
+      result[monitor.id] = DerivedValueNotifier(
+        dependencies: dependencies,
+        derive: () => dependencies.fold(EdgeInsets.zero, (a, b) => a + b.value),
+      );
+    }
+    return result;
+  }
+
+  List<Monitor> _buildMonitors() {
+    final monitorBuilders = <int, _MonitorBuilder>{};
+    final explicitMonitorCounts = <int, int>{};
+    final layerSourceCounts = <(int, FiloLayer), int>{};
+    var hasImplicitDefaultMonitor = false;
+
+    _MonitorBuilder monitorBuilder(int id) => monitorBuilders.putIfAbsent(id, () => _MonitorBuilder(id));
+
+    void addWings(int id, FiloLayer layer, List<(String, Object)> feathers) {
+      if (feathers.isEmpty) return;
+      layerSourceCounts.update((id, layer), (value) => value + 1, ifAbsent: () => 1);
+      monitorBuilder(id).layer(layer).feathers.addAll(feathers);
+    }
+
+    void addLayer(int id, LayerConfig config) {
+      final raw = config.rawWings;
+      if (raw.isEmpty) return;
+      layerSourceCounts.update((id, config.layer), (value) => value + 1, ifAbsent: () => 1);
+      final layer = monitorBuilder(id).layer(config.layer);
+      final requestedFocus = config._requestKeyboardFocus;
+      if (requestedFocus != null) {
+        if (layer.requestKeyboardFocus != null && layer.requestKeyboardFocus != requestedFocus) {
+          _logger.warning(
+            "Layer '${config.layer.name}' on monitor $id sets requestKeyboardFocus more than once with "
+            "different values. Keeping the first one (${layer.requestKeyboardFocus}).",
+          );
+        }
+        layer.requestKeyboardFocus ??= requestedFocus;
+      }
+      layer.feathers.addAll(raw);
+    }
+
+    for (final entry in dynamicSchemas) {
+      switch (entry.$1) {
+        case "Wings":
+          hasImplicitDefaultMonitor = true;
+          addWings(defaultMonitor, FiloLayer.top, (entry.$2 as FeathersContainer).rawFeathers);
+        case "Layer":
+          hasImplicitDefaultMonitor = true;
+          addLayer(defaultMonitor, entry.$2 as LayerConfig);
+        case "Monitor":
+          final monitorConfig = entry.$2 as MonitorConfig;
+          final id = monitorConfig.id;
+          explicitMonitorCounts.update(id, (value) => value + 1, ifAbsent: () => 1);
+          for (final child in monitorConfig.dynamicSchemas) {
+            switch (child.$1) {
+              case "Wings":
+                addWings(id, FiloLayer.top, (child.$2 as FeathersContainer).rawFeathers);
+              case "Layer":
+                addLayer(id, child.$2 as LayerConfig);
+            }
+          }
+      }
+    }
+
+    for (final entry in explicitMonitorCounts.entries) {
+      final declared = entry.value + (entry.key == defaultMonitor && hasImplicitDefaultMonitor ? 1 : 0);
+      if (declared > 1) {
+        _logger.warning(
+          "Monitor ${entry.key} is declared more than once. Merging its Wings and Layers.",
         );
       }
     }
-    return getFeatherInstancesStatic<Wing>(wingEntries, null);
+
+    for (final entry in layerSourceCounts.entries) {
+      if (entry.value > 1) {
+        _logger.warning(
+          "Layer '${entry.key.$2.name}' is declared more than once on monitor ${entry.key.$1}. "
+          "Merging its Wings.",
+        );
+      }
+    }
+
+    final result = <Monitor>[];
+    for (final builder in monitorBuilders.values) {
+      final layers = <Layer>[];
+      for (final layerBuilder in builder.layers.values) {
+        final wingEntries = <(String, Object)>[];
+        for (final feather in layerBuilder.feathers) {
+          if (featherRegistry.isWing(feather.$1)) {
+            wingEntries.add(feather);
+          } else {
+            _logger.error(
+              "'${feather.$1}' is a Feather, but only Wings can be added directly to 'Wings'. Skipping it. "
+              "Put it inside another Wing (for example Bar, Drawer, Modal or Notifications) instead.",
+            );
+          }
+        }
+
+        final prefix = _wingIdPrefix(builder.id, layerBuilder.layer);
+        final wings = getFeatherInstancesStatic<Wing>(wingEntries, prefix);
+        if (wings.isEmpty) continue;
+        for (final wing in wings) {
+          wing.monitor = builder.id;
+        }
+        layers.add(
+          Layer(
+            layer: layerBuilder.layer,
+            wings: wings,
+            requestKeyboardFocus: layerBuilder.requestKeyboardFocus ?? defaultRequestKeyboardFocus,
+          ),
+        );
+      }
+      if (layers.isNotEmpty) {
+        result.add(Monitor(id: builder.id, layers: layers));
+      }
+    }
+    return result;
   }
+
+  String? _wingIdPrefix(int monitor, FiloLayer layer) {
+    if (monitor == defaultMonitor && layer == FiloLayer.top) return null;
+    if (layer == FiloLayer.top) return "monitor$monitor";
+    if (monitor == defaultMonitor) return "layer${layer.name}";
+    return "monitor$monitor.layer${layer.name}";
+  }
+}
+
+class _MonitorBuilder {
+  _MonitorBuilder(this.id);
+
+  final int id;
+  final Map<FiloLayer, _LayerBuilder> layers = {};
+
+  _LayerBuilder layer(FiloLayer layer) => layers.putIfAbsent(layer, () => _LayerBuilder(layer));
+}
+
+class _LayerBuilder {
+  _LayerBuilder(this.layer);
+
+  final FiloLayer layer;
+  bool? requestKeyboardFocus;
+  final List<(String, Object)> feathers = [];
+}
+
+/// A runtime monitor grouping one or more layer surfaces.
+class Monitor {
+  Monitor({required this.id, required this.layers});
+
+  /// Output index, matching the filo output registry order.
+  final int id;
+
+  /// Layer surfaces on this monitor, in declaration order.
+  final List<Layer> layers;
+
+  /// Every wing on this monitor, in declaration order across all its layers.
+  late final List<Wing> wings = [for (final layer in layers) ...layer.wings];
+}
+
+/// A runtime layer surface with the wings it renders.
+class Layer {
+  Layer({required this.layer, required this.wings, required this.requestKeyboardFocus});
+
+  final FiloLayer layer;
+  final List<Wing> wings;
+  final bool requestKeyboardFocus;
+}
+
+/// One layer surface in the configuration.
+///
+/// `Wings` may be repeated and are merged into this layer.
+@Config(documentationName: "Layer")
+mixin LayerConfigBase on LayerConfigI {
+  /// Layer where this surface is rendered: `background`, `bottom`, `top` or `overlay`.
+  static const _layer = EnumField(FiloLayer.values, defaultTo: FiloLayer.top);
+
+  /// Whether this layer may request keyboard focus.
+  ///
+  /// Defaults to `defaultRequestKeyboardFocus`.
+  static const __requestKeyboardFocus = BooleanField(nullable: true);
+
+  /// Whether this layer may request keyboard focus, resolved against the global default.
+  bool get requestKeyboardFocus => _requestKeyboardFocus ?? mainConfig.defaultRequestKeyboardFocus;
+
+  static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() => {
+    "Wings": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),
+  };
+
+  List<(String, Object)> get rawWings => [
+    for (final entry in dynamicSchemas)
+      if (entry.$1 == "Wings") ...(entry.$2 as FeathersContainer).rawFeathers,
+  ];
+}
+
+/// One monitor's configuration.
+///
+/// `Wings` may be repeated, and `Layer` blocks can be nested. Anything that is
+/// not declared explicitly is filled in using [MainConfigBase.defaultMonitor]
+/// and the default `top` layer.
+@Config(documentationName: "Monitor")
+mixin MonitorConfigBase on MonitorConfigI {
+  /// Output index for this monitor. Defaults to `defaultMonitor`.
+  static const __id = IntegerNumberField(nullable: true);
+
+  /// Output index, resolved against [MainConfigBase.defaultMonitor].
+  int get id => _id ?? mainConfig.defaultMonitor;
+
+  static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() => {
+    "Wings": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),
+    "Layer": (schema: LayerConfig.schema, from: LayerConfig.fromBlock),
+  };
 }
 
 /// Container for the `Wings` and `Defaults` blocks.

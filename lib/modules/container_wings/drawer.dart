@@ -1,6 +1,7 @@
 import "package:flutter/src/widgets/_window.dart";
 import "package:config/config.dart";
 import "package:config_gen/config_gen.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:waywing/core/config.dart";
 import "package:waywing/core/feather.dart";
@@ -35,6 +36,9 @@ class DrawerWing extends Wing<DrawerConfig> {
   @override
   String get name => "Drawer";
 
+  ValueListenable<EdgeInsets> get screenExclusiveSize =>
+      mainConfig.exclusiveSizeForMonitor(monitor ?? mainConfig.defaultMonitor);
+
   late Feather feather = config.getFeatherInstance(uniqueId);
 
   @override
@@ -63,7 +67,7 @@ class DrawerWing extends Wing<DrawerConfig> {
       ScreenEdge.left => Alignment.centerLeft,
     };
     return ValueListenableBuilder(
-      valueListenable: mainConfig.exclusiveSize,
+      valueListenable: screenExclusiveSize,
       builder: (context, reservedSpace, child) {
         double left, top, width, height, absLeft, absTop, absWidth, absHeight;
         var extraOffset = Offset.zero;
@@ -188,7 +192,7 @@ class DrawerWing extends Wing<DrawerConfig> {
       child: child,
       builder: (context, targetChildContainerPositioning, child) {
         return ValueListenableBuilder(
-          valueListenable: mainConfig.exclusiveSize,
+          valueListenable: screenExclusiveSize,
           child: child,
           builder: (context, exclusiveSize, child) {
             if (isClosed) {

@@ -232,14 +232,12 @@ class HyprlandService extends CompositorService {
   bool get supportCapslock => true;
 
   @override
-  // TODO: implement isCapslockActive
   final ValueNotifier<bool> isCapslockActive = ValueNotifier(false);
 
   @override
   bool get supportNumlock => true;
 
   @override
-  // TODO: implement isNumlockActive
   final ValueNotifier<bool> isNumlockActive = ValueNotifier(false);
 
   @override

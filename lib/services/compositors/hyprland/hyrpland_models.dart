@@ -107,8 +107,6 @@ class HyprlandWindow extends HyprlandWindowRef {
       xwayland: json["xwayland"] as bool,
     );
   }
-
-  /// TODO create equality
 }
 
 class HyprlandKeyboardDeviceRef {

@@ -470,10 +470,10 @@
       "dependency": "direct main",
       "description": {
         "path": "packages/filo_windowing",
-        "ref": "550d13f4c8cd9ef332c634050e6f319138d6f959",
-        "resolved-ref": "550d13f4c8cd9ef332c634050e6f319138d6f959",
+        "ref": "ab89987ab2dd9e34631989bf59099aa986810298",
+        "resolved-ref": "ab89987ab2dd9e34631989bf59099aa986810298",
         "url": "https://github.com/ross96D/filo",
-        "sha256": "sha256-ugaY3wrL9hg4SYzQUfvktM3Z8rSVKlLldZd+LWRgwc8="
+        "sha256": "sha256-3/SLmdtkYDFo3y0XKK+HQMB7Yb35bOlFE2/7H4wqe3Y="
       },
       "source": "git",
       "version": "0.1.0"

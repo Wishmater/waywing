@@ -176,6 +176,33 @@ class AlignmentField extends StringFieldBase<Alignment> {
   }
 }
 
+class RangeValidationError<T extends Comparable> extends ValidationError {
+  final T start;
+  final T end;
+  final T actual;
+  final Position position;
+
+  RangeValidationError({required this.start, required this.end, required this.actual, required this.position});
+
+  @override
+  List<Position> get positions => [position];
+
+  @override
+  String toString() {
+    return "Range validation error. Expected to be between $start and $end but got $actual";
+  }
+
+  @override
+  String error() {
+    return toString();
+  }
+
+  @override
+  String help() {
+    return "Make sure the value is between $start and $end";
+  }
+}
+
 class MyValError extends ValidationError {
   String msg;
   Position position;

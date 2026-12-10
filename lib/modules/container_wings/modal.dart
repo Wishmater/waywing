@@ -95,7 +95,7 @@ class ModalWing extends Wing<ModalConfig> {
       child: ValueListenableBuilder(
         valueListenable: show,
         builder: (contex, show, _) {
-          // TODO: 2 make animation respect config for _animationFitting
+          // TODO: 3 make animation respect config for _animationFitting (see #78)
           final result = Hideable(
             show: show,
             builder: (context, _) {
@@ -183,7 +183,7 @@ class ModalWing extends Wing<ModalConfig> {
                 onTap: () => this.show.value = false,
                 child: MotionContainer(
                   motion: mainConfig.motions.expressive.spatial.normal,
-                  // TODO: 1 allow user to change alignment, including fractional alignments (see #48)
+                  // TODO: 2 allow user to change alignment, including fractional alignments (see #48)
                   alignment: Alignment.center,
                   padding: rerservedSpace,
                   color: !show ? Colors.transparent : config.barrierColor,
@@ -216,7 +216,7 @@ mixin ModalConfigBase on ModalConfigI {
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() =>
       featherRegistry.getDynamicFeathersSchemas();
 
-  // TODO: 1 validate that has 1 and only 1 feather (see #46)
+  // TODO: 2 validate that has 1 and only 1 feather (see #46)
   (String, Object) get feather => dynamicSchemas.first;
 
   T getFeatherInstance<T extends Feather>(String uniqueIdPrefix) {
@@ -227,35 +227,9 @@ mixin ModalConfigBase on ModalConfigI {
 ValidatorResult<double> _heightWidth(double value, Position position) {
   if (value < 200) {
     return ValidatorError(
-      _RangeValidationError<double>(start: 200, end: double.infinity, actual: value, position: position),
+      RangeValidationError<double>(start: 200, end: double.infinity, actual: value, position: position),
     );
   }
   return ValidatorSuccess();
 }
 
-// TODO: 2 standardize validations, this is currently copy-pasted in several places
-class _RangeValidationError<T extends Comparable> extends ValidationError {
-  final T start;
-  final T end;
-  final T actual;
-  final Position position;
-  @override
-  List<Position> get positions => [position];
-
-  _RangeValidationError({required this.start, required this.end, required this.actual, required this.position});
-
-  @override
-  String toString() {
-    return "Range validation error. Expected to be between $start and $end but got $actual";
-  }
-
-  @override
-  String error() {
-    return toString();
-  }
-
-  @override
-  String help() {
-    return "Make sure the value is between $start and $end";
-  }
-}

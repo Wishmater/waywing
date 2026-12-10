@@ -8,7 +8,7 @@ import "package:waywing/core/feather_registry.dart";
 import "package:waywing/core/service_registry.dart";
 import "package:waywing/core/feather.dart";
 import "package:waywing/services/compositors/compositor.dart";
-import "package:waywing/modules/kb_layout/caps_lock_feather.dart";
+import "package:waywing/modules/kb_layout/error_state_indicator.dart";
 import "package:waywing/util/derived_value_notifier.dart";
 
 part "num_lock_feather.config.dart";

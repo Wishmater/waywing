@@ -31,7 +31,7 @@ class InputRegion extends StatefulWidget {
 }
 
 class _InputRegionState extends State<InputRegion> {
-  // TODO: 1 don't use a global key, instead pass a callback into the controller that can get size from context
+  // TODO: 1 don't use a global key, instead pass a callback into the controller that can get size from context (see #69)
   final GlobalKey _key = GlobalKey();
 
   /// The view this widget is currently registered with, or null when it is not

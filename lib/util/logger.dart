@@ -385,8 +385,7 @@ class ConsoleOutput extends LogOutput {
   void _flush() {
     assert(_flushFuture == null);
     final flush = _output.flush().catchError((e) {
-      // TODO 1: will this still report in onError callbacks in the future listeners?
-      // TODO 1: how to report this error?
+      // TODO: 3 report flush errors instead of swallowing them (see #68)
     });
     _flushFuture = flush;
     flush.then((_) {

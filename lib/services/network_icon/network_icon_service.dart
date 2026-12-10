@@ -16,7 +16,7 @@ import "package:hive_ce/src/hive_impl.dart" show HiveImpl;
 // TODO 3: browser have a cache mechanism that uses the response headers. We should use the same mechanism
 // for our own cache control.
 
-// TODO 1: Make all request idempotent
+// TODO: 2 deduplicate in-flight favicon requests (see #67)
 class NetworkIconService extends Service {
   final HiveImpl _db = HiveImpl();
   late final CacheClient cacheClient;

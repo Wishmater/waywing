@@ -188,8 +188,8 @@ class TooltipParams extends PopoverParams {
     super.ignorePointer,
     super.fallbackToOppositeAlignmentOnOverflowX,
     super.fallbackToOppositeAlignmentOnOverflowY,
-    this.showDelay = const Duration(milliseconds: 300), // TODO: 1 add tooltip delay to config
-    this.hideDelay = Duration.zero, // TODO: 1 add tooltip delay to config
+    this.showDelay = const Duration(milliseconds: 300), // TODO: 1 add tooltip delay to config (see #72)
+    this.hideDelay = Duration.zero, // TODO: 1 add tooltip delay to config (see #72)
   });
 
   @override
@@ -336,7 +336,7 @@ class WingedPopoverState extends State<WingedPopover>
   void didChangeDependencies() {
     super.didChangeDependencies();
     parent = context.findAncestorStateOfType<WingedPopoverClientState>();
-    // TODO: 1 reset local popober/tooltip params if necessary
+    // TODO: 1 reset local popober/tooltip params if necessary (see #73)
   }
 
   PopoverParams? _popoverParams;

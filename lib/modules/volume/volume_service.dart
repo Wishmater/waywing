@@ -277,8 +277,7 @@ class VolumeService extends Service<VolumeServiceConfig> {
     _sessionService = await serviceRegistry.requestService<SessionService>(this);
     _preparingForSleepSubs = _sessionService.preparingForSleep.listen((v) {
       if (v == SleepState.awaking) {
-        // TODO 1: I could resolve this service issues when awaking from sleep
-        // if i reload all values from scratch when awaking
+        // TODO: 1 refresh PulseAudio state after waking from sleep (see #66)
       }
     });
 

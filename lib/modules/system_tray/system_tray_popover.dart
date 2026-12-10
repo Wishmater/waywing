@@ -152,7 +152,7 @@ class _SystemTrayMenuItemState extends State<SystemTrayMenuItem> {
   @override
   Widget build(BuildContext context) {
     // TODO: 1 in nm-applet, when seeing available APs, when the available APs are refreshed,
-    // it will close an open AP submenu, presumably because this is re-initialized.
+    // it will close an open AP submenu, presumably because this is re-initialized. (see #64, cause may be #30)
     return DisposableAnimatedBuilder(
       animation: widget.item,
       builder: (context, _) {
@@ -327,7 +327,7 @@ class _SystemTrayMenuIconState extends State<SystemTrayMenuIcon> {
       }
     }
     Widget result;
-    // TODO: 1 migrate to FzIcon
+    // TODO: 1 migrate to FzIcon (see #65)
     if (widget.data.isNotEmpty) {
       imageProvider ??= getImageProvider();
       result = SizedBox(

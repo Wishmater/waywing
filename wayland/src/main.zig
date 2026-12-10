@@ -101,7 +101,7 @@ fn appendArgs(
 }
 
 pub export fn waywing_create_region() *filo.wl.Region {
-    const region = runtime.app.ctx.conn.compositor.createRegion() catch unreachable;
+    const region = runtime.app.ctx.globals.compositor.?.createRegion() catch unreachable;
     region.add(0, 0, 1 << 30, 1 << 30);
     return region;
 }
@@ -132,7 +132,7 @@ pub export fn waywing_get_activation_token(
 ) void {
     const conn = runtime.app.ctx.conn;
     const view = runtime.view_by_id(view_id);
-    const token = conn.activation.?.getActivationToken() catch unreachable;
+    const token = conn.globals.activation.?.getActivationToken() catch unreachable;
     token.setSerial(conn.last_serial orelse 0, conn.seat.?);
     if (view) |v| {
         token.setSurface(v.win.surface);

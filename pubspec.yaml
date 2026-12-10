@@ -12,9 +12,10 @@ dependencies:
     sdk: flutter
 
   filo_windowing:
+    # path: ../../my/fembed/packages/filo_windowing
     git:
       url: https://github.com/ross96D/filo
-      ref: 550d13f4c8cd9ef332c634050e6f319138d6f959
+      ref: ab89987ab2dd9e34631989bf59099aa986810298
       path: packages/filo_windowing
 
   # Configuration parser

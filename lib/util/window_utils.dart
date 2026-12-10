@@ -14,9 +14,9 @@ final _logger = mainLogger.clone(properties: [LogType("WaywingWindows")]);
 /// root widget is built.
 late final WaywingWindowManager windowManager;
 
-typedef LayerWindowKey = ({int monitor, FiloLayer layer});
+typedef LayerWindowKey = ({String monitor, FiloLayer layer});
 typedef LayerView = ({Monitor monitor, Layer layer});
-typedef EdgeWindowKey = ({int output, ScreenEdge side});
+typedef EdgeWindowKey = ({String output, ScreenEdge side});
 
 /// Owns the layer windows that make up the shell.
 ///
@@ -188,7 +188,7 @@ class WaywingWindowManager extends ChangeNotifier {
   /// Reconciles the edge spacers and returns whether the set of controllers
   /// changed.
   bool _reconcileEdges() {
-    final sizesByOutput = <int, EdgeInsets>{};
+    final sizesByOutput = <String, EdgeInsets>{};
     for (final key in _windows.keys) {
       sizesByOutput.putIfAbsent(key.monitor, () => mainConfig.exclusiveSizeForMonitor(key.monitor).value);
     }
@@ -231,7 +231,7 @@ class WaywingWindowManager extends ChangeNotifier {
     return changed;
   }
 
-  FiloLayerWindowController? _createEdge(ScreenEdge side, int output, int exclusiveSize) {
+  FiloLayerWindowController? _createEdge(ScreenEdge side, String output, int exclusiveSize) {
     return _tryCreateSurface(
       "the edge layer for $side on output $output",
       FiloLayerSurface(

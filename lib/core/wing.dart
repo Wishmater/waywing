@@ -8,7 +8,7 @@ import "package:waywing/util/derived_value_notifier.dart";
 /// Similarly to feathers, it has its own service dependencies, logging, and config.
 abstract class Wing<Conf> extends Feather<Conf> {
   /// Output index this wing belongs to. Assigned when the config is normalized.
-  int? monitor;
+  String? monitor;
 
   static final ValueListenable<EdgeInsets> _emptyExclusiveSize = DummyValueNotifier(EdgeInsets.zero);
 

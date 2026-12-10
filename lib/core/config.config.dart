@@ -10,12 +10,12 @@ part of 'config.dart';
 // **************************************************************************
 
 mixin MainConfigI {
-  @ConfigDocDefault<int>(0)
-  /// Index of the output used for root-level `Wings` and `Layer` blocks.
+  @ConfigDocDefault<String>("")
+  /// Name of the output as given by the compositor, used for root-level `Wings` and `Layer` blocks.
   ///
   /// `Monitor { id = ... }` blocks target an output explicitly. Root blocks use
   /// this value.
-  int get defaultMonitor;
+  String get defaultMonitor;
 
   /// Path to the Unix socket used by the Waywing control server.
   ///
@@ -111,7 +111,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   final List<(String, Object)> dynamicSchemas;
 
   @override
-  final int defaultMonitor;
+  final String defaultMonitor;
   @override
   final String? socketPath;
   @override
@@ -139,7 +139,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   final ThemeConfig theme;
 
   MainConfig({
-    int? defaultMonitor,
+    String? defaultMonitor,
     this.socketPath,
     bool? focusGrab,
     bool? focusContainerOnMouseOver,
@@ -153,7 +153,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
     required this.logging,
     required this.theme,
     required this.dynamicSchemas,
-  }) : defaultMonitor = defaultMonitor ?? 0,
+  }) : defaultMonitor = defaultMonitor ?? "",
        focusGrab = focusGrab ?? kReleaseMode,
        focusContainerOnMouseOver = focusContainerOnMouseOver ?? true,
        enableAnimations = enableAnimations ?? true,
@@ -353,7 +353,7 @@ class LayerConfig extends ConfigBaseI with LayerConfigI, LayerConfigBase {
 
 mixin MonitorConfigI {
   /// Output index for this monitor. Defaults to `defaultMonitor`.
-  int? get _id;
+  String? get _id;
   List<(String, Object)> get dynamicSchemas;
 }
 
@@ -382,9 +382,9 @@ class MonitorConfig extends ConfigBaseI with MonitorConfigI, MonitorConfigBase {
   final List<(String, Object)> dynamicSchemas;
 
   @override
-  final int? _id;
+  final String? _id;
 
-  MonitorConfig({int? id, required this.dynamicSchemas}) : _id = id;
+  MonitorConfig({String? id, required this.dynamicSchemas}) : _id = id;
 
   factory MonitorConfig.fromBlock(BlockData data) {
     Map<String, dynamic> fields = data.fields.map(

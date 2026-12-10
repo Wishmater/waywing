@@ -68,11 +68,11 @@ typedef ConfigBuilder<Conf> = Conf Function(BlockData map);
 /// Top-level configuration for the Waywing shell.
 @Config(documentationName: "Main")
 mixin MainConfigBase on MainConfigI {
-  /// Index of the output used for root-level `Wings` and `Layer` blocks.
+  /// Name of the output as given by the compositor, used for root-level `Wings` and `Layer` blocks.
   ///
   /// `Monitor { id = ... }` blocks target an output explicitly. Root blocks use
   /// this value.
-  static const _defaultMonitor = IntegerNumberField(defaultTo: 0);
+  static const _defaultMonitor = StringField(defaultTo: "");
 
   /// Path to the Unix socket used by the Waywing control server.
   ///
@@ -125,13 +125,13 @@ mixin MainConfigBase on MainConfigI {
   /// Individual `Layer` blocks can override this.
   static const _defaultRequestKeyboardFocus = BooleanField(defaultTo: false);
 
-  late final Map<int, ValueListenable<EdgeInsets>> _exclusiveSizeByMonitor = _buildExclusiveSizes();
+  late final Map<String, ValueListenable<EdgeInsets>> _exclusiveSizeByMonitor = _buildExclusiveSizes();
   late final Listenable exclusiveSizeChanges = Listenable.merge(_exclusiveSizeByMonitor.values);
 
   static final ValueListenable<EdgeInsets> _zeroExclusiveSize = ValueNotifier(EdgeInsets.zero);
 
   /// Space reserved by all wings of [monitor], across every layer.
-  ValueListenable<EdgeInsets> exclusiveSizeForMonitor(int monitor) =>
+  ValueListenable<EdgeInsets> exclusiveSizeForMonitor(String monitor) =>
       _exclusiveSizeByMonitor[monitor] ?? _zeroExclusiveSize;
 
   //===========================================================================
@@ -176,8 +176,8 @@ mixin MainConfigBase on MainConfigI {
   /// This is used for the global feather lifecycle, not for rendering.
   late final List<Wing> allWings = [for (final monitor in monitors) ...monitor.wings];
 
-  Map<int, ValueListenable<EdgeInsets>> _buildExclusiveSizes() {
-    final result = <int, ValueListenable<EdgeInsets>>{};
+  Map<String, ValueListenable<EdgeInsets>> _buildExclusiveSizes() {
+    final result = <String, ValueListenable<EdgeInsets>>{};
     for (final monitor in monitors) {
       final dependencies = [for (final wing in monitor.wings) wing.exclusiveSize];
       result[monitor.id] = DerivedValueNotifier(
@@ -189,20 +189,20 @@ mixin MainConfigBase on MainConfigI {
   }
 
   List<Monitor> _buildMonitors() {
-    final monitorBuilders = <int, _MonitorBuilder>{};
-    final explicitMonitorCounts = <int, int>{};
-    final layerSourceCounts = <(int, FiloLayer), int>{};
+    final monitorBuilders = <String, _MonitorBuilder>{};
+    final explicitMonitorCounts = <String, int>{};
+    final layerSourceCounts = <(String, FiloLayer), int>{};
     var hasImplicitDefaultMonitor = false;
 
-    _MonitorBuilder monitorBuilder(int id) => monitorBuilders.putIfAbsent(id, () => _MonitorBuilder(id));
+    _MonitorBuilder monitorBuilder(String id) => monitorBuilders.putIfAbsent(id, () => _MonitorBuilder(id));
 
-    void addWings(int id, FiloLayer layer, List<(String, Object)> feathers) {
+    void addWings(String id, FiloLayer layer, List<(String, Object)> feathers) {
       if (feathers.isEmpty) return;
       layerSourceCounts.update((id, layer), (value) => value + 1, ifAbsent: () => 1);
       monitorBuilder(id).layer(layer).feathers.addAll(feathers);
     }
 
-    void addLayer(int id, LayerConfig config) {
+    void addLayer(String id, LayerConfig config) {
       final raw = config.rawWings;
       if (raw.isEmpty) return;
       layerSourceCounts.update((id, config.layer), (value) => value + 1, ifAbsent: () => 1);
@@ -298,18 +298,18 @@ mixin MainConfigBase on MainConfigI {
     return result;
   }
 
-  String? _wingIdPrefix(int monitor, FiloLayer layer) {
+  String? _wingIdPrefix(String monitor, FiloLayer layer) {
     if (monitor == defaultMonitor && layer == FiloLayer.top) return null;
     if (layer == FiloLayer.top) return "monitor$monitor";
     if (monitor == defaultMonitor) return "layer${layer.name}";
-    return "monitor$monitor.layer${layer.name}";
+    return "monitor.$monitor.layer${layer.name}";
   }
 }
 
 class _MonitorBuilder {
   _MonitorBuilder(this.id);
 
-  final int id;
+  final String id;
   final Map<FiloLayer, _LayerBuilder> layers = {};
 
   _LayerBuilder layer(FiloLayer layer) => layers.putIfAbsent(layer, () => _LayerBuilder(layer));
@@ -328,7 +328,7 @@ class Monitor {
   Monitor({required this.id, required this.layers});
 
   /// Output index, matching the filo output registry order.
-  final int id;
+  final String id;
 
   /// Layer surfaces on this monitor, in declaration order.
   final List<Layer> layers;
@@ -380,10 +380,10 @@ mixin LayerConfigBase on LayerConfigI {
 @Config(documentationName: "Monitor")
 mixin MonitorConfigBase on MonitorConfigI {
   /// Output index for this monitor. Defaults to `defaultMonitor`.
-  static const __id = IntegerNumberField(nullable: true);
+  static const __id = StringField(nullable: true);
 
   /// Output index, resolved against [MainConfigBase.defaultMonitor].
-  int get id => _id ?? mainConfig.defaultMonitor;
+  String get id => _id ?? mainConfig.defaultMonitor;
 
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() => {
     "Wings": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),

@@ -21,7 +21,7 @@ class PixmapIconsImageData extends ImageData {
     }
     final size = widget.size ?? TextIcon.getIconEffectiveSize(context);
     Pixmap icon = pixmapIcons.icons[0];
-    // TODO: 3 choose the optimal size needed, instead of just getting largest
+    // TODO: 2 choose the optimal size needed, instead of just getting largest (see #172)
     for (int i = 1; i < pixmapIcons.icons.length; i++) {
       final e = pixmapIcons.icons[i];
       if ((e.width + e.height) > (icon.width + icon.height)) {

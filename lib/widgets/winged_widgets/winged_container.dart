@@ -189,7 +189,7 @@ class _WingedContainerState extends State<_WingedContainer> with TickerProviderS
   BoundedSingleMotionController? shapeManualController;
   Animation<ShapeBorder?>? shapeManual;
   // TODO: 3 color is animated by Theme, but do we need to animate elevation? (see #121)
-  // TODO: 3 Theme animations use normal durations, can we override it to use motion? probably not worth the effort
+  // TODO: 3 Theme animations use normal durations, can we override it to use motion? probably not worth the effort (see #175)
 
   void _onControllerTick() => setState(() {});
 

@@ -415,7 +415,7 @@ class WingedPopoverState extends State<WingedPopover>
   @override
   Widget build(BuildContext context) {
     Widget result = widget.builder(context, this, widget.child);
-    // TODO: 3 changes to .showAsTooltip value while the state is alive are not handled properly
+    // TODO: 3 changes to .showAsTooltip value while the state is alive are not handled properly (see #178)
     // like it is right now the tree will change, so the children will be rebuilt, and there is
     // also a chance the tooltip will be stuck show (because onExit will never be called).
     // I can't think of a situation where you would change the value of .showAsTooltip, so whatever...

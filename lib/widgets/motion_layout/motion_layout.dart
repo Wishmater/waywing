@@ -212,7 +212,7 @@ class _MotionLayoutState<T> extends State<MotionLayout<T>> with TickerProviderSt
     return result;
   }
 
-  // TODO: 3 PERFORMANCE we might want to optimize the findItem methods, because they are called SEVERAL times during build
+  // TODO: 3 PERFORMANCE we might want to optimize the findItem methods, because they are called SEVERAL times during build (see #171)
   IncomingAnimationValues? _findIncomingAnim(T e) {
     return updateBatches.map((batch) => batch.incomingItems[e]).firstOrNullWhere((e) => e != null);
   }

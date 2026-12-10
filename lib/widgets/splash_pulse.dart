@@ -48,7 +48,7 @@ class _SplashPulseState extends State<SplashPulse> {
         }
       }
     }
-    // TODO: 3 update the rest of the arguments if they change: color, interval
+    // TODO: 2 update the rest of the arguments if they change: color, interval (see #174)
   }
 
   void _init() {

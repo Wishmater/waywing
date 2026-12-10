@@ -320,7 +320,7 @@ class WingedContextMenuItem<T> extends StatelessWidget {
             if (icon != null) icon!,
             if (icon != null) SizedBox(width: 8),
             Expanded(child: child == null ? SizedBox.shrink() : child!),
-            // TODO: 3 allow customizing this?
+            // TODO: 3 allow customizing this? (see #176)
             if (submenu != null && submenu!.enabled)
               Transform.translate(
                 offset: Offset(4, 0),

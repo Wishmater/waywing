@@ -13,7 +13,7 @@ import "package:waywing/core/service_registry.dart";
 // ignore: implementation_imports
 import "package:hive_ce/src/hive_impl.dart" show HiveImpl;
 
-// TODO 3: browser have a cache mechanism that uses the response headers. We should use the same mechanism
+// TODO: 3 browser have a cache mechanism that uses the response headers. We should use the same mechanism (see #170)
 // for our own cache control.
 
 // TODO: 2 deduplicate in-flight favicon requests (see #67)

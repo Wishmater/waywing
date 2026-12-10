@@ -23,7 +23,7 @@ class StackOptionsListWidget<T extends Object> extends StatefulWidget {
   final ValueNotifier<int> highlighted;
   final double availableHeight;
   final bool showScrollBar;
-  // TODO 3: do we need more motions?
+  // TODO: 0 do we need more motions? (see #130)
   final Motion motion;
 
   const StackOptionsListWidget({

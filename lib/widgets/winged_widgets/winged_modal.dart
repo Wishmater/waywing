@@ -27,7 +27,7 @@ class WingedModal extends StatelessWidget {
   const WingedModal({
     required this.builder,
     required this.dialogBuilder,
-    // TODO: 3 maybe default to golden ratio ?
+    // TODO: 2 maybe default to golden ratio ? (see #177)
     this.fixedDestinationAnchor = const AlignmentFixedAnchor(alignment: defaultAlignment),
     this.fixedOriginAnchor,
     this.barrierColor = Colors.black54,

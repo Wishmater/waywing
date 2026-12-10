@@ -347,7 +347,7 @@ class _SearchOptionsState<T extends Object> extends State<SearchOptions<T>> with
   @override
   Widget build(BuildContext context) {
     const textFieldHeight = 64.0;
-    const itemHeight = 64.0; // TODO: 3 this should be reported by the same that gives renderOption
+    const itemHeight = 64.0; // TODO: 2 this should be reported by the same that gives renderOption (see #173)
 
     final height = widget.height;
 

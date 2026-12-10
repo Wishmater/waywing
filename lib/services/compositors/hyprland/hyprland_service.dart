@@ -124,6 +124,7 @@ class HyprlandService extends CompositorService {
     {
       final workspacesHypr = await callWorkspaces();
       final activeWorkspace = await callActiveWorkspace();
+      focusedMonitor.value = activeWorkspace?.monitorName;
       workspaces.value = CompositorWorkspaceManager(
         workspacesHypr
             // Avoid special workspaces
@@ -226,6 +227,9 @@ class HyprlandService extends CompositorService {
 
   @override
   final ManualValueNotifier<List<CompositorMonitor>> monitors = ManualValueNotifier([]);
+
+  @override
+  final ValueNotifier<String?> focusedMonitor = ValueNotifier(null);
 
   @override
   bool get supportCapslock => true;
@@ -364,6 +368,12 @@ class HyprlandService extends CompositorService {
     workspaces.notifyListeners();
   }
 
+  void _focusedMonitorEvent(String event) {
+    final name = event.split(",").first.trim();
+    if (name.isEmpty) return;
+    focusedMonitor.value = name;
+  }
+
   void _monitorRemoved(String event) {
     final splitted = event.split(",");
     if (splitted.length != 3) {
@@ -428,6 +438,8 @@ class HyprlandService extends CompositorService {
     "workspacev2": _workspaceChangeEvent,
     "createworkspacev2": _createWorkspaceAddEvent,
     "destroyworkspacev2": _destroyWorkspaceAddEvent,
+    "focusedmon": _focusedMonitorEvent,
+    "focusedmonv2": _focusedMonitorEvent,
     "monitorremovedv2": _monitorRemoved,
     "monitoraddedv2": _monitorAdded,
     "openwindow": _openWindow,

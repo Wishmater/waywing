@@ -56,6 +56,18 @@ Modal. `path` must be an absolute path to an image file, `fit` controls how the
 image fills the available space (`cover` by default), and `alignment` positions
 it inside that space.
 
+- `opacity` fades the image (default `1`), `dim` darkens only the image pixels
+  (default `0`, transparent areas stay transparent) and `blur` applies a
+  GPU-backed Gaussian blur (default `0`, disabled).
+- `unfocusedOpacity`, `unfocusedDim` and `unfocusedBlur` override those values
+  while the image is not focused. A background `Image` wing is focused when its
+  monitor is the compositor's focused output; a nested image follows the focus
+  of the container that hosts it, falling back to its monitor, and is unfocused
+  when neither can be resolved.
+- Focus and config changes are animated with the theme's effect motion.
+- Blur is opt-in because re-blurring a large image is expensive; `dim` is the
+  cheap way to de-emphasize an unfocused wallpaper.
+
 ### Container
 
 `Container` attaches a single feather to a screen edge, with no strip

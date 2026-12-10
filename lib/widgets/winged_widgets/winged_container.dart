@@ -148,8 +148,21 @@ class WingedContainerState extends State<WingedContainer> {
         child: result,
       );
     }
-    return result;
+    return WingedContainerFocus(focusNode: focusNode, child: result);
   }
+}
+
+/// Exposes the focus node of the closest [WingedContainer] to its descendants.
+class WingedContainerFocus extends InheritedWidget {
+  const WingedContainerFocus({required this.focusNode, required super.child, super.key});
+
+  final FocusNode focusNode;
+
+  static FocusNode? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<WingedContainerFocus>()?.focusNode;
+
+  @override
+  bool updateShouldNotify(WingedContainerFocus oldWidget) => focusNode != oldWidget.focusNode;
 }
 
 class _WingedContainer extends StatefulWidget {

@@ -195,4 +195,48 @@ void main() {
     expect(image.components.value.single.buildIndicators, isNotNull);
     expect(image.components.value.single.buildPopover, isNotNull);
   });
+
+  test("Image visual options default to a plain image", () async {
+    final config = await reloadConfig("""
+      Monitor {
+        id = "IMAGE-DEFAULTS"
+        Wings { Image { path = "/tmp/wallpaper.png" } }
+      }
+    """);
+
+    final image = config.allWings.single as ImageWing;
+    expect(image.config.opacity, 1);
+    expect(image.config.dim, 0);
+    expect(image.config.blur, 0);
+    expect(image.config.unfocusedOpacity, isNull);
+    expect(image.config.unfocusedDim, isNull);
+    expect(image.config.unfocusedBlur, isNull);
+  });
+
+  test("Image visual options and unfocused overrides parse", () async {
+    final config = await reloadConfig("""
+      Monitor {
+        id = "IMAGE-VISUALS"
+        Wings {
+          Image {
+            path = "/tmp/wallpaper.png"
+            opacity = 0.8
+            dim = 0.25
+            blur = 12
+            unfocusedOpacity = 0.4
+            unfocusedDim = 0.6
+            unfocusedBlur = 24
+          }
+        }
+      }
+    """);
+
+    final image = config.allWings.single as ImageWing;
+    expect(image.config.opacity, 0.8);
+    expect(image.config.dim, 0.25);
+    expect(image.config.blur, 12);
+    expect(image.config.unfocusedOpacity, 0.4);
+    expect(image.config.unfocusedDim, 0.6);
+    expect(image.config.unfocusedBlur, 24);
+  });
 }

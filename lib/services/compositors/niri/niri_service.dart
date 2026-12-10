@@ -58,6 +58,15 @@ class NiriService extends CompositorService {
     });
 
     state.workspaces.addListener(() async {
+      String? focusedOutput;
+      for (final workspace in state.workspaces.workspaces.values) {
+        if (workspace.isFocused) {
+          focusedOutput = workspace.output;
+          break;
+        }
+      }
+      focusedMonitor.value = focusedOutput;
+
       final workspacesList = state.workspaces.workspaces
           .toList()
           .map((window) => window.second)
@@ -142,6 +151,9 @@ class NiriService extends CompositorService {
 
   @override
   ValueNotifier<List<CompositorMonitor>> get monitors => throw UnsupportedError("Monitors is not supported");
+
+  @override
+  final ValueNotifier<String?> focusedMonitor = ValueNotifier(null);
 
   @override
   bool get supportCapslock => false;

@@ -75,6 +75,12 @@ abstract class CompositorService extends Service {
   /// List of all monitors.
   ValueListenable<List<CompositorMonitor>> get monitors;
 
+  /// Name of the currently focused output, or `null` when it is not known yet.
+  ///
+  /// The name matches the output names used by [CompositorMonitor.name] and the
+  /// `Monitor.id` / `Wing.monitor` configuration values.
+  ValueListenable<String?> get focusedMonitor;
+
   //-----------------------------------------------------------------------------
 
   /// With this the compositor service promote him self as

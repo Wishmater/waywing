@@ -105,6 +105,15 @@ class WaywingWindowManager extends ChangeNotifier {
     WidgetsBinding.instance.scheduleFrame();
   }
 
+  /// Output name of the layer window that renders [viewId], or `null` when the
+  /// view is not one of the managed layer windows.
+  String? outputForViewId(int viewId) {
+    for (final window in _windows.values) {
+      if (window.controller.viewId == viewId) return window.monitor.id;
+    }
+    return null;
+  }
+
   /// Builds the views for every layer window and active edge spacer.
   List<Widget> buildViews(
     Widget Function(FiloLayerWindowController controller, Monitor monitor, Layer layer) buildLayer,

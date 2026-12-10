@@ -295,6 +295,12 @@ This document lists all configuration classes marked with `@Config()`.
 |path| Path to the image file. Use an absolute path.|String||
 |fit| How the image fits the available space: `fill`, `contain`, `cover`, `fitWidth`, `fitHeight`, `none`, or `scaleDown`.|BoxFit|BoxFit.cover|
 |alignment| How the image is aligned inside the available space.|Alignment|Alignment.center|
+|opacity| Opacity of the image, from `0` (invisible) to `1` (fully opaque).|double|1.00|
+|dim| Strength of a black overlay painted over the image, from `0` to `1`.|double|0.00|
+|blur| Gaussian blur sigma in logical pixels. `0` disables the blur.|double|0.00|
+|unfocusedOpacity| Opacity when the image is not focused. Defaults to `opacity`.|double?|null|
+|unfocusedDim| Dim when the image is not focused. Defaults to `dim`.|double?|null|
+|unfocusedBlur| Blur when the image is not focused. Defaults to `blur`.|double?|null|
 
 ## Frame
 

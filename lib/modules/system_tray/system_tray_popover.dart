@@ -87,7 +87,7 @@ class _SystemTrayMenuState extends State<SystemTrayMenu> {
         final forceIconSpace = widget.layout.submenu.any((e) {
           return e.properties.iconName.isNotEmpty || e.properties.iconData.isNotEmpty;
         });
-        // TODO: 3 we shouldn't do this in build
+        // TODO: 3 PERFORMANCE we shouldn't do this in build (see #151)
         final wrappedItems = <WrappedDbusMenuItem>[];
         int subgroup = 0;
         for (final e in widget.layout.submenu) {

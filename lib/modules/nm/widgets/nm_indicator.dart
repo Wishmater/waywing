@@ -200,7 +200,7 @@ class NetworkIcon extends StatelessWidget {
       );
     }
 
-    // TODO: 3 implement icons for other network types
+    // TODO: 3 implement icons for other network types (see #146)
     Widget result = switch (type) {
       NetworkManagerDeviceType.ethernet => FzIcon(
         flutterIcon: Symbols.cable,
@@ -214,7 +214,7 @@ class NetworkIcon extends StatelessWidget {
       ),
       NetworkManagerDeviceType.vlan => FzIcon(
         flutterIcon: Symbols.lan,
-        // TODO: 3 set linux and nerdFont icons
+        // TODO: 3 set linux and nerdFont icons (see #146)
         flutterBuilder: (context) => ComposedIcon(
           child: ComposedIcon(
             subicon: SymbolIcon(Symbols.open_jam),
@@ -224,7 +224,7 @@ class NetworkIcon extends StatelessWidget {
       ),
       NetworkManagerDeviceType.bridge => FzIcon(
         flutterIcon: Symbols.lan,
-        // TODO: 3 set linux and nerdFont icons
+        // TODO: 3 set linux and nerdFont icons (see #146)
       ),
       _ => FzIcon(
         flutterIcon: Symbols.question_mark,
@@ -425,7 +425,7 @@ class TxRxIndicatorOverlay extends StatelessWidget {
             if (extraIcon == null) {
               return child!;
             } else {
-              // TODO: 3 maybe it's better to use ComposedIcon for this ? (more consistent)
+              // TODO: 3 maybe it's better to use ComposedIcon for this ? (more consistent) (see #147)
               // also consider using Material Symbols instead of Mdi icons, need to test
               // well that it works with such small icons on all settings
               return Stack(
@@ -525,7 +525,7 @@ class ThroughputRateWidget extends StatelessWidget {
     if (showIcon) {
       icon = FzIcon(
         flutterIcon: Symbols.swap_vert,
-        // TODO: 3 ICONS set a linux icon for this
+        // TODO: 3 ICONS set a linux icon for this (see #148)
         textIcon: "󰯎", // nf-md-swap_vertical_bold
         size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
         color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -593,7 +593,7 @@ class TxRateWidget extends StatelessWidget {
           text: "$readableBytes/s",
           icon: FzIcon(
             flutterIcon: Symbols.arrow_upward,
-            // TODO: 3 ICONS set a linux icon for this
+            // TODO: 3 ICONS set a linux icon for this (see #148)
             textIcon: "󰁝", // nf-md-arrow_up
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
             color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -637,7 +637,7 @@ class RxRateWidget extends StatelessWidget {
           text: "$readableBytes/s",
           icon: FzIcon(
             flutterIcon: Symbols.arrow_downward,
-            // TODO: 3 ICONS set a linux icon for this
+            // TODO: 3 ICONS set a linux icon for this (see #148)
             textIcon: "󰁅", // nf-md-arrow_down
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
             color: Theme.of(context).textTheme.bodyMedium!.color,

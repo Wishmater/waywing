@@ -179,7 +179,6 @@ class NMServiceDevice {
         stream: _device.propertiesChanged,
         callback: () => _device.activeConnection,
       ),
-      // TODO: 3 can "Statistics" object change, which means we would need to re-init this (or update the stream in the notifier)
       _txBytes = DBusPropertyValueNotifier(
         name: "TxBytes",
         stream: _device.statistics?.propertiesChanged,
@@ -364,7 +363,7 @@ class NMServiceWifiDevice extends NMServiceDevice {
           return result;
         },
       ),
-      // TODO: 3 is probably that there is a leak here because the previous NMServiceAccessPoint
+      // TODO: 3 is probably that there is a leak here because the previous NMServiceAccessPoint (see #149)
       // did not dispose when changed (same in _activeAccessPoint)
       _accessPoints = DBusPropertyValueNotifier(
         name: "AccessPoints",

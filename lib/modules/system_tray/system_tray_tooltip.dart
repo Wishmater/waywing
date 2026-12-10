@@ -23,7 +23,7 @@ class SystemTrayTooltip extends StatelessWidget {
       child: ValueListenableBuilder(
         valueListenable: item.title,
         builder: (context, title, child) {
-          // TODO: 3 maybe show an icon for item.category, like they do in quickshell
+          // TODO: 2 maybe show an icon for item.category, like they do in quickshell (see #152)
           return ValueListenableBuilder(
             valueListenable: item.tooltip,
             builder: (context, tooltip, child) {

@@ -27,7 +27,7 @@ class SystemTrayIndicator extends StatelessWidget {
   void tooglePopover() async {
     popover.togglePopover();
     if (item.dbusmenu != null && popover.isPopoverShown) {
-      // TODO: 3 this should be done in the service
+      // TODO: 3 this should be done in the service (see #150)
       try {
         await item.dbusmenu!.aboutToShow(item.dbusmenu!.layout);
       } catch (e, st) {

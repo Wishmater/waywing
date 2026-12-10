@@ -377,7 +377,7 @@ class PopoverVolumeSlider<T extends VolumeInterface> extends StatelessWidget {
             ),
           ),
         if (model.iconName != null)
-          // TODO: 3 maybe don't leave space if none of the apps have resolved icon
+          // TODO: 3 maybe don't leave space if none of the apps have resolved icon (see #153)
           Padding(
             padding: EdgeInsets.only(right: 6, top: padding.top, bottom: padding.bottom),
             child: ValueListenableBuilder(

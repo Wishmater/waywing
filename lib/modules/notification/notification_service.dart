@@ -160,7 +160,7 @@ class NotificationsService extends Service<NotificationsServiceConfig> {
     if (notification.hints.soundFile case final file?) {
       sound = file;
     } else if (notification.hints.soundName case final name?) {
-      // TODO: 3 get sound theme from gsetting?
+      // TODO: 3 get sound theme from gsetting? (see #156)
       sound = await SearchSound.lookup(name);
     } else if (config.defaultSoundFile case final file?) {
       sound = file;
@@ -176,7 +176,7 @@ class NotificationsService extends Service<NotificationsServiceConfig> {
         return;
       }
     }
-    // TODO: 3 should we use something other than .appName to identify app?
+    // TODO: 1 should we use something other than .appName to identify app? (see #157)
     _lastAppSound[notification.appName] = DateTime.now();
     final volume = (config.soundVolumeFloat * 65536).round().clamp(0, 65536);
     unawaited(

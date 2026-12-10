@@ -135,7 +135,7 @@ class ThroughputTotalWidget extends StatelessWidget {
               text: readableBytes,
               icon: FzIcon(
                 flutterIcon: Symbols.swap_vertical_circle,
-                // TODO: 3 ICONS set a linux icon for this
+                // TODO: 3 ICONS set a linux icon for this (see #148)
                 textIcon: "󰿣", // nf-md-swap_vertical_circle
                 size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
                 color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -181,7 +181,7 @@ class TxTotalWidget extends StatelessWidget {
           text: readableBytes,
           icon: FzIcon(
             flutterIcon: Symbols.arrow_circle_up,
-            // TODO: 3 ICONS set a linux icon for this
+            // TODO: 3 ICONS set a linux icon for this (see #148)
             textIcon: "󰳡", // nf-md-arrow_up_circle
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
             color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -225,7 +225,7 @@ class RxTotalWidget extends StatelessWidget {
           text: readableBytes,
           icon: FzIcon(
             flutterIcon: Symbols.arrow_circle_down,
-            // TODO: 3 ICONS set a linux icon for this
+            // TODO: 3 ICONS set a linux icon for this (see #148)
             textIcon: "󰳛", // nf-md-arrow_down_circle
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
             color: Theme.of(context).textTheme.bodyMedium!.color,

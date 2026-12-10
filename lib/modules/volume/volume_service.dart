@@ -291,7 +291,7 @@ class VolumeService extends Service<VolumeServiceConfig> {
     _groupedApps = DerivedValueNotifier(
       dependencies: [_apps],
       derive: () {
-        // TODO: 3 PERFORMANCE should we try to reuse the models already built, does it matter?
+        // TODO: 3 PERFORMANCE should we try to reuse the models already built, does it matter? (see #154)
         final result = <int, List<VolumeAppInterface>>{};
         for (final e in _apps.value) {
           final id = e.processId.value ?? (-1 * e.name.value.hashCode);

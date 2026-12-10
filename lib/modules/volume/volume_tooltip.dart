@@ -206,7 +206,7 @@ class VolumeSlider extends StatelessWidget {
                             ),
                           ),
                         ),
-                        // TODO: 3 maybe try to make Slider use Motion animations, probably too much work
+                        // TODO: 1 use WingedSlider once it exists (see #155)
                         child: Slider(
                           padding: EdgeInsets.zero,
                           // label: label,

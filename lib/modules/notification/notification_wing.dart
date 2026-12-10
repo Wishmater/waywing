@@ -10,9 +10,6 @@ import "package:waywing/modules/notification/notification_service.dart";
 import "package:waywing/modules/notification/notification_widget.dart";
 import "package:fz_motion_widgets/fz_motion_widgets.dart";
 
-// TODO 1: Create Notification manager center like the one in swaync. This implies persisting
-// notifications even after they are gone
-
 class NotificationsWing extends Wing<NotificationsConfig> {
   late NotificationsService service;
 

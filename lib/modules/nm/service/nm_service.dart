@@ -641,12 +641,11 @@ class NMServiceAccessPoint {
   }
 
   @override
-  int get hashCode => ssid.hashCode;
+  int get hashCode => id;
 
   @override
   bool operator ==(Object other) {
-    if (other is NMServiceAccessPoint) other.ssid == ssid;
-    return super == other;
+    return other is NMServiceAccessPoint && other.id == id;
   }
 }
 

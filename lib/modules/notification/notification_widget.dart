@@ -59,7 +59,7 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                       controller: scrollController,
                       // TODO: 1 this is doing a weird thing where if 3 notifications with the same duration are
                       // added at the same time, the last one will be removed before the 2nd. The bug is on our side,
-                      // because it is removed correctly in the service.
+                      // because it is removed correctly in the service. (see #61)
                       child: MotionColumn(
                         motion: mainConfig.motions.expressive.spatial.slow,
                         mainAxisSize: MainAxisSize.min,
@@ -115,8 +115,9 @@ class _NotificationWidget extends StatefulWidget {
 class _NotificationWidgetState extends State<_NotificationWidget> with SingleTickerProviderStateMixin {
   ValueNotifier<bool> isHovered = ValueNotifier(false);
 
-  // TODO: 1 if notification has no body and no actions, it should not be expandable (disable functionality entirely)
-  late bool isExpanded = widget.notification.value.isFirst ? true : widget.config.autoExpand;
+  bool get isExpandable =>
+      widget.notification.value.body.isNotEmpty || widget.notification.value.actions.actions.isNotEmpty;
+  late bool isExpanded = isExpandable && (widget.notification.value.isFirst ? true : widget.config.autoExpand);
   late BoundedSingleMotionController _animationController;
   bool isDragging = false;
 
@@ -129,7 +130,7 @@ class _NotificationWidgetState extends State<_NotificationWidget> with SingleTic
       initialValue: isExpanded ? 1 : 0,
     );
     widget.notification.addListener(() {
-      if (!isExpanded && widget.notification.value.isFirst) {
+      if (isExpandable && !isExpanded && widget.notification.value.isFirst) {
         _toggleExpansion();
       }
     });
@@ -142,6 +143,7 @@ class _NotificationWidgetState extends State<_NotificationWidget> with SingleTic
   }
 
   void _toggleExpansion() {
+    if (!isExpandable) return;
     setState(() {
       isExpanded = !isExpanded;
       if (isExpanded) {
@@ -231,7 +233,7 @@ class _NotificationWidgetState extends State<_NotificationWidget> with SingleTic
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
-                            if (isExpanded) {
+                            if (isExpanded || !isExpandable) {
                               await service.emitActivationToken(notification);
                               service.closeNotification(notification);
                             } else {
@@ -411,15 +413,14 @@ class _NotificationTitle extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 8,
                   children: [
-                    // TODO: 1 migrate to FzIcon
                     if (notification.appIcon.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(top: 4),
                         child: IgnorePointer(
-                          child: XdgIcon(
-                            name: notification.appIcon,
+                          child: FzIcon(
+                            iconNames: [notification.appIcon],
                             // TODO: 3 if icon is passed but not found, shouldn't it fall back to using notification.image?
-                            iconNotFoundBuilder: () => SizedBox.shrink(),
+                            notFoundBuilder: (_) => SizedBox.shrink(),
                           ),
                         ),
                       ),

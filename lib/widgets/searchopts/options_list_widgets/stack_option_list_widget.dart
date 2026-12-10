@@ -11,7 +11,7 @@ import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "../filtered_list.dart";
 import "../searchopts.dart";
 
-// TODO: 2 migrate this to use Motion, hard because some logic depends on duration
+// TODO: 0 migrate this to use Motion, hard because some logic depends on duration (see #130)
 const animationDuration = Duration(milliseconds: 250);
 
 class StackOptionsListWidget<T extends Object> extends StatefulWidget {
@@ -179,7 +179,7 @@ class _StackOptionsListWidgetState<T extends Object> extends State<StackOptionsL
     return Listener(
       onPointerSignal: onPointerSignal,
       onPointerPanZoomUpdate: onPanUpdate,
-      // TODO 2: use MotionContainer
+      // TODO: 0 use MotionContainer (see #130)
       child: AnimatedContainer(
         height: min(widget.availableHeight, widget.itemHeight * visibleAndNotRemovedItemCount),
         duration: animationDuration,
@@ -323,7 +323,7 @@ class _ItemAnimation<T extends Object> extends StatefulWidget {
 
 class _ItemAnimationState extends State<_ItemAnimation> with TickerProviderStateMixin {
   late SingleMotionController opacityAnimationController;
-  // TODO: 2 ANIMATIONS this should be a MotionController with a OffsetConverter
+  // TODO: 0 ANIMATIONS this should be a MotionController with a OffsetConverter (see #130)
   late SingleMotionController translationAnimationController;
   late Animation<Offset> translationAnimation;
 

@@ -63,7 +63,7 @@ class _SplashPulseState extends State<SplashPulse> {
   }
 
   void _initTimer() {
-    // TODO: 2 synchronize pulses across all active widgets (what if they have different duration?)
+    // TODO: 1 synchronize pulses across all active widgets (what if they have different duration?) (see #129)
     splashTimer = Timer.periodic(widget.interval, (_) {
       if (!mounted) return;
       _startNewSplash();

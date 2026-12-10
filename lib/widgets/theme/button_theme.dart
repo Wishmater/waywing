@@ -1,6 +1,6 @@
 import "package:flutter/material.dart";
 
-// TODO: 2 all theme/style parameters in config used in WingedButton, WingedContainer, etc.
+// TODO: 0 all theme/style parameters in config used in WingedButton, WingedContainer, etc. (see #118)
 // should be added to theme extensions and used from context, so they can be overriden for a subtree.
 
 @immutable

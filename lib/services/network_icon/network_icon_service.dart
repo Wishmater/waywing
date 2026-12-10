@@ -107,7 +107,7 @@ class NetworkIconService extends Service {
     "text/ico",
     "application/octet-stream",
     "image/png",
-    "image/svg+xml", // TODO 2: does this gets rendered with the Image.file widget? I would assume that it won't
+    "image/svg+xml", // TODO: 2 SVG favicons need a renderer that supports them (see #116)
   ];
   Future<Uint8List?> _fromFavicon(Uri iconUri, [Uri? fallback]) async {
     logger.trace("get icon from icon url $iconUri");

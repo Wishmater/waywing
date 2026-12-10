@@ -32,7 +32,7 @@ class SpacerFeather extends Feather<SpacerConfig> {
     wantsContainer: false,
     buildIndicators: (context, popover) {
       return [
-        // TODO: 2 PERFORMANCE here, and everywhere that uses LayoutBuilder only to check isVertical,
+        // TODO: 2 PERFORMANCE here, and everywhere that uses LayoutBuilder only to check isVertical, (see #115)
         // implement a new widget that only rebuilds when that value changes
         LayoutBuilder(
           builder: (context, constraints) {

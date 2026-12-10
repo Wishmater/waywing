@@ -279,7 +279,7 @@ class WingedContextMenuItem<T> extends StatelessWidget {
                 );
               },
 
-        // TODO: 2 the actual content of the button can/should be declared as child, so they are not rebuilt
+        // TODO: 2 the actual content of the button can/should be declared as child, so they are not rebuilt (see #122)
         builder: (context, popover, child) {
           Widget result;
           if (contentBuilder != null) {

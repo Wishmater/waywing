@@ -90,7 +90,7 @@ class MotionFlex<T> extends StatelessWidget {
     //     axis: direction,
     //     child: child,
     //   ),
-    //   // TODO: 2 this crashse the layout, and it would be cool that it followed AnimationFitting.stretch
+    //   // TODO: 2 this crashse the layout, and it would be cool that it followed AnimationFitting.stretch (see #126)
     //   AnimationFitting.stretch => FittedBox(
     //     clipBehavior: clipBehavior,
     //     child: Align(

@@ -49,7 +49,7 @@ class WingedContainer extends StatefulWidget {
     super.key,
   });
 
-  // TODO: 2 PERFORMANCE this doesn't account for when active/inactive borders are disabled config-wide
+  // TODO: 2 PERFORMANCE this doesn't account for when active/inactive borders are disabled config-wide (see #120)
   bool get _shouldRebuildOnFocusChange => activeBorder != null || inactiveBorder != null;
 
   @override
@@ -188,7 +188,7 @@ class _WingedContainerState extends State<_WingedContainer> with TickerProviderS
   MotionController<ShapeBorder>? shape;
   BoundedSingleMotionController? shapeManualController;
   Animation<ShapeBorder?>? shapeManual;
-  // TODO: 2 color is animated by Theme, but do we need to animate elevation?
+  // TODO: 3 color is animated by Theme, but do we need to animate elevation? (see #121)
   // TODO: 3 Theme animations use normal durations, can we override it to use motion? probably not worth the effort
 
   void _onControllerTick() => setState(() {});

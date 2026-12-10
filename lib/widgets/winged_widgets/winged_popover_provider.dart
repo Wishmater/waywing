@@ -796,7 +796,7 @@ class WingedPopoverClientState extends State<WingedPopoverClient> with TickerPro
       child: container,
     );
     if (widget.isTooltip) {
-      // TODO: 2 this InputRegion is necessary only when extraPadding is declared (like on bar tooltip)
+      // TODO: 3 this InputRegion is necessary only when extraPadding is declared (like on bar tooltip) (see #123)
       // this solution is not ideal because it may conflict with the better declared InputRegion on the
       // Popover container, which might include detailed border radius, etc.
       container = InputRegion(
@@ -833,7 +833,7 @@ class WingedPopoverClientState extends State<WingedPopoverClient> with TickerPro
     result = PositioningNotifierMonitor(
       controller: childContainerPositioningController,
       child: MotionPositioned(
-        // TODO: 2 ANIMATIONS ideally, we separate animation for the container and the content,
+        // TODO: 1 ANIMATIONS ideally, we separate animation for the container and the content, (see #124)
         // so that the content doesn't "bounce around" like the container does.
         // This seems hard to do, because the motion controller doesn't expose when the animation
         // reached the target and is now "bouncing".
@@ -943,7 +943,7 @@ Widget buildDefaultContainerClipper(
         }
         shapes.add((shape, rect));
       }
-      // TODO: 2 PERFOMANCE if background opacity is 1 then there is no need to use clip,
+      // TODO: 2 PERFOMANCE if background opacity is 1 then there is no need to use clip, (see #125)
       // probably handle this in the host (Bar, ContextMenu, etc.) and just dont pass any
       // extraClientClippers if ressolved backgroundOpacity==1
       return ClipPath(

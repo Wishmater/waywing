@@ -34,7 +34,7 @@ class PixmapIconsImageData extends ImageData {
         argb32Data: Uint8List.fromList(icon.data.toList()),
         height: icon.height,
         width: icon.width,
-        // TODO: 2 implement fallback if not found
+        // TODO: 1 fall back to a builder on any render error (see #117)
       ),
     );
   }

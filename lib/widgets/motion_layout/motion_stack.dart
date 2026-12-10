@@ -1,1 +1,1 @@
-// TODO: 2 implement MotionStack with this same logic
+// TODO: 3 implement MotionStack with this same logic (see #128)

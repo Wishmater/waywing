@@ -39,15 +39,18 @@ class WaywingWindowManager extends ChangeNotifier {
   void initialize() {
     if (_initialized) return;
     _initialized = true;
-    update();
+    updateSync();
   }
 
-  /// Applies the current config to the layer windows.
+  /// Applies the current config to the layer windows immediately.
+  ///
+  /// Must be called outside the build phase. Use [scheduleUpdate] when the
+  /// call may originate from a build.
   ///
   /// Windows are keyed by output and layer, so changing either recreates the
   /// window. If only the wings of an existing window changed, the window is
   /// left alone and its [Monitor]/[Layer] values are updated.
-  void update() {
+  void updateSync() {
     if (!_initialized) return;
 
     final desired = _desiredViews();
@@ -87,7 +90,7 @@ class WaywingWindowManager extends ChangeNotifier {
     if (changed) notifyListeners();
   }
 
-  /// Schedules [update] for after the current frame.
+  /// Schedules [updateSync] for after the current frame.
   ///
   /// Calls can come from build/initState while wings update their exclusive
   /// sizes. Creating or destroying windows there is unsafe.
@@ -97,7 +100,7 @@ class WaywingWindowManager extends ChangeNotifier {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _updateScheduled = false;
-      update();
+      updateSync();
     });
     WidgetsBinding.instance.scheduleFrame();
   }
@@ -335,10 +338,4 @@ class _LayerWindowDelegate with RegularWindowControllerDelegate {
 
   @override
   void onWindowDestroyed() => onDestroyed();
-}
-
-/// Schedules applying the current config to the shell windows after the
-/// current frame.
-void updateWindows() {
-  windowManager.scheduleUpdate();
 }

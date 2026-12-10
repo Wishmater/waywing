@@ -33,9 +33,9 @@ class ConfigWatcherController {
     _context = context;
     if (_started) return;
     _started = true;
-    mainConfig.exclusiveSizeChanges.addListener(updateWindows);
+    mainConfig.exclusiveSizeChanges.addListener(windowManager.scheduleUpdate);
     featherRegistry.onConfigUpdated(context);
-    updateWindows();
+    windowManager.scheduleUpdate();
     _watch();
   }
 
@@ -86,7 +86,7 @@ class ConfigWatcherController {
 
     final context = _context;
     final oldConfig = mainConfig;
-    oldConfig.exclusiveSizeChanges.removeListener(updateWindows);
+    oldConfig.exclusiveSizeChanges.removeListener(windowManager.scheduleUpdate);
     var listenerAdded = false;
     try {
       if (context == null) {
@@ -101,22 +101,28 @@ class ConfigWatcherController {
       } else {
         _logger.warning("Configuration file not found");
       }
+      if (!context.mounted) {
+        // The app is shutting down, so there is nothing left to apply this to.
+        return;
+      }
       await reloadConfig(content, file.existsSync() ? file.absolute.path : null);
 
+      // The context can unmount while the config is parsed; applying it then
+      // would leave a half-updated shell behind.
+      if (!context.mounted) return;
+
       final newConfig = mainConfig;
-      newConfig.exclusiveSizeChanges.addListener(updateWindows);
+      newConfig.exclusiveSizeChanges.addListener(windowManager.scheduleUpdate);
       listenerAdded = true;
 
       // Adding the listener before feathers are updated means a wing whose
       // exclusive size changes during the update already schedules the edge
       // reconciliation.
-      if (context.mounted) {
-        featherRegistry.onConfigUpdated(context);
-      }
+      featherRegistry.onConfigUpdated(context);
       serviceRegistry.onConfigUpdated();
       // Reconcile synchronously so window content sees the new Monitor/Layer
       // values before generation triggers the per-window rebuilds.
-      windowManager.update();
+      windowManager.updateSync();
 
       generation.value++;
     } catch (error, stackTrace) {
@@ -124,7 +130,7 @@ class ConfigWatcherController {
     } finally {
       if (!listenerAdded) {
         // Keep the old config listening so a later edit can recover.
-        mainConfig.exclusiveSizeChanges.addListener(updateWindows);
+        mainConfig.exclusiveSizeChanges.addListener(windowManager.scheduleUpdate);
       }
       completer.complete();
       _running = null;

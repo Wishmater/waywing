@@ -81,7 +81,6 @@ mixin MainConfigBase on MainConfigI {
 
   /// Whether to add a full-screen input barrier while a popover is open.
   static const _focusGrab = BooleanField(defaultTo: kReleaseMode);
-  // TODO: 2 flutter focus still does some weird shit when this is set to false, needs some debugging
 
   /// Whether containers focus themselves when the pointer enters and unfocus when it leaves.
   static const _focusContainerOnMouseOver = BooleanField(defaultTo: true);
@@ -435,19 +434,18 @@ Future<MainConfig> reloadConfig(String content, [String? filepath]) async {
   if (filepath != null) {
     sourceCode = NamedSourceCode(filepath, sourceCode);
   }
-  // TODO: 2 implement proper config error handling
+  // TODO: 0 handle config errors properly instead of throwing UnimplementedError (see #75)
   switch (result) {
     case EvaluationParseError():
       final diagnostic = ParseErrorsDiagnostic(result.errors, sourceCode);
       _logger.log(Level.fatal, "Read config\n$diagnostic");
-      // TODO: 2 on config parse error, we should probably load default config and notify error
+      // TODO: 0 on parse error load the last good/default config and notify (see #75)
       throw UnimplementedError();
     case EvaluationValidationError():
       final diagnostic = EvaluationErrorsDiagnostic(result.errors, sourceCode);
       _logger.log(Level.fatal, "Read config\n$diagnostic");
       _logger.log(Level.debug, _toPrettyJson(result.values));
-      // TODO: 2 on config evaluation error: ideally, we have sane defaults on everything
-      // so that result.values is still usable AND we notify errors
+      // TODO: 0 on evaluation error keep usable defaults and notify errors (see #75)
       throw UnimplementedError();
     case EvaluationSuccess():
       _logger.log(Level.info, "Read config EvaluationSuccess");
@@ -490,9 +488,9 @@ Future<String> getConfigurationString() async {
   }
 }
 
-// TODO: 2 RELEASE update the defalut config
+// TODO: 0 RELEASE ship a sensible default config (see #76)
 const String defaultConfig = """
-  # TODO: 2 add a sensible initial config, once config API is more stable
+  # TODO: 0 add a sensible initial config (see #76)
 """;
 
 dynamic _toPrettyJson(dynamic values) {

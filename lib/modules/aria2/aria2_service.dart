@@ -81,7 +81,7 @@ class Aria2Service extends Service<Aria2ServiceConfig> {
     );
 
     // initialize timer to update values
-    // TODO: 2 add an option to set update timer delay
+    // TODO: 0 add an option to set update timer delay (see #83)
     _timer = Timer.periodic(Duration(seconds: 1), (_) async {
       final globalStatResponse = await _rpc.getGlobalStat();
       if (globalStatResponse["result"] == null) {
@@ -135,7 +135,7 @@ class Aria2Service extends Service<Aria2ServiceConfig> {
   @override
   Future<void> dispose() async {
     _timer.cancel();
-    // TODO: 2 there is no method to dispose the socket??
+    // TODO: 0 there is no method to dispose the socket?? (see #84)
   }
 }
 

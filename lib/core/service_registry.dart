@@ -123,14 +123,14 @@ class ServiceRegistry {
       );
       service.hasInitializationError = true;
 
-      // TODO: 1 show error notification, and remove it when the service is disposed (see #42)
+      // TODO: 2 show error notification, and remove it when the service is disposed (see #42)
 
       // we want this error to bubble up, so that feather initializations that depend on this service also fail
       throw ServiceInitializationError(service);
       // rethrow; // better th throw a different error instead of rethrowing, so the same stacktrace isn't logged twice
     }
     if (service.actions case final actions?) {
-      // TODO: 1 router declarations don't react to config reload (modal) (see #40)
+      // TODO: 0 router declarations don't react to config reload (modal) (see #40)
       for (final entry in actions.entries) {
         WaywingServer.instance.router.register(
           join("$serviceType", entry.key),

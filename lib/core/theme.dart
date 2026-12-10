@@ -296,7 +296,7 @@ class WaywingTheme {
       // inverseSurface = Color(Hct.from(surfaceHct.hue, surfaceHct.chroma, inverseSurfaceTone).toInt());
     }
 
-    // TODO: 2 STYLE what to do with colors not being adapted to dark/light mode now?
+    // TODO: 2 STYLE what to do with colors not being adapted to dark/light mode now? (see #77)
     // this includes primary,secondary,etc. and especially background/foreground
 
     final scheme = SeedColorScheme.fromSeeds(

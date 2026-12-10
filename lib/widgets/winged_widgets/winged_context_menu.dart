@@ -80,7 +80,7 @@ class WingedContextMenu extends StatelessWidget {
       extraOffset: extraOffset,
       extraPadding: extraPadding,
       stickToHost: true,
-      hideDelay: Duration(milliseconds: 300), // TODO: 3 add tooltip delay to config (see #72)
+      hideDelay: Duration(milliseconds: 300), // TODO: 1 add tooltip delay to config (see #72)
       builder: (context, _, _, _) {
         return WingedContextMenuContent(
           padding: padding,

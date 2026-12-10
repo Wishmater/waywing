@@ -57,7 +57,7 @@ class _TextTooltipOnOverflowState extends State<TextTooltipOnOverflow>
             final motion = mainConfig.motions.standard.spatial.fast;
             result = WingedPopover(
               tooltipParams: TooltipParams(
-                showDelay: Duration(seconds: 1), // TODO: 3 maybe use a percentage of declared config showDelay (see #72)
+                showDelay: Duration(seconds: 1), // TODO: 1 maybe use a percentage of declared config showDelay (see #72)
                 motion: motion,
                 overflowAlignment: Alignment.centerLeft,
                 extraOffset: Offset(-12, 0),

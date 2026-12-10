@@ -16,7 +16,6 @@ mixin BarConfigBase on BarConfigI {
   // Positioning / sizing
   //===========================================================================
 
-  // TODO: 2 these two should probably not have a default (force the user to set them)
   /// Screen edge where the bar is anchored.
   static const _side = EnumField(ScreenEdge.values, defaultTo: ScreenEdge.bottom);
 

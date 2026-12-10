@@ -40,7 +40,7 @@ class KeyboardLayoutFeather extends Feather {
       buildIndicators: (context, popover) {
         return [
           KeyboardLayoutIndicator(service: service),
-          // TODO: 2 implement tooltip showing full selected layout name and popover showing picker
+          // TODO: 1 implement tooltip showing full selected layout name and popover showing picker (see #80)
         ];
       },
     ),
@@ -64,7 +64,7 @@ class KeyboardLayoutIndicator extends StatelessWidget {
         if (keyboardLayouts == null) return SizedBox.shrink();
 
         return SplashPulse(
-          // TODO: 2 make this configurable
+          // TODO: 2 make this configurable (see #81)
           pulsing: keyboardLayouts.index > 0,
           color: theme.colorScheme.error.withValues(alpha: 0.5),
           child: LayoutBuilder(

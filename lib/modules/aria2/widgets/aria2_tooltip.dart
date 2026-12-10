@@ -27,11 +27,11 @@ class Aria2Tooltip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // TODO: 2 extending on the color-coding idea, maybe those with zero could be transparent (or like divider-color)
+                  // TODO: 0 extending on the color-coding idea, maybe those with zero could be transparent (or like divider-color) (see #86)
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // TODO: 2 maybe these should be color-coded (success, warning, etc.) probably needs theme colors refactor
+                      // TODO: 0 maybe these should be color-coded (success, warning, etc.) probably needs theme colors refactor (see #86)
                       ActiveCount(
                         feather: feather,
                         padding: EdgeInsets.only(bottom: 4, right: 14),

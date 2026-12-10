@@ -16,11 +16,11 @@ class Aria2Task {
 
   final List<Aria2TaskFile> files;
 
-  // TODO: 2 bittorrent-only stuff
+  // TODO: 0 bittorrent-only stuff (see #53)
   // final List<String> announceList;
   // final Aria2TaskMode mode; // this can pro
 
-  // TODO: 1 test with a non-bittorrent download and see if anything breaks (see #53)
+  // TODO: 0 test with a non-bittorrent download and see if anything breaks (see #53)
   const Aria2Task({
     required this.gid,
     required this.name,
@@ -40,7 +40,7 @@ class Aria2Task {
     final files = (json["files"] as List).map((e) => Aria2TaskFile.fromJson(e)).toList();
     return Aria2Task(
       gid: json["gid"],
-      // TODO: 2 maybe take into account several files for fallback name if there are many
+      // TODO: 0 maybe take into account several files for fallback name if there are many (see #85)
       name: json["bittorrent"]?["info"]?["name"] ?? p.basename(files.first.path),
       status: Aria2TaskStatus.fromString(json["status"]),
       dir: json["dir"],

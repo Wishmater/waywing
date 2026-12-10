@@ -71,7 +71,7 @@ class FrameWing extends Wing<FrameConfig> {
 /// A frame wing that draws a border around the screen.
 @Config(documentationName: "Frame")
 mixin FrameConfigBase on FrameConfigI {
-  // TODO: 2 validate >= 0
+  // TODO: 3 validate >= 0 (see #79)
   /// Frame thickness in logical pixels on all sides.
   static const _size = DoubleNumberField(defaultTo: 12);
 

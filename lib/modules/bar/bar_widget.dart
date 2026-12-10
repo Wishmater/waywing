@@ -147,7 +147,7 @@ class _BarState extends State<Bar> {
     }
   }
 
-  // TODO: 2 ANIMATION animate entrance of the bar when it is initialized
+  // TODO: 3 ANIMATION animate entrance of the bar when it is initialized (see #87)
   @override
   Widget build(BuildContext context) {
     final monitorSize = MediaQuery.sizeOf(context);
@@ -491,7 +491,7 @@ class _BarState extends State<Bar> {
       final tooltipShape = ExternalRoundedCornersBorder(
         borderRadius: BorderRadius.all(Radius.circular(mainConfig.theme.containerRounding)),
       );
-      // TODO: 2 we should probably listen to this, or have PopoverProvider receive the listenable and listen to it
+      // TODO: 2 we should probably listen to this, or have PopoverProvider receive the listenable and listen to it (see #88)
       final screenPadding = exclusiveSize.value;
       // // this limits the popovers to have the same margin as the Bar. This was necessary with
       // // the old Shapes model because it didn't support going over. Now it is not necessary, but

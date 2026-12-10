@@ -336,7 +336,7 @@ class WingedPopoverState extends State<WingedPopover>
   void didChangeDependencies() {
     super.didChangeDependencies();
     parent = context.findAncestorStateOfType<WingedPopoverClientState>();
-    // TODO: 1 reset local popober/tooltip params if necessary (see #73)
+    // TODO: 0 reset local popober/tooltip params if necessary (see #73)
   }
 
   PopoverParams? _popoverParams;

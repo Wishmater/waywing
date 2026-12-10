@@ -13,7 +13,7 @@ class ClockPopover extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: service.time,
-      // TODO: 2 PERFORMANCE this is gonna rebuild every second, which is stupid
+      // TODO: 3 PERFORMANCE this is gonna rebuild every second, which is stupid (see #82)
       builder: (context, time, _) {
         return Container(
           width: 320,

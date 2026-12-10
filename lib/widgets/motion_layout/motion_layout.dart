@@ -148,7 +148,7 @@ class _MotionLayoutState<T> extends State<MotionLayout<T>> with TickerProviderSt
       addIncomingItem(batch, e);
       return;
     }
-    // TODO: 1 what happens if the item is already moving? (see #70)
+    // TODO: 3 what happens if the item is already moving? (see #70)
     final movingAnim = _removeMovingItem(e);
     final anim = MovingAnimationValues();
     if (movingAnim == null) {

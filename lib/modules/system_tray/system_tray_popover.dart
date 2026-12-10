@@ -327,7 +327,7 @@ class _SystemTrayMenuIconState extends State<SystemTrayMenuIcon> {
       }
     }
     Widget result;
-    // TODO: 1 migrate to FzIcon (see #65)
+    // TODO: 2 migrate to FzIcon (see #65)
     if (widget.data.isNotEmpty) {
       imageProvider ??= getImageProvider();
       result = SizedBox(

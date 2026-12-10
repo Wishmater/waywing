@@ -7,7 +7,7 @@ import "package:waywing/widgets/winged_widgets/winged_popover.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
 
 class WingedModal extends StatelessWidget {
-  // TODO: 1 make a different DialogController that exposes "showDialog" and maps it to "showPopover", maybe do the same for ContextMenu as well (see #71)
+  // TODO: 3 make a different DialogController that exposes "showDialog" and maps it to "showPopover", maybe do the same for ContextMenu as well (see #71)
   final WingedPopoverHostContentBuilder builder;
   final WingedPopoverBuilder dialogBuilder;
   final Widget? child;

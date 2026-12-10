@@ -126,7 +126,7 @@ class DrawerWing extends Wing<DrawerConfig> {
               builder: (context, controller, child) {
                 return SizedBox.expand();
               },
-              // TODO: 3 PERFORMANCE is this needed ??
+              // TODO: 3 PERFORMANCE is this needed ?? (see #165)
               extraClientClipperBuilder: (context, {required child}) {
                 return buildDefaultContainerClipper(
                   context,

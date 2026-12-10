@@ -420,7 +420,7 @@ class _NotificationTitle extends StatelessWidget {
                         child: IgnorePointer(
                           child: FzIcon(
                             iconNames: [notification.appIcon],
-                            // TODO: 3 if icon is passed but not found, shouldn't it fall back to using notification.image?
+                            // TODO: 2 if icon is passed but not found, shouldn't it fall back to using notification.image? (see #160)
                             notFoundBuilder: (_) => SizedBox.shrink(),
                           ),
                         ),
@@ -529,7 +529,7 @@ class _NotificationTitle extends StatelessWidget {
                           },
                           child: FzIcon(
                             flutterIcon: Symbols.keyboard_arrow_down,
-                            // TODO: 3 add linux and nerdFont icons
+                            // TODO: 3 add linux and nerdFont icons (see #161)
                             size: effectiveIconSize * 0.8,
                             color: Theme.of(context).textTheme.bodyMedium!.color,
                           ),

@@ -103,14 +103,14 @@ class ModalWing extends Wing<ModalConfig> {
                 future: featherRegistry.awaitInitialization(feather),
                 builder: (context, snapshot) {
                   Widget result;
-                  // TODO: 3 add animation to snapshot status change
+                  // TODO: 2 add animation to snapshot status change (see #166)
                   if (snapshot.hasError) {
                     result = Padding(
                       padding: const EdgeInsets.all(16),
                       child: Focus(
                         autofocus: true,
                         child: FzIcon(
-                          // TODO: 3 add details of the error, maybe show extract this feather error-handling
+                          // TODO: 2 add details of the error, maybe show extract this feather error-handling (see #167)
                           // logic into a widget that can be used in multiple places
                           flutterIcon: Symbols.error,
                           color: mainConfig.theme.errorColor,

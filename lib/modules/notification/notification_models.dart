@@ -1014,7 +1014,7 @@ class Actions {
           defaultAction = Action(key: key, value: value);
         case "inline-reply":
           if (value == "") {
-            value = "Reply"; // TODO 3: this should be localization dependent
+            value = "Reply"; // TODO: 3 this should be localization dependent (see #159)
           }
           inlineReply = Action(key: key, value: value);
         default:

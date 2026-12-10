@@ -208,7 +208,7 @@ class _BarState extends State<Bar> {
         valueListenable: widget.wing.allFeathersInitialized,
         builder: (context, allFeathersInitialized, _) {
           return ValueListenableBuilder(
-            // TODO: 3 PERFORMANCE this derived notifier should be declared in the feather, so it is not destroyed on rebuild
+            // TODO: 3 PERFORMANCE this derived notifier should be declared in the feather, so it is not destroyed on rebuild (see #162)
             valueListenable: DerivedValueNotifier(
               dependencies: allFeathersInitialized.map((e) => e.item.components).toList(),
               derive: () => allFeathersInitialized
@@ -450,7 +450,7 @@ class _BarState extends State<Bar> {
       controller: controller,
       child: WingedContainer(
         motion: motion,
-        // TODO: 3 this is a weird hack, ideally, shadow multiplier would come from a theme that we can override
+        // TODO: 2 this is a weird hack, ideally, shadow multiplier would come from a theme that we can override (see #163)
         elevation: 5 * widget.config.shadows,
         shadowOffset: getShadowOffset(),
         shape: shape,
@@ -526,7 +526,7 @@ class _BarState extends State<Bar> {
                         enabled: isPopoverEnabled,
                         containerId: "${widget.wing.uniqueId}.Popover",
                         motion: motion,
-                        // TODO: 3 briefly document how zIndex is used and what the default values are for Bar and other core widgets
+                        // TODO: 3 briefly document how zIndex is used and what the default values are for Bar and other core widgets (see #164)
                         zIndex: -10,
                         popupAlignment: popoverAlignment,
                         anchorAlignment: popoverAlignment,
@@ -599,7 +599,7 @@ class _BarState extends State<Bar> {
                         enabled: isTooltipEnabled,
                         containerId: "${widget.wing.uniqueId}.Tooltip",
                         motion: motion,
-                        // TODO: 3 briefly document how zIndex is used and what the default values are for Bar and other core widgets
+                        // TODO: 3 briefly document how zIndex is used and what the default values are for Bar and other core widgets (see #164)
                         zIndex: -5,
                         popupAlignment: popoverAlignment,
                         anchorAlignment: popoverAlignment,

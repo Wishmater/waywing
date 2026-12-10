@@ -28,7 +28,7 @@ class ApplicationService extends Service {
       _db ??= await LauncherDatabase.open(path);
       final _ = await _db!.getAll();
     } catch (e) {
-      /// TODO 3: find a less aggressive way to solve compatibility issues in the app json encode
+      /// TODO: 3 find a less aggressive way to solve compatibility issues in the app json encode (see #169)
       /// as this will make waywing forget user history.
       logger.error(
         "Caugth error while opening database in path $path. Deleting database to restart the state",

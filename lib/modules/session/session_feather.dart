@@ -74,7 +74,7 @@ class SessionFeather extends Feather {
             textIcon: osInfoService.osIcon,
             flutterIcon: Symbols.power_settings_new,
             iconPriorities: priorities,
-            // TODO: 3 won't this override the fallback mechanism if the text glyph is not found?
+            // TODO: 3 won't this override the fallback mechanism if the text glyph is not found? (see #168)
             textIconBuilder: (context) {
               return LayoutBuilder(
                 builder: (context, constraints) {

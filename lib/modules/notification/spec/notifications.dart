@@ -117,7 +117,7 @@ class FreedesktopNotificationsServer extends DBusObject {
     final activeContains = activeNotifications.containsKey(key);
 
     activeNotifications[key] = notification;
-    storedNotifications.put(key, notification); // TODO 3: does this needs to be awaited
+    storedNotifications.put(key, notification); // TODO: 3 does this needs to be awaited (see #158)
 
     if (storedContains) {
       _storedNotificationsSignal.add((id: key, type: NotificationChange.change));
@@ -134,13 +134,11 @@ class FreedesktopNotificationsServer extends DBusObject {
 
   Notification? _removeNotification(int key, NotificationsCloseReason reason, bool storedRemoval) {
     if (storedRemoval) {
-      storedNotifications.delete(key); // TODO 3: does this needs to be awaited? And if it fails is important?
+      storedNotifications.delete(key); // TODO: 3 does this needs to be awaited? And if it fails is important? (see #158)
       _storedNotificationsSignal.add((id: key, type: NotificationChange.remove));
     } else {
       switch (reason) {
         case NotificationsCloseReason.user || NotificationsCloseReason.dbus:
-          // TODO 3: maybe the removal of the stored notification on user or app action
-          // should be exposed as a configuration value
           storedNotifications.delete(key);
           _storedNotificationsSignal.add((id: key, type: NotificationChange.remove));
         case NotificationsCloseReason.expired || NotificationsCloseReason.undefined:

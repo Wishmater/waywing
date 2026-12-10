@@ -219,7 +219,6 @@ class _WingsWidget extends StatefulWidget {
 }
 
 class _WingsWidgetState extends State<_WingsWidget> {
-  Map<Wing, GlobalKey> savedGlobalKeys = {};
   final Map<Wing, ({String previousIds, DerivedValueNotifier<EdgeInsets> notifier})> _reservedSpaces = {};
 
   @override
@@ -258,14 +257,15 @@ class _WingsWidgetState extends State<_WingsWidget> {
     }
 
     final wingWidgets = <Widget>[];
-    final Map<Wing, GlobalKey> globalKeys = {};
+    final currentWings = <Wing>{};
     for (final wing in widget.layer.wings) {
       final reservedSpace = _reservedSpaceFor(wing, previousWings);
-      final globalKey = savedGlobalKeys[wing] ?? GlobalKey();
-      globalKeys[wing] = globalKey;
+      currentWings.add(wing);
       wingWidgets.add(
         FutureBuilder(
-          key: globalKey,
+          // Stack diffs keyed children, so a stable local key preserves this
+          // FutureBuilder across reorders; GlobalKey is not needed.
+          key: ValueKey(wing.uniqueId),
           future: featherRegistry.awaitInitialization(wing),
           builder: (context, snapshot) {
             if (snapshot.hasError) {
@@ -286,11 +286,10 @@ class _WingsWidgetState extends State<_WingsWidget> {
       previousWings.add(wing);
     }
     _reservedSpaces.removeWhere((wing, entry) {
-      if (globalKeys.containsKey(wing)) return false;
+      if (currentWings.contains(wing)) return false;
       entry.notifier.dispose();
       return true;
     });
-    savedGlobalKeys = globalKeys;
     return Stack(
       fit: StackFit.expand,
       children: wingWidgets.reversed.toList(),

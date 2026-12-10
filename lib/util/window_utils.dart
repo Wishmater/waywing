@@ -30,7 +30,6 @@ class WaywingWindowManager extends ChangeNotifier {
 
   final Map<LayerWindowKey, _LayerWindow> _windows = {};
   final Map<EdgeWindowKey, FiloLayerWindowController> _edges = {};
-  final Map<int, GlobalKey> _globalKeys = {};
 
   bool _initialized = false;
   bool _updateScheduled = false;
@@ -59,7 +58,6 @@ class WaywingWindowManager extends ChangeNotifier {
       if (window.controller.isDestroyed || !desired.containsKey(key)) {
         _logger.debug("Removing layer window for monitor ${key.monitor} layer ${key.layer.name}");
         _windows.remove(key);
-        _globalKeys.remove(window.controller.viewId);
         _scheduleDestroy(window.controller);
         changed = true;
       }
@@ -111,11 +109,13 @@ class WaywingWindowManager extends ChangeNotifier {
     assert(_initialized);
     final result = <Widget>[];
 
+    // ViewCollection diffs keyed children like any multi-child widget, so a
+    // stable local key is enough to survive reorders; GlobalKey is not needed.
     for (final window in _windows.values) {
       final controller = window.controller;
       result.add(
         FiloLayerWindow(
-          key: _globalKeyFor(controller.viewId),
+          key: ObjectKey(controller),
           controller: controller,
           child: buildLayer(controller, window.monitor, window.layer),
         ),
@@ -125,7 +125,7 @@ class WaywingWindowManager extends ChangeNotifier {
     for (final controller in _edges.values) {
       result.add(
         FiloLayerWindow(
-          key: _globalKeyFor(controller.viewId),
+          key: ObjectKey(controller),
           controller: controller,
           child: const ColoredBox(
             // Paint at least one frame so the layer surface is mapped and its
@@ -139,8 +139,6 @@ class WaywingWindowManager extends ChangeNotifier {
 
     return result;
   }
-
-  GlobalKey _globalKeyFor(int viewId) => _globalKeys.putIfAbsent(viewId, () => GlobalKey());
 
   Map<LayerWindowKey, LayerView> _desiredViews() {
     final desired = <LayerWindowKey, LayerView>{};
@@ -212,7 +210,6 @@ class WaywingWindowManager extends ChangeNotifier {
       }
       _logger.debug("Removing edge layer for ${entry.key.side} on output ${entry.key.output}");
       _edges.remove(entry.key);
-      _globalKeys.remove(entry.value.viewId);
       _scheduleDestroy(entry.value);
       changed = true;
     }
@@ -284,7 +281,6 @@ class WaywingWindowManager extends ChangeNotifier {
       ];
       _windows.clear();
       _edges.clear();
-      _globalKeys.clear();
       _initialized = false;
       for (final controller in controllers) {
         controller.destroy();

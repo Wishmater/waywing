@@ -211,7 +211,7 @@ class FeatherRegistry {
     feather.logger = mainLogger.clone(properties: [LogType(feather.uniqueId)]);
     // add feather routes actions
     if (feather.actions case final actions?) {
-      // TODO: 1 router declarations don't react to config reload (modal)
+      // TODO: 1 router declarations don't react to config reload (modal) (see #39)
       for (final entry in actions.entries) {
         WaywingServer.instance.router.register(
           join(feather.actionsPath, entry.key),
@@ -232,7 +232,7 @@ class FeatherRegistry {
       );
       feather.hasInitializationError = true;
 
-      // TODO: 1 show error notification, and remove it when the feather is disposed
+      // TODO: 1 show error notification, and remove it when the feather is disposed (see #41)
     }
     feather.isInitialized = true;
     _logger.trace("finished initializing feather $feather");

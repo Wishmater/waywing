@@ -128,7 +128,7 @@ class NotificationsService extends Service<NotificationsServiceConfig> {
 
   // TODO: 2 make this implicit and remove it from the public API (see #28)
   Future<void> emitActivationToken(Notification notification) async {
-    final token = await ActivationBindings.getActivationToken(-1); // TODO 1: maybe use the view id
+    final token = await ActivationBindings.getActivationToken(-1); // TODO: 1 create the token for the real view id (see #52)
     await server.emitActivationToken(notification, token);
   }
 

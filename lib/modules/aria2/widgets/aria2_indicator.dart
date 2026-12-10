@@ -21,13 +21,13 @@ class Aria2Indicator extends StatelessWidget {
         final isVertical = constraints.maxHeight > constraints.maxWidth;
         Widget result = FzIcon(
           flutterIcon: Symbols.cloud,
-          // TODO: 1 get better icons for aria2
+          // TODO: 1 get better icons for aria2 (see #54)
         );
 
         final padding = isVertical
             ? const EdgeInsets.only(top: 6) //
             : const EdgeInsets.only(left: 6);
-        // TODO: 1 implement autohiding indicators at zero if option is set to true
+        // TODO: 1 implement autohiding indicators at zero if option is set to true (see #20)
         result = Flex(
           direction: isVertical ? Axis.vertical : Axis.horizontal,
           children: [

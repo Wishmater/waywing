@@ -152,8 +152,8 @@ class DrawerWing extends Wing<DrawerConfig> {
                 stickToHost: true,
                 extraOffset: extraOffset,
                 builder: (context, controller, _, targetChildContainerPositioning) {
-                  // TODO: 1 we should await feather initialization
-                  // TODO: 1 what to do when there are several/no components, also we should listen to feather.components
+                  // TODO: 1 we should await feather initialization (see #45)
+                  // TODO: 1 what to do when there are several/no components, also we should listen to feather.components (see #44)
                   return feather.components.value.first.buildPopover!(context);
                 },
                 containerBuilder: (context, child, _, _, targetChildContainerPositioning) {
@@ -269,7 +269,7 @@ mixin DrawerConfigBase on DrawerConfigI {
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() =>
       featherRegistry.getDynamicFeathersSchemas();
 
-  // TODO: 1 validate that has 1 and only 1 feather
+  // TODO: 1 validate that has 1 and only 1 feather (see #47)
   (String, Object) get feather => dynamicSchemas.first;
 
   T getFeatherInstance<T extends Feather>(String uniqueIdPrefix) {

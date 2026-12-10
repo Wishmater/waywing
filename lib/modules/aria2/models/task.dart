@@ -20,7 +20,7 @@ class Aria2Task {
   // final List<String> announceList;
   // final Aria2TaskMode mode; // this can pro
 
-  // TODO: 1 test with a non-bittorrent download and see if anything breaks
+  // TODO: 1 test with a non-bittorrent download and see if anything breaks (see #53)
   const Aria2Task({
     required this.gid,
     required this.name,

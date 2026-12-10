@@ -18,7 +18,7 @@ import "package:waywing/widgets/winged_widgets/winged_container.dart";
 
 import "./byte_line_splitter.dart";
 
-// TODO: 1 this shouldn't be a Wing, it should instead be used in a modal, like AppLauncher
+// TODO: 1 this shouldn't be a Wing, it should instead be used in a modal, like AppLauncher (see #49)
 class DMenuWing extends Wing {
   DMenuWing._();
 

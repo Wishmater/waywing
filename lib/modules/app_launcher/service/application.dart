@@ -186,7 +186,7 @@ class Application implements Comparable<Application> {
       final client = DBusClient.session();
       final pathObject = DBusObjectPath("/${dbusname.replaceAll('.', '/').replaceAll('-', '_')}");
       final remoteObject = DBusRemoteObject(client, name: dbusname, path: pathObject);
-      final token = await ActivationBindings.getActivationToken(-1); // TODO 1: maybe use the view id
+      final token = await ActivationBindings.getActivationToken(-1); // TODO: 1 create the token for the real view id (see #51)
       final params = [
         DBusDict(
           DBusSignature.string,

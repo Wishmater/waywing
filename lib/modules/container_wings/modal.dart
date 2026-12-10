@@ -143,7 +143,7 @@ class ModalWing extends Wing<ModalConfig> {
                       child: ValueListenableBuilder(
                         valueListenable: feather.components,
                         builder: (context, components, _) {
-                          // TODO: 1 what to do when there are several/no components
+                          // TODO: 1 what to do when there are several/no components (see #43)
                           return components.first.buildPopover!(context);
                         },
                       ),
@@ -186,7 +186,7 @@ class ModalWing extends Wing<ModalConfig> {
                 onTap: () => this.show.value = false,
                 child: MotionContainer(
                   motion: mainConfig.motions.expressive.spatial.normal,
-                  // TODO: 1 allow user to change alignment, including fractional alignments
+                  // TODO: 1 allow user to change alignment, including fractional alignments (see #48)
                   alignment: Alignment.center,
                   padding: rerservedSpace,
                   color: !show ? Colors.transparent : config.barrierColor,
@@ -219,7 +219,7 @@ mixin ModalConfigBase on ModalConfigI {
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() =>
       featherRegistry.getDynamicFeathersSchemas();
 
-  // TODO: 1 validate that has 1 and only 1 feather
+  // TODO: 1 validate that has 1 and only 1 feather (see #46)
   (String, Object) get feather => dynamicSchemas.first;
 
   T getFeatherInstance<T extends Feather>(String uniqueIdPrefix) {

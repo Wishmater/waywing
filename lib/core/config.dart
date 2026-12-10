@@ -111,7 +111,7 @@ mixin MainConfigBase on MainConfigI {
   late final motions = MaterialSpringMotionValues(
     // increasing damping will still speed and decreasing dambing will increase speed,
     // multiplying stiffness by damping causes damping changes to not affect speed as much.
-    enableAnimations: enableAnimations, // TODO: 1 This does not get affected by configuration changes. Fix it.
+    enableAnimations: enableAnimations, // TODO: 1 existing motion controllers keep the old value after config reload (see #38)
     stiffness: animationSpeed * animationDamping,
     damping: animationDamping,
   );

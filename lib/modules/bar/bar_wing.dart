@@ -189,9 +189,27 @@ class BarWing extends Wing<BarConfig> {
   );
 
   @override
+  Future<void> init(BuildContext context) async {
+    _warnIfNothingWillRender();
+  }
+
+  @override
   onConfigUpdated(BarConfig oldConfig) {
     _exclusiveSize.manualNotifyListeners();
     updateFeathers();
+    _warnIfNothingWillRender();
+  }
+
+  /// A bar with no feathers only draws something when its container spans the
+  /// whole bar. Without a container the empty surface looks like a rendering bug.
+  void _warnIfNothingWillRender() {
+    if (config.containerType == BarContainerType.full) return;
+    if (startFeathers.isNotEmpty || centerFeathers.isNotEmpty || endFeathers.isNotEmpty) return;
+    logger.warning(
+      "Bar on monitor $monitor uses containerType '${config.containerType.name}' "
+      "but has no Start, Center or End feathers, so it will render nothing. "
+      "Add at least one feather or set containerType = \"full\".",
+    );
   }
 }
 

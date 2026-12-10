@@ -31,20 +31,52 @@ void main() {
   });
 
   test("root Wings use defaultMonitor and the top layer", () async {
-    final config = await reloadConfig("defaultMonitor = 2\nWings { Bar {} }");
+    final config = await reloadConfig('defaultMonitor = "DP-2"\nWings { Bar {} }');
 
     expect(config.monitors, hasLength(1));
     final monitor = config.monitors.single;
-    expect(monitor.id, 2);
+    expect(monitor.id, "DP-2");
     expect(monitor.layers, hasLength(1));
     expect(monitor.layers.single.layer, FiloLayer.top);
     expect(monitor.layers.single.wings.map((e) => e.name), ["Bar"]);
   });
 
+  test("monitor without id targets the compositor default output", () async {
+    final config = await reloadConfig("Monitor { Wings { Bar {} } }");
+
+    expect(config.monitors, hasLength(1));
+    expect(config.monitors.single.id, isNull);
+  });
+
+  test("root Wings merge with a monitor that has no id", () async {
+    final config = await reloadConfig("""
+      Wings { Bar {} }
+      Monitor {
+        Wings { Notifications }
+      }
+    """);
+
+    expect(config.monitors, hasLength(1));
+    expect(config.monitors.single.id, isNull);
+    expect(config.monitors.single.wings.map((e) => e.name), ["Bar", "Notifications"]);
+  });
+
+  test("only the default monitor omits the wing id prefix", () async {
+    final config = await reloadConfig("""
+      Monitor { Wings { Bar {} } }
+      Monitor {
+        id = "DP-1"
+        Wings { Bar {} }
+      }
+    """);
+
+    expect(config.allWings.map((e) => e.uniqueId), ["Bar[0]", "monitorDP-1.Bar[0]"]);
+  });
+
   test("monitors and nested layers are normalized", () async {
     final config = await reloadConfig("""
       Monitor {
-        id = 1
+        id = "DP-1"
         Wings { Bar {} }
         Layer {
           layer = "overlay"
@@ -56,7 +88,7 @@ void main() {
 
     expect(config.monitors, hasLength(1));
     final monitor = config.monitors.single;
-    expect(monitor.id, 1);
+    expect(monitor.id, "DP-1");
     expect(monitor.layers.map((e) => e.layer), [FiloLayer.top, FiloLayer.overlay]);
     expect(monitor.layers.map((e) => e.requestKeyboardFocus), [false, true]);
     expect(monitor.wings.map((e) => e.name), ["Bar", "Notifications"]);
@@ -64,7 +96,7 @@ void main() {
 
   test("root Layer applies to defaultMonitor", () async {
     final config = await reloadConfig("""
-      defaultMonitor = 3
+      defaultMonitor = "DP-3"
       Layer {
         layer = "background"
         Wings { Notifications }
@@ -72,18 +104,18 @@ void main() {
     """);
 
     expect(config.monitors, hasLength(1));
-    expect(config.monitors.single.id, 3);
+    expect(config.monitors.single.id, "DP-3");
     expect(config.monitors.single.layers.single.layer, FiloLayer.background);
   });
 
   test("wings on different monitors get different ids", () async {
     final config = await reloadConfig("""
       Monitor {
-        id = 1
+        id = "DP-1"
         Wings { Bar {} }
       }
       Monitor {
-        id = 2
+        id = "DP-2"
         Wings { Bar {} }
       }
     """);
@@ -91,21 +123,21 @@ void main() {
     final wings = config.allWings;
     expect(wings, hasLength(2));
     expect(wings[0].uniqueId, isNot(wings[1].uniqueId));
-    expect(wings.map((e) => e.monitor), [1, 2]);
+    expect(wings.map((e) => e.monitor), ["DP-1", "DP-2"]);
   });
 
   test("implicit and explicit default monitor groups merge", () async {
     final config = await reloadConfig("""
-      defaultMonitor = 1
+      defaultMonitor = "DP-1"
       Wings { Bar {} }
       Monitor {
-        id = 1
+        id = "DP-1"
         Wings { Notifications }
       }
     """);
 
     expect(config.monitors, hasLength(1));
-    expect(config.monitors.single.id, 1);
+    expect(config.monitors.single.id, "DP-1");
     expect(config.monitors.single.layers, hasLength(1));
     expect(config.monitors.single.wings.map((e) => e.name), ["Bar", "Notifications"]);
   });
@@ -113,7 +145,7 @@ void main() {
   test("repeated layers on the same monitor merge", () async {
     final config = await reloadConfig("""
       Monitor {
-        id = 1
+        id = "DP-1"
         Layer {
           layer = "overlay"
           Wings { Notifications }

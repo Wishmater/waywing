@@ -10,12 +10,11 @@ part of 'config.dart';
 // **************************************************************************
 
 mixin MainConfigI {
-  @ConfigDocDefault<String>("")
   /// Name of the output as given by the compositor, used for root-level `Wings` and `Layer` blocks.
   ///
   /// `Monitor { id = ... }` blocks target an output explicitly. Root blocks use
-  /// this value.
-  String get defaultMonitor;
+  /// this value. Defaults to `null`, which lets the compositor pick the output.
+  String? get defaultMonitor;
 
   /// Path to the Unix socket used by the Waywing control server.
   ///
@@ -111,7 +110,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   final List<(String, Object)> dynamicSchemas;
 
   @override
-  final String defaultMonitor;
+  final String? defaultMonitor;
   @override
   final String? socketPath;
   @override
@@ -139,7 +138,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
   final ThemeConfig theme;
 
   MainConfig({
-    String? defaultMonitor,
+    this.defaultMonitor,
     this.socketPath,
     bool? focusGrab,
     bool? focusContainerOnMouseOver,
@@ -153,8 +152,7 @@ class MainConfig extends ConfigBaseI with MainConfigI, MainConfigBase {
     required this.logging,
     required this.theme,
     required this.dynamicSchemas,
-  }) : defaultMonitor = defaultMonitor ?? "",
-       focusGrab = focusGrab ?? kReleaseMode,
+  }) : focusGrab = focusGrab ?? kReleaseMode,
        focusContainerOnMouseOver = focusContainerOnMouseOver ?? true,
        enableAnimations = enableAnimations ?? true,
        animationSpeed = animationSpeed ?? 1,
@@ -352,7 +350,8 @@ class LayerConfig extends ConfigBaseI with LayerConfigI, LayerConfigBase {
 }
 
 mixin MonitorConfigI {
-  /// Output index for this monitor. Defaults to `defaultMonitor`.
+  /// Output name for this monitor. Defaults to `defaultMonitor`, falling back
+  /// to the compositor's default output when both are unset.
   String? get _id;
   List<(String, Object)> get dynamicSchemas;
 }

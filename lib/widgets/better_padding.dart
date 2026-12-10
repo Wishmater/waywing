@@ -91,14 +91,12 @@ class BetterPadding extends SingleChildRenderObjectWidget {
 class RenderBetterPadding extends RenderShiftedBox {
   /// Creates a render object that insets its child.
   ///
-  /// The [padding] argument must have non-negative insets.
+  /// The [_padding] argument must have non-negative insets.
   RenderBetterPadding({
-    required EdgeInsetsGeometry padding,
-    TextDirection? textDirection,
+    required this._padding,
+    this._textDirection,
     RenderBox? child,
-  }) : _textDirection = textDirection,
-       _padding = padding,
-       super(child);
+  }) : super(child);
 
   EdgeInsets? _resolvedPaddingCache;
   EdgeInsets get _resolvedPadding {

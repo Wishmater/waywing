@@ -1,10 +1,13 @@
 import "dart:async";
 
-import "package:flutter/src/widgets/_window.dart";
 import "package:dartx/dartx.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
+import "package:flutter/src/widgets/_window.dart";
+import "package:fz_motion_widgets/fz_motion_widgets.dart";
+import "package:fz_shapes/fz_shapes.dart";
+import "package:fz_state_positioning/fz_state_positioning.dart";
 import "package:motor/motor.dart";
 import "package:multi_value_listenable_builder_typed/multi_value_listenable_builder_typed.dart";
 import "package:tronco/tronco.dart";
@@ -13,11 +16,8 @@ import "package:waywing/util/animation_utils.dart";
 import "package:waywing/util/logger.dart";
 import "package:waywing/util/math_utils.dart";
 import "package:waywing/util/popup_utils.dart";
-import "package:fz_state_positioning/fz_state_positioning.dart";
-import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "package:waywing/widgets/input_region.dart";
 import "package:waywing/widgets/overflow_or_fit.dart";
-import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover.dart";
 
 final _logger = mainLogger.clone(properties: [LogType("PopoverProvider")]);

@@ -13,11 +13,10 @@ class DBusPropertyValueNotifier<T> extends ChangeNotifier implements ValueListen
   StreamSubscription<List<String>>? _subscription;
 
   DBusPropertyValueNotifier({
-    required String name,
+    required this._name,
     required Stream<List<String>>? stream,
     required T Function() callback,
-  }) : _name = name,
-       _callback = callback,
+  }) : _callback = callback,
        _value = callback() {
     _subscription = stream?.listen(onStreamData);
   }

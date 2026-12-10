@@ -1,7 +1,6 @@
 import "dart:async";
 import "dart:io";
 
-import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart";
 import "package:watcher/watcher.dart" as watcher;
 import "package:waywing/core/config.dart";
@@ -105,22 +104,19 @@ class ConfigWatcherController {
       await reloadConfig(content, file.existsSync() ? file.absolute.path : null);
 
       final newConfig = mainConfig;
-      final layoutChanged = !listEquals(oldConfig.windowLayout, newConfig.windowLayout);
       newConfig.exclusiveSizeChanges.addListener(updateWindows);
       listenerAdded = true;
 
       // Adding the listener before feathers are updated means a wing whose
       // exclusive size changes during the update already schedules the edge
-      // reconciliation. Only a structural change needs an explicit update.
-      if (layoutChanged) {
-        updateWindows();
-      }
-
+      // reconciliation.
       if (context.mounted) {
         featherRegistry.onConfigUpdated(context);
       }
       serviceRegistry.onConfigUpdated();
-      refreshWindowContent();
+      // Reconcile synchronously so window content sees the new Monitor/Layer
+      // values before generation triggers the per-window rebuilds.
+      windowManager.update();
 
       generation.value++;
     } catch (error, stackTrace) {

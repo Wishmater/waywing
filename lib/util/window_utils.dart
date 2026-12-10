@@ -16,6 +16,7 @@ late final WaywingWindowManager windowManager;
 
 typedef LayerWindowKey = ({int monitor, FiloLayer layer});
 typedef LayerView = ({Monitor monitor, Layer layer});
+typedef EdgeWindowKey = ({int output, ScreenEdge side});
 
 /// Owns the layer windows that make up the shell.
 ///
@@ -28,36 +29,25 @@ class WaywingWindowManager extends ChangeNotifier {
   final FiloWindowingOwner owner;
 
   final Map<LayerWindowKey, _LayerWindow> _windows = {};
-  final Map<int, Map<ScreenEdge, FiloLayerWindowController>> _edges = {};
-
-  late Map<int, GlobalKey> savedGlobalKeys = {};
+  final Map<EdgeWindowKey, FiloLayerWindowController> _edges = {};
+  final Map<int, GlobalKey> _globalKeys = {};
 
   bool _initialized = false;
   bool _updateScheduled = false;
-
-  bool get isInitialized => _initialized;
-
-  Iterable<FiloLayerWindowController> get layerControllers => _windows.values.map((e) => e.controller);
-
-  Iterable<FiloLayerWindowController> get edgeControllers => _edges.values.expand((e) => e.values);
 
   /// Creates the initial layer windows. Must be called once, after the
   /// windowing owner is installed and the config is loaded.
   void initialize() {
     if (_initialized) return;
     _initialized = true;
-
-    for (final entry in _desiredViews().entries) {
-      final window = _createWindow(entry.value);
-      if (window != null) _windows[entry.key] = window;
-    }
+    update();
   }
 
   /// Applies the current config to the layer windows.
   ///
-  /// A layer surface's output and layer cannot change after creation, so those
-  /// windows are recreated. If only the wings of an existing window changed,
-  /// the window is left alone and its [Monitor]/[Layer] values are updated.
+  /// Windows are keyed by output and layer, so changing either recreates the
+  /// window. If only the wings of an existing window changed, the window is
+  /// left alone and its [Monitor]/[Layer] values are updated.
   void update() {
     if (!_initialized) return;
 
@@ -65,10 +55,12 @@ class WaywingWindowManager extends ChangeNotifier {
     var changed = false;
 
     for (final key in _windows.keys.toList()) {
-      if (!desired.containsKey(key)) {
+      final window = _windows[key]!;
+      if (window.controller.isDestroyed || !desired.containsKey(key)) {
         _logger.debug("Removing layer window for monitor ${key.monitor} layer ${key.layer.name}");
-        final old = _windows.remove(key)!;
-        _scheduleDestroy(old.controller);
+        _windows.remove(key);
+        _globalKeys.remove(window.controller.viewId);
+        _scheduleDestroy(window.controller);
         changed = true;
       }
     }
@@ -97,22 +89,6 @@ class WaywingWindowManager extends ChangeNotifier {
     if (changed) notifyListeners();
   }
 
-  /// Refreshes the [Monitor]/[Layer] structure of existing windows without
-  /// touching the window structure. Called after a config reload so wing lists,
-  /// ordering and per-layer keyboard focus stay current without rebuilding
-  /// [ViewCollection] unless the structure actually changed.
-  void refreshContent() {
-    if (!_initialized) return;
-    final desired = _desiredViews();
-    var changed = false;
-    for (final entry in _windows.entries) {
-      final view = desired[entry.key];
-      if (view == null) continue;
-      if (_updateWindowStructure(entry.value, view)) changed = true;
-    }
-    if (changed) notifyListeners();
-  }
-
   /// Schedules [update] for after the current frame.
   ///
   /// Calls can come from build/initState while wings update their exclusive
@@ -133,44 +109,38 @@ class WaywingWindowManager extends ChangeNotifier {
     Widget Function(FiloLayerWindowController controller, Monitor monitor, Layer layer) buildLayer,
   ) {
     assert(_initialized);
-    final Map<int, GlobalKey> globalKeys = {};
     final result = <Widget>[];
 
     for (final window in _windows.values) {
       final controller = window.controller;
-      final globalKey = savedGlobalKeys[controller.viewId] ?? GlobalKey();
-      globalKeys[controller.viewId] = globalKey;
       result.add(
         FiloLayerWindow(
-          key: globalKey,
+          key: _globalKeyFor(controller.viewId),
           controller: controller,
           child: buildLayer(controller, window.monitor, window.layer),
         ),
       );
     }
 
-    for (final edges in _edges.values) {
-      for (final controller in edges.values) {
-        final globalKey = savedGlobalKeys[controller.viewId] ?? GlobalKey();
-        globalKeys[controller.viewId] = globalKey;
-        result.add(
-          FiloLayerWindow(
-            key: globalKey,
-            controller: controller,
-            child: const ColoredBox(
-              // Paint at least one frame so the layer surface is mapped and its
-              // exclusive zone is applied. The surface is only one pixel thick.
-              color: Color(0x00000000),
-              child: SizedBox.expand(),
-            ),
+    for (final controller in _edges.values) {
+      result.add(
+        FiloLayerWindow(
+          key: _globalKeyFor(controller.viewId),
+          controller: controller,
+          child: const ColoredBox(
+            // Paint at least one frame so the layer surface is mapped and its
+            // exclusive zone is applied. The surface is only one pixel thick.
+            color: Color(0x00000000),
+            child: SizedBox.expand(),
           ),
-        );
-      }
+        ),
+      );
     }
 
-    savedGlobalKeys = globalKeys;
     return result;
   }
+
+  GlobalKey _globalKeyFor(int viewId) => _globalKeys.putIfAbsent(viewId, () => GlobalKey());
 
   Map<LayerWindowKey, LayerView> _desiredViews() {
     final desired = <LayerWindowKey, LayerView>{};
@@ -184,128 +154,87 @@ class WaywingWindowManager extends ChangeNotifier {
 
   bool _updateWindowStructure(_LayerWindow window, LayerView view) {
     final signature = _structureSignature(view.monitor);
-    if (window.structureSignature == signature) return false;
     window
       ..monitor = view.monitor
-      ..layer = view.layer
-      ..structureSignature = signature;
+      ..layer = view.layer;
+    if (window.structureSignature == signature) return false;
+    window.structureSignature = signature;
     return true;
   }
 
   _LayerWindow? _createWindow(LayerView view) {
-    try {
-      final controller = _createLayerWindow(
-        view.monitor.id,
-        view.layer.layer,
-        view.layer.requestKeyboardFocus,
-      );
-      return _LayerWindow(controller: controller, monitor: view.monitor, layer: view.layer);
-    } catch (error, stackTrace) {
-      _logger.error(
-        "Failed to create the ${view.layer.layer.name} layer on output ${view.monitor.id}. Skipping this window.",
-        error: error,
-        stackTrace: stackTrace,
-      );
-      return null;
-    }
-  }
-
-  FiloLayerWindowController _createLayerWindow(int output, FiloLayer layer, bool requestKeyboardFocus) {
-    return owner.createLayerWindowController(
-      delegate: _LayerWindowDelegate(),
-      layerSurface: FiloLayerSurface(
-        layer: layer,
+    final controller = _tryCreateSurface(
+      "the ${view.layer.layer.name} layer on output ${view.monitor.id}",
+      FiloLayerSurface(
+        layer: view.layer.layer,
         anchors: FiloLayerAnchors.all,
         exclusiveZone: -1,
-        keyboardInteractivity: requestKeyboardFocus
+        keyboardInteractivity: view.layer.requestKeyboardFocus
             ? FiloLayerKeyboardInteractivity.onDemand
             : FiloLayerKeyboardInteractivity.none,
-        namespace: "waywing-$output-$layer.",
+        namespace: "waywing-${view.monitor.id}-${view.layer.layer}.",
         acceptsInput: false,
-        output: output,
+        output: view.monitor.id,
       ),
       // Both axes are anchored to opposite edges, so the compositor owns them.
       size: Size.zero,
       sizedToContent: true,
-      reuseImplicitView: false,
     );
+    if (controller == null) return null;
+    return _LayerWindow(controller: controller, monitor: view.monitor, layer: view.layer);
   }
 
   /// Reconciles the edge spacers and returns whether the set of controllers
   /// changed.
   bool _reconcileEdges() {
     final sizesByOutput = <int, EdgeInsets>{};
-    final seenMonitors = <int>{};
-    for (final entry in _windows.entries) {
-      final monitor = entry.key.monitor;
-      if (!seenMonitors.add(monitor)) continue;
-      final size = mainConfig.exclusiveSizeForMonitor(monitor).value;
-      sizesByOutput.update(monitor, (value) => value + size, ifAbsent: () => size);
+    for (final key in _windows.keys) {
+      sizesByOutput.putIfAbsent(key.monitor, () => mainConfig.exclusiveSizeForMonitor(key.monitor).value);
+    }
+
+    final desired = <EdgeWindowKey, int>{};
+    for (final entry in sizesByOutput.entries) {
+      for (final side in ScreenEdge.values) {
+        final size = _edgeValue(entry.value, side).round();
+        if (size > 0) desired[(output: entry.key, side: side)] = size;
+      }
     }
 
     var changed = false;
 
-    for (final output in _edges.keys.toList()) {
-      if (sizesByOutput.containsKey(output)) continue;
-      _logger.debug("Removing all edge layers for output $output");
-      for (final controller in _edges.remove(output)!.values) {
-        _scheduleDestroy(controller);
+    for (final entry in _edges.entries.toList()) {
+      final size = desired.remove(entry.key);
+      if (size != null && !entry.value.isDestroyed) {
+        if (entry.value.layerSurface.exclusiveZone != size) {
+          entry.value.setExclusiveZone(size);
+        }
+        continue;
       }
+      _logger.debug("Removing edge layer for ${entry.key.side} on output ${entry.key.output}");
+      _edges.remove(entry.key);
+      _globalKeys.remove(entry.value.viewId);
+      _scheduleDestroy(entry.value);
       changed = true;
     }
 
-    for (final entry in sizesByOutput.entries) {
-      final output = entry.key;
-      final edges = _edges.putIfAbsent(output, () => {});
-      for (final side in ScreenEdge.values) {
-        final exclusiveSize = _edgeValue(entry.value, side).round();
-        final existing = edges[side];
-
-        if (exclusiveSize > 0 && existing == null) {
-          _logger.trace("Creating edge layer for $side on output $output with exclusive size $exclusiveSize");
-          final controller = _tryCreateEdge(side, output, exclusiveSize);
-          if (controller != null) {
-            edges[side] = controller;
-            changed = true;
-          }
-        } else if (exclusiveSize <= 0 && existing != null) {
-          _logger.trace("Removing edge layer for $side on output $output");
-          edges.remove(side);
-          _scheduleDestroy(existing);
-          changed = true;
-        } else if (exclusiveSize > 0 && existing != null) {
-          existing.setExclusiveZone(exclusiveSize);
-        }
+    for (final entry in desired.entries) {
+      _logger.trace(
+        "Creating edge layer for ${entry.key.side} on output ${entry.key.output} with exclusive size ${entry.value}",
+      );
+      final controller = _createEdge(entry.key.side, entry.key.output, entry.value);
+      if (controller != null) {
+        _edges[entry.key] = controller;
+        changed = true;
       }
     }
 
     return changed;
   }
 
-  FiloLayerWindowController? _tryCreateEdge(ScreenEdge side, int output, int exclusiveSize) {
-    try {
-      return _createEdge(side, output, exclusiveSize);
-    } on FiloWindowingException catch (error, stackTrace) {
-      _logger.error(
-        "Failed to create the edge layer for $side on output $output",
-        error: error,
-        stackTrace: stackTrace,
-      );
-      return null;
-    }
-  }
-
-  FiloLayerWindowController _createEdge(ScreenEdge side, int output, int exclusiveSize) {
-    late final FiloLayerWindowController controller;
-    controller = owner.createLayerWindowController(
-      delegate: _LayerWindowDelegate(() {
-        final edges = _edges[output];
-        if (identical(edges?[side], controller)) {
-          edges!.remove(side);
-          notifyListeners();
-        }
-      }),
-      layerSurface: FiloLayerSurface(
+  FiloLayerWindowController? _createEdge(ScreenEdge side, int output, int exclusiveSize) {
+    return _tryCreateSurface(
+      "the edge layer for $side on output $output",
+      FiloLayerSurface(
         layer: FiloLayer.background,
         anchors: side.layerAnchors,
         exclusiveZone: exclusiveSize,
@@ -316,9 +245,27 @@ class WaywingWindowManager extends ChangeNotifier {
       ),
       size: _edgeSize(side),
       sizedToContent: false,
-      reuseImplicitView: false,
     );
-    return controller;
+  }
+
+  FiloLayerWindowController? _tryCreateSurface(
+    String description,
+    FiloLayerSurface surface, {
+    required Size size,
+    required bool sizedToContent,
+  }) {
+    try {
+      return owner.createLayerWindowController(
+        delegate: _LayerWindowDelegate(scheduleUpdate),
+        layerSurface: surface,
+        size: size,
+        sizedToContent: sizedToContent,
+        reuseImplicitView: false,
+      );
+    } catch (error, stackTrace) {
+      _logger.error("Failed to create $description. Skipping this surface.", error: error, stackTrace: stackTrace);
+      return null;
+    }
   }
 
   void _scheduleDestroy(FiloLayerWindowController controller) {
@@ -333,10 +280,11 @@ class WaywingWindowManager extends ChangeNotifier {
     if (_initialized) {
       final controllers = [
         ..._windows.values.map((e) => e.controller),
-        ..._edges.values.expand((e) => e.values),
+        ..._edges.values,
       ];
       _windows.clear();
       _edges.clear();
+      _globalKeys.clear();
       _initialized = false;
       for (final controller in controllers) {
         controller.destroy();
@@ -385,20 +333,16 @@ Size _edgeSize(ScreenEdge side) {
 }
 
 class _LayerWindowDelegate with RegularWindowControllerDelegate {
-  _LayerWindowDelegate([this.onDestroyed]);
+  _LayerWindowDelegate(this.onDestroyed);
 
-  final VoidCallback? onDestroyed;
+  final VoidCallback onDestroyed;
 
   @override
-  void onWindowDestroyed() => onDestroyed?.call();
+  void onWindowDestroyed() => onDestroyed();
 }
 
-/// Applies the current config to the shell windows.
+/// Schedules applying the current config to the shell windows after the
+/// current frame.
 void updateWindows() {
   windowManager.scheduleUpdate();
-}
-
-/// Refreshes the content of existing windows after a config reload.
-void refreshWindowContent() {
-  windowManager.refreshContent();
 }

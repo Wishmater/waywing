@@ -176,13 +176,6 @@ mixin MainConfigBase on MainConfigI {
   /// This is used for the global feather lifecycle, not for rendering.
   late final List<Wing> allWings = [for (final monitor in monitors) ...monitor.wings];
 
-  /// The window structure. The window manager only needs to reconcile when
-  /// this changes.
-  List<(int, FiloLayer, bool)> get windowLayout => [
-    for (final monitor in monitors)
-      for (final layer in monitor.layers) (monitor.id, layer.layer, layer.requestKeyboardFocus),
-  ];
-
   Map<int, ValueListenable<EdgeInsets>> _buildExclusiveSizes() {
     final result = <int, ValueListenable<EdgeInsets>>{};
     for (final monitor in monitors) {

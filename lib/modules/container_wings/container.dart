@@ -11,6 +11,7 @@ import "package:waywing/core/screen_edge.dart";
 import "package:waywing/core/wing.dart";
 import "package:waywing/util/config_fields.dart";
 import "package:waywing/util/derived_value_notifier.dart";
+import "package:waywing/widgets/input_region.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
 
 part "container.config.dart";
@@ -85,16 +86,23 @@ class ContainerWing extends Wing<ContainerConfig> {
   Widget buildWing(BuildContext context, EdgeInsets rerservedSpace) {
     final feather = this.feather;
     if (feather == null) return SizedBox.shrink();
+    Widget container = SizedBox(
+      width: config.width,
+      height: config.height,
+      child: _buildContent(context, feather),
+    );
+    if (config.opacity < 1) {
+      container = Opacity(opacity: config.opacity, child: container);
+    }
+    if (!config.effectiveTakesInput) {
+      container = IgnorePointer(child: container);
+    }
     return Positioned.fill(
       child: Padding(
         padding: config.margin + rerservedSpace,
         child: Align(
           alignment: config.alignment,
-          child: SizedBox(
-            width: config.width,
-            height: config.height,
-            child: _buildContent(context, feather),
-          ),
+          child: container,
         ),
       ),
     );
@@ -134,17 +142,26 @@ class ContainerWing extends Wing<ContainerConfig> {
             },
           );
         }
-        return WingedContainer(
-          elevation: 3.5,
-          shadowOffset: config.shadowOffset,
-          clipBehavior: Clip.hardEdge,
-          shape: ExternalRoundedCornersBorder(
-            borderRadius: BorderRadius.all(Radius.circular(mainConfig.theme.containerRounding)),
-          ),
-          color: Theme.of(context).colorScheme.surfaceContainerLowest,
-          child: content,
-        );
+        return _buildDecorated(context, content);
       },
+    );
+  }
+
+  Widget _buildDecorated(BuildContext context, Widget content) {
+    final takesInput = config.effectiveTakesInput;
+    if (!config.showContainer) {
+      return takesInput ? InputRegion(child: content) : content;
+    }
+    return WingedContainer(
+      elevation: 3.5,
+      shadowOffset: config.shadowOffset,
+      clipBehavior: Clip.hardEdge,
+      addInputRegion: takesInput,
+      shape: ExternalRoundedCornersBorder(
+        borderRadius: BorderRadius.all(Radius.circular(mainConfig.theme.containerRounding)),
+      ),
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      child: content,
     );
   }
 
@@ -214,6 +231,26 @@ mixin ContainerConfigBase on ContainerConfigI {
   };
 
   //===========================================================================
+  // Appearance / input
+  //===========================================================================
+
+  /// Whether to draw the container surface (background, border and shadow)
+  /// around the feather. When false, only the feather is drawn.
+  static const _showContainer = BooleanField(defaultTo: true);
+
+  /// Whether the container receives pointer input. When false, clicks and
+  /// scrolls pass through to whatever is behind it.
+  static const _takesInput = BooleanField(defaultTo: true);
+
+  /// Opacity of the container and its content, from 0 to 1. A fully
+  /// transparent container does not take input.
+  static const _opacity = DoubleNumberField(defaultTo: 1, validator: _opacityValidator);
+
+  /// [takesInput], but a fully transparent container must not block clicks
+  /// while invisible.
+  bool get effectiveTakesInput => takesInput && opacity > 0;
+
+  //===========================================================================
   // Exclusive size
   //===========================================================================
 
@@ -267,4 +304,13 @@ mixin ContainerConfigBase on ContainerConfigI {
   T getFeatherInstance<T extends Feather>(String uniqueIdPrefix) {
     return getFeatherInstancesStatic<T>([feather], uniqueIdPrefix).first;
   }
+}
+
+ValidatorResult<double> _opacityValidator(double value, Position position) {
+  if (value < 0 || value > 1) {
+    return ValidatorError(
+      RangeValidationError<double>(start: 0, end: 1, actual: value, position: position),
+    );
+  }
+  return ValidatorSuccess();
 }

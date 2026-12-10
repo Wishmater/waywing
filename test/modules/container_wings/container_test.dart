@@ -71,6 +71,34 @@ void main() {
     expect(wing.exclusiveSize.value, EdgeInsets.zero);
   });
 
+  test("appearance and input options parse", () async {
+    final wing = await container("""
+      showContainer = false
+      takesInput = false
+      opacity = 0.5
+      Clock
+    """);
+
+    expect(wing.config.showContainer, isFalse);
+    expect(wing.config.takesInput, isFalse);
+    expect(wing.config.opacity, 0.5);
+    expect(wing.config.effectiveTakesInput, isFalse);
+  });
+
+  test("a fully transparent container does not take input", () async {
+    final wing = await container("opacity = 0\nClock");
+
+    expect(wing.config.takesInput, isTrue);
+    expect(wing.config.effectiveTakesInput, isFalse);
+  });
+
+  test("opacity must be between 0 and 1", () async {
+    await expectLater(
+      reloadConfig("Wings {\nContainer {\nopacity = 2\nClock\n}\n}"),
+      throwsA(isA<UnimplementedError>()),
+    );
+  });
+
   test("exclusiveSize overrides win over the automatic value", () async {
     expect(
       (await container('side = "top"\nheight = 80\nexclusiveSizeTop = 0\nClock')).exclusiveSize.value,

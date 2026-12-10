@@ -43,6 +43,21 @@ mixin ContainerConfigI {
   /// Container height. When unset, the feather decides its own height.
   double? get _height;
 
+  @ConfigDocDefault<bool>(true)
+  /// Whether to draw the container surface (background, border and shadow)
+  /// around the feather. When false, only the feather is drawn.
+  bool get showContainer;
+
+  @ConfigDocDefault<bool>(true)
+  /// Whether the container receives pointer input. When false, clicks and
+  /// scrolls pass through to whatever is behind it.
+  bool get takesInput;
+
+  @ConfigDocDefault<double>(1)
+  /// Opacity of the container and its content, from 0 to 1. A fully
+  /// transparent container does not take input.
+  double get opacity;
+
   /// Space reserved on the left edge. Defaults to the container size when attached to the left.
   double? get _exclusiveSizeLeft;
 
@@ -69,6 +84,9 @@ class ContainerConfig extends ConfigBaseI
       'marginBottom': ContainerConfigBase._marginBottom,
       'width': ContainerConfigBase.__width,
       'height': ContainerConfigBase.__height,
+      'showContainer': ContainerConfigBase._showContainer,
+      'takesInput': ContainerConfigBase._takesInput,
+      'opacity': ContainerConfigBase._opacity,
       'exclusiveSizeLeft': ContainerConfigBase.__exclusiveSizeLeft,
       'exclusiveSizeRight': ContainerConfigBase.__exclusiveSizeRight,
       'exclusiveSizeTop': ContainerConfigBase.__exclusiveSizeTop,
@@ -112,6 +130,12 @@ class ContainerConfig extends ConfigBaseI
   @override
   final double? _height;
   @override
+  final bool showContainer;
+  @override
+  final bool takesInput;
+  @override
+  final double opacity;
+  @override
   final double? _exclusiveSizeLeft;
   @override
   final double? _exclusiveSizeRight;
@@ -129,6 +153,9 @@ class ContainerConfig extends ConfigBaseI
     double? marginBottom,
     double? width,
     double? height,
+    bool? showContainer,
+    bool? takesInput,
+    double? opacity,
     double? exclusiveSizeLeft,
     double? exclusiveSizeRight,
     double? exclusiveSizeTop,
@@ -142,6 +169,9 @@ class ContainerConfig extends ConfigBaseI
        marginBottom = marginBottom ?? 0,
        _width = width,
        _height = height,
+       showContainer = showContainer ?? true,
+       takesInput = takesInput ?? true,
+       opacity = opacity ?? 1,
        _exclusiveSizeLeft = exclusiveSizeLeft,
        _exclusiveSizeRight = exclusiveSizeRight,
        _exclusiveSizeTop = exclusiveSizeTop,
@@ -173,6 +203,9 @@ class ContainerConfig extends ConfigBaseI
       marginBottom: fields['marginBottom'],
       width: fields['width'],
       height: fields['height'],
+      showContainer: fields['showContainer'],
+      takesInput: fields['takesInput'],
+      opacity: fields['opacity'],
       exclusiveSizeLeft: fields['exclusiveSizeLeft'],
       exclusiveSizeRight: fields['exclusiveSizeRight'],
       exclusiveSizeTop: fields['exclusiveSizeTop'],
@@ -191,6 +224,9 @@ class ContainerConfig extends ConfigBaseI
 	marginBottom = $marginBottom,
 	_width = $_width,
 	_height = $_height,
+	showContainer = $showContainer,
+	takesInput = $takesInput,
+	opacity = $opacity,
 	_exclusiveSizeLeft = $_exclusiveSizeLeft,
 	_exclusiveSizeRight = $_exclusiveSizeRight,
 	_exclusiveSizeTop = $_exclusiveSizeTop,
@@ -209,6 +245,9 @@ class ContainerConfig extends ConfigBaseI
         marginBottom == other.marginBottom &&
         _width == other._width &&
         _height == other._height &&
+        showContainer == other.showContainer &&
+        takesInput == other.takesInput &&
+        opacity == other.opacity &&
         _exclusiveSizeLeft == other._exclusiveSizeLeft &&
         _exclusiveSizeRight == other._exclusiveSizeRight &&
         _exclusiveSizeTop == other._exclusiveSizeTop &&
@@ -226,6 +265,9 @@ class ContainerConfig extends ConfigBaseI
     marginBottom,
     _width,
     _height,
+    showContainer,
+    takesInput,
+    opacity,
     _exclusiveSizeLeft,
     _exclusiveSizeRight,
     _exclusiveSizeTop,

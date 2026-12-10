@@ -143,6 +143,9 @@ This document lists all configuration classes marked with `@Config()`.
 |marginBottom| Margin between the container and the bottom screen edge.|double|0.00|
 |width| Container width. When unset, the feather decides its own width.|double?|null|
 |height| Container height. When unset, the feather decides its own height.|double?|null|
+|showContainer| Whether to draw the container surface (background, border and shadow) around the feather. When false, only the feather is drawn.|bool|true|
+|takesInput| Whether the container receives pointer input. When false, clicks and scrolls pass through to whatever is behind it.|bool|true|
+|opacity| Opacity of the container and its content, from 0 to 1. A fully transparent container does not take input.|double|1.00|
 |exclusiveSizeLeft| Space reserved on the left edge. Defaults to the container size when attached to the left.|double?|null|
 |exclusiveSizeRight| Space reserved on the right edge. Defaults to the container size when attached to the right.|double?|null|
 |exclusiveSizeTop| Space reserved on the top edge. Defaults to the container size when attached to the top.|double?|null|

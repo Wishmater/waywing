@@ -82,6 +82,11 @@ that edge automatically, which `exclusiveSizeLeft`, `exclusiveSizeRight`,
 as a popover, so only feathers with a popover (Clock, Volume, NetworkManager,
 AppLauncher, ...) make sense inside it.
 
+`showContainer = false` drops the background, border and shadow and draws only
+the feather. `takesInput = false` makes the container click-through, so clicks
+and scrolls reach whatever is behind it. `opacity` fades the whole thing; a
+fully transparent container never takes input.
+
 ### Breaking Changes
 
 - `animationEnable` → `enableAnimations`

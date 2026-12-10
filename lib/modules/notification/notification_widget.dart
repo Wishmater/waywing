@@ -1,4 +1,5 @@
 import "dart:io";
+import "dart:math";
 
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart" hide Notification, Action, Actions;
@@ -45,11 +46,11 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
             builder: (context, notifications, _) {
               final scrollController = ScrollController();
               return FocusScope(
-                // TODO: 2 STYLE flutter scrollbars are very ugly. Come up with a custom solution everywhere
+                // TODO: 0 STYLE flutter scrollbars are very ugly. Come up with a custom solution everywhere (see #91)
                 // TODO: 2 this has a bug where if the mouse falls in between notifications, the focus removed from
                 // waywing, because InputRegions are declared in each notification widget. This causes scrolling to
                 // be weird. Ideally we enable a big Input region only when scrolling? This probably requires making
-                // a better scrollbar.
+                // a better scrollbar. (see #92)
                 child: Scrollbar(
                   controller: scrollController,
                   child: ScrollOpacityGradient(
@@ -72,7 +73,7 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                             noti,
                             widget.config,
                           );
-                          // TODO: 2 should we enable variable notif width, at least as an option ?
+                          // TODO: 3 should we enable variable notif width, at least as an option ? (see #93)
                           // result = Align(
                           //   alignment: widget.config.alignment,
                           //   child: IntrinsicWidth(
@@ -387,9 +388,9 @@ class _NotificationTitle extends StatelessWidget {
     final service = NotificationServiceInheritedWidget.of(context);
     final effectiveIconSize = TextIcon.getIconEffectiveSize(context);
     String title, subtitle;
-    // TODO: 2 should date/time format setting be global?
+    // TODO: 2 should date/time format setting be global? (see #89)
     // TODO: 2 improve the way this date is rendered, maybe with relative time,
-    // and include day (maybe also relative to today or just show if not today)
+    // and include day (maybe also relative to today or just show if not today) (see #89)
     final timeFormat = DateFormat.Hms();
     final dateTime = DateTime.fromMillisecondsSinceEpoch(notification.timestampMs);
     if (notification.summary.isNotEmpty) {
@@ -425,7 +426,7 @@ class _NotificationTitle extends StatelessWidget {
                         ),
                       ),
                     if (notification.appIcon.isEmpty && notification.image != null)
-                      // TODO: 2 should we render images larger? test with sending an image with telegram
+                      // TODO: 1 should we render images larger? test with sending an image with telegram (see #90)
                       SizedBox(
                         width: effectiveIconSize,
                         height: effectiveIconSize,
@@ -520,12 +521,18 @@ class _NotificationTitle extends StatelessWidget {
                           height: effectiveIconSize * 1.33,
                         ),
                         onTap: (_, _) => onToggleExpand(),
-                        child: FzIcon(
-                          // TODO: 2 ANIMATIONS for flutter icon (or maybe all) implement turning around animation
-                          flutterIcon: isExpanded ? Symbols.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                          // TODO: 3 add linux and nerdFont icons
-                          size: effectiveIconSize * 0.8,
-                          color: Theme.of(context).textTheme.bodyMedium!.color,
+                        child: SingleMotionBuilder(
+                          motion: mainConfig.motions.standard.effects.normal,
+                          value: isExpanded ? 0.5 : 0,
+                          builder: (context, turns, child) {
+                            return Transform.rotate(angle: turns * pi, child: child);
+                          },
+                          child: FzIcon(
+                            flutterIcon: Symbols.keyboard_arrow_down,
+                            // TODO: 3 add linux and nerdFont icons
+                            size: effectiveIconSize * 0.8,
+                            color: Theme.of(context).textTheme.bodyMedium!.color,
+                          ),
                         ),
                       ),
                     WingedButton(
@@ -687,10 +694,11 @@ class _NotificationAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final service = NotificationServiceInheritedWidget.of(context);
+    final color = Theme.of(context).colorScheme.primary;
     if (identifierAreIcons) {
-      // TODO: 2 STYLE this should use WingedButton
-      return TextButton(
-        onPressed: () {
+      return WingedButton(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        onTap: (_, _) {
           service.emitActivationToken(notification);
           service.server.emitActionInvoked(notification.id, action.key);
         },
@@ -698,19 +706,19 @@ class _NotificationAction extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 2,
           children: [
-            FzIcon(iconNames: [action.key]),
-            Text(action.value),
+            FzIcon(iconNames: [action.key], color: color),
+            Text(action.value, style: TextStyle(color: color)),
           ],
         ),
       );
     } else {
-      // TODO: 2 STYLE this should use WingedButton
-      return TextButton(
-        onPressed: () async {
+      return WingedButton(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        onTap: (_, _) async {
           await service.emitActivationToken(notification);
           service.server.emitActionInvoked(notification.id, action.key);
         },
-        child: Text(action.value),
+        child: Text(action.value, style: TextStyle(color: color)),
       );
     }
   }

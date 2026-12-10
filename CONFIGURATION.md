@@ -130,6 +130,25 @@ This document lists all configuration classes marked with `@Config()`.
 |side| Screen edge from which the drawer appears.|ScreenEdge|ScreenEdge.bottom|
 |dynamicSchemas||List\<(String, Object)\>||
 
+## Container
+
+
+|name|description|type|default|
+|--|--|--|--|
+|side| Screen edge the container is attached to.|ScreenEdge|ScreenEdge.top|
+|align| Position along [side]: `start`, `center`, `end`, or a number in `[-1, 1]`.&#10;&#10; For `top` and `bottom`, `start` is left and `end` is right. For `left` and&#10; `right`, `start` is top and `end` is bottom.|double|0.00|
+|marginLeft| Margin between the container and the left screen edge.|double|0.00|
+|marginRight| Margin between the container and the right screen edge.|double|0.00|
+|marginTop| Margin between the container and the top screen edge.|double|0.00|
+|marginBottom| Margin between the container and the bottom screen edge.|double|0.00|
+|width| Container width. When unset, the feather decides its own width.|double?|null|
+|height| Container height. When unset, the feather decides its own height.|double?|null|
+|exclusiveSizeLeft| Space reserved on the left edge. Defaults to the container size when attached to the left.|double?|null|
+|exclusiveSizeRight| Space reserved on the right edge. Defaults to the container size when attached to the right.|double?|null|
+|exclusiveSizeTop| Space reserved on the top edge. Defaults to the container size when attached to the top.|double?|null|
+|exclusiveSizeBottom| Space reserved on the bottom edge. Defaults to the container size when attached to the bottom.|double?|null|
+|dynamicSchemas||List\<(String, Object)\>||
+
 ## Modal
 
 

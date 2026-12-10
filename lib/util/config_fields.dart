@@ -160,6 +160,54 @@ class AlignmentField extends StringFieldBase<Alignment> {
   }
 }
 
+/// An alignment along one axis, in Flutter's alignment coordinates: `-1` is
+/// the start of the axis, `0` the center and `1` the end.
+///
+/// Accepts the strings `start`, `center` and `end`, or any number in `[-1, 1]`.
+class AxisAlignField extends UntypedField<double> {
+  const AxisAlignField({
+    super.defaultTo,
+    super.nullable,
+  }) : super(validator: transform);
+
+  static ValidatorResult<double> transform(Value value) {
+    final position = value.position;
+    switch (value) {
+      case StringValue():
+        final align = switch (value.value) {
+          "start" => -1.0,
+          "center" => 0.0,
+          "end" => 1.0,
+          _ => null,
+        };
+        if (align == null) {
+          return ValidatorError(
+            MyValError('align expects "start", "center" or "end" but got "${value.value}"', position),
+          );
+        }
+        return ValidatorTransform(align);
+      case NumberDoubleValue():
+        if (value.value < -1 || value.value > 1) {
+          return ValidatorError(MyValError("align expects a number between -1 and 1 but got ${value.value}", position));
+        }
+        return ValidatorTransform(value.value);
+      case NumberIntegerValue():
+        if (value.value < -1 || value.value > 1) {
+          return ValidatorError(MyValError("align expects a number between -1 and 1 but got ${value.value}", position));
+        }
+        return ValidatorTransform(value.value.toDouble());
+      case DurationValue():
+      case BooleanValue():
+      case BlockValue():
+      case MapValue():
+      case ListValue():
+        return ValidatorError(
+          MyValError('align expects "start", "center", "end" or a number between -1 and 1', position),
+        );
+    }
+  }
+}
+
 class RangeValidationError<T extends Comparable> extends ValidationError {
   final T start;
   final T end;

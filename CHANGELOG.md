@@ -56,6 +56,32 @@ Modal. `path` must be an absolute path to an image file, `fit` controls how the
 image fills the available space (`cover` by default), and `alignment` positions
 it inside that space.
 
+### Container
+
+`Container` attaches a single feather to a screen edge, with no strip
+stretching across the whole screen:
+
+```text
+Wings {
+  Container {
+    side = "right"
+    align = "start"
+    marginRight = 16
+    marginTop = 16
+    width = 320
+    Clock
+  }
+}
+```
+
+`side` chooses the edge, `align` places it along that edge (`start`, `center`,
+`end`, or a number in `-1..1`), and `width`/`height` size it; when unset, the
+feather decides its own size. A container attached to an edge reserves space on
+that edge automatically, which `exclusiveSizeLeft`, `exclusiveSizeRight`,
+`exclusiveSizeTop` and `exclusiveSizeBottom` can override. The feather is shown
+as a popover, so only feathers with a popover (Clock, Volume, NetworkManager,
+AppLauncher, ...) make sense inside it.
+
 ### Breaking Changes
 
 - `animationEnable` → `enableAnimations`

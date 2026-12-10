@@ -15,6 +15,7 @@ import "package:waywing/modules/battery/battery_feather.dart";
 import "package:waywing/modules/bitwarden/bitwarden_feather.dart";
 import "package:waywing/modules/clock/clock_feather.dart";
 import "package:waywing/modules/command_palette/command_palette_feather.dart";
+import "package:waywing/modules/container_wings/container.dart";
 import "package:waywing/modules/container_wings/drawer.dart";
 import "package:waywing/modules/container_wings/modal.dart";
 import "package:waywing/modules/frame/frame_wing.dart";
@@ -270,6 +271,7 @@ class FeatherRegistry {
 
   void _registerDefaultFeathers() {
     // Wings
+    ContainerWing.registerFeather(registerFeather);
     ModalWing.registerFeather(registerFeather);
     DrawerWing.registerFeather(registerFeather);
     BarWing.registerFeather(registerFeather);

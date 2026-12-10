@@ -138,22 +138,6 @@ class ColorField extends StringFieldBase<MyColor> {
   }
 }
 
-// class CurveField extends StringFieldBase<Curve> {
-//   const CurveField({
-//     super.defaultTo,
-//     super.nullable,
-//   }) : super(validator: transform);
-//
-//   static ValidatorResult<Curve> transform(String value) {
-//     return switch (value) {
-//       "linear" => ValidatorTransform(Curves.linear),
-//       "easeOutCubic" => ValidatorTransform(Curves.easeOutCubic),
-//       // TODO: 2 add rest of the curves
-//       _ => ValidatorError(MyValError("Unknown curve: $value")),
-//     };
-//   }
-// }
-
 class AlignmentField extends StringFieldBase<Alignment> {
   const AlignmentField({
     super.defaultTo,

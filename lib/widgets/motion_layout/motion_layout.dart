@@ -377,12 +377,8 @@ class _MotionLayoutState<T> extends State<MotionLayout<T>> with TickerProviderSt
     );
   }
 
+  // TODO: 3 support size changes while the item is flying (see #127)
   Widget buildMovingOriginWidget(MovingAnimationValues movingAnim, IncomingAnimationValues? incomingAnim, T e) {
-    // // TODO: 2 getting size from flying item isn't working,
-    // // so we use the cached size from when the move happened
-    // // this will look weird if the item size changes while flying
-    // // this issue applies to both outgoing and incoming proxied sizebox
-    // final positioning = getPositioningForItem(e);
     Widget originItem = buildProxiedSizedBox(e, movingAnim.originalPositioning.size);
     // if there is an item incoming to the list that has been moved,
     // the incomingAnim will affect be the originWidget animation
@@ -394,11 +390,6 @@ class _MotionLayoutState<T> extends State<MotionLayout<T>> with TickerProviderSt
   }
 
   Widget buildMovingTargetWidget(MovingAnimationValues movingAnim, OutgoingAnimationValues? outgoingAnim, T e) {
-    // // TODO: 2 getting size from flying item isn't working,
-    // // so we use the cached size from when the move happened
-    // // this will look weird if the item size changes while flying
-    // // this issue applies to both outgoing and incoming proxied sizebox
-    // final positioning = getPositioningForItem(e);
     Widget targetItem = buildProxiedSizedBox(e, movingAnim.originalPositioning.size);
     // if there is a moving item that has been removed from the list,
     // the outgoingAnim will affect be the targetWidget animation

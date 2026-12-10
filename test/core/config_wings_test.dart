@@ -3,6 +3,8 @@ import "package:flutter_test/flutter_test.dart";
 import "package:tronco/tronco.dart";
 import "package:waywing/core/config.dart";
 import "package:waywing/core/feather_registry.dart";
+import "package:waywing/modules/bar/bar_wing.dart";
+import "package:waywing/modules/image/image_wing.dart";
 import "package:waywing/util/logger.dart";
 
 void main() {
@@ -20,6 +22,7 @@ void main() {
 
   test("registry reports which feathers are wings", () {
     expect(featherRegistry.isWing("Bar"), isTrue);
+    expect(featherRegistry.isWing("Image"), isTrue);
     expect(featherRegistry.isWing("SystemTray"), isFalse);
     expect(featherRegistry.isWing("NotRegistered"), isFalse);
   });
@@ -159,5 +162,37 @@ void main() {
 
     expect(config.monitors.single.layers, hasLength(1));
     expect(config.monitors.single.layers.single.wings, hasLength(2));
+  });
+
+  test("Image can be used as a background wing", () async {
+    final config = await reloadConfig("""
+      Layer {
+        layer = "background"
+        Wings { Image { path = "/tmp/wallpaper.png" } }
+      }
+    """);
+
+    final layer = config.monitors.single.layers.single;
+    expect(layer.layer, FiloLayer.background);
+    expect(layer.wings.single, isA<ImageWing>());
+  });
+
+  test("Image can be nested inside a feather container", () async {
+    final config = await reloadConfig("""
+      Monitor {
+        id = "IMAGE-TEST"
+        Wings {
+          Bar {
+            Start { Image { path = "/tmp/wallpaper.png" } }
+          }
+        }
+      }
+    """);
+
+    final bar = config.allWings.single as BarWing;
+    final image = bar.startFeathers.single;
+    expect(image, isA<ImageWing>());
+    expect(image.components.value.single.buildIndicators, isNotNull);
+    expect(image.components.value.single.buildPopover, isNotNull);
   });
 }

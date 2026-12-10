@@ -18,6 +18,7 @@ import "package:waywing/modules/command_palette/command_palette_feather.dart";
 import "package:waywing/modules/container_wings/drawer.dart";
 import "package:waywing/modules/container_wings/modal.dart";
 import "package:waywing/modules/frame/frame_wing.dart";
+import "package:waywing/modules/image/image_wing.dart";
 import "package:waywing/modules/kb_layout/caps_lock_feather.dart";
 import "package:waywing/modules/kb_layout/kb_layout_feather.dart";
 import "package:waywing/modules/kb_layout/num_lock_feather.dart";
@@ -274,6 +275,7 @@ class FeatherRegistry {
     BarWing.registerFeather(registerFeather);
     NotificationsWing.registerFeather(registerFeather);
     FrameWing.registerFeather(registerFeather);
+    ImageWing.registerFeather(registerFeather);
     // Feathers
     SpacerFeather.registerFeather(registerFeather);
     DividerFeather.registerFeather(registerFeather);

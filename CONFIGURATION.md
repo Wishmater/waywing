@@ -265,6 +265,15 @@ This document lists all configuration classes marked with `@Config()`.
 |thickness| Divider line thickness.|double|2.00|
 |indent| Space between the divider and both ends of the bar.|double|6.00|
 
+## Image
+
+
+|name|description|type|default|
+|--|--|--|--|
+|path| Path to the image file. Use an absolute path.|String||
+|fit| How the image fits the available space: `fill`, `contain`, `cover`, `fitWidth`, `fitHeight`, `none`, or `scaleDown`.|BoxFit|BoxFit.cover|
+|alignment| How the image is aligned inside the available space.|Alignment|Alignment.center|
+
 ## Frame
 
 

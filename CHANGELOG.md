@@ -36,6 +36,26 @@ Monitor {
 - `Layer.requestKeyboardFocus` can override
   `defaultRequestKeyboardFocus` for that one surface.
 
+### Image
+
+Set an image as the desktop background by placing it on the `background` layer:
+
+```text
+Layer {
+  layer = "background"
+  Wings {
+    Image {
+      path = "/home/me/Pictures/wallpaper.png"
+    }
+  }
+}
+```
+
+`Image` can also be nested inside other feathers, such as a Bar, Drawer or
+Modal. `path` must be an absolute path to an image file, `fit` controls how the
+image fills the available space (`cover` by default), and `alignment` positions
+it inside that space.
+
 ### Breaking Changes
 
 - `animationEnable` → `enableAnimations`

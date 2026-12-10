@@ -64,7 +64,7 @@ class Aria2Tooltip extends StatelessWidget {
                       ),
                     ],
                   ),
-                  // TODO: 3 maybe make this a table to align elements, can't do that easily because there is different count and flutter table doesn't support colSpan
+                  // TODO: 0 maybe make this a table to align elements, can't do that easily because there is different count and flutter table doesn't support colSpan (see #144)
                   // Table(
                   //   defaultColumnWidth: const IntrinsicColumnWidth(),
                   //   children: [
@@ -155,7 +155,7 @@ class WaitingCount extends StatelessWidget {
           tooltip: "Waiting",
           icon: FzIcon(
             flutterIcon: Symbols.timer,
-            // TODO: 3 ICONS set a linux and font icon for this
+            // TODO: 0 ICONS set a linux and font icon for this (see #143)
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
             color: Theme.of(context).textTheme.bodyMedium!.color,
           ),
@@ -189,7 +189,7 @@ class StoppedCount extends StatelessWidget {
           tooltip: "Stopped",
           icon: FzIcon(
             flutterIcon: Symbols.stop_circle,
-            // TODO: 3 ICONS set a linux and font icon for this
+            // TODO: 0 ICONS set a linux and font icon for this (see #143)
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
             color: Theme.of(context).textTheme.bodyMedium!.color,
           ),
@@ -232,7 +232,7 @@ class DownloadSpeedWidget extends StatelessWidget {
           text: "$readableBytes/s",
           icon: FzIcon(
             flutterIcon: Symbols.arrow_downward,
-            // TODO: 3 ICONS set a linux icon for this
+            // TODO: 0 ICONS set a linux icon for this (see #143)
             textIcon: "󰁅", // nf-md-arrow_down
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
             color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -276,7 +276,7 @@ class UploadSpeedWidget extends StatelessWidget {
           text: "$readableBytes/s",
           icon: FzIcon(
             flutterIcon: Symbols.arrow_upward,
-            // TODO: 3 ICONS set a linux icon for this
+            // TODO: 0 ICONS set a linux icon for this (see #143)
             textIcon: "󰁝", // nf-md-arrow_up
             size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
             color: Theme.of(context).textTheme.bodyMedium!.color,
@@ -322,7 +322,7 @@ class UploadSpeedWidget extends StatelessWidget {
 //                 WidgetSpan(
 //                   child: FzIcon(
 //                     flutterIcon: Symbols.swap_vert,
-//                     // TODO: 3 ICONS set a linux icon for this
+//                     // TODO: 0 ICONS set a linux icon for this (see #143)
 //                     textIcon: "󰯎", // nf-md-swap_vertical_bold
 //                     size: Theme.of(context).textTheme.bodyMedium!.fontSize! + 1,
 //                     color: Theme.of(context).textTheme.bodyMedium!.color,

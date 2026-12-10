@@ -48,7 +48,6 @@ class HyprlandService extends CompositorService {
     });
     final cmd =
         "${flags.isNotEmpty ? "${flags.join(' ')}/" : ''}$command${args.isNotEmpty ? " ${args.join(' ')}" : ''}";
-    // TODO 3: this throw sometimes...
     socket.write(cmd);
     logger.debug("send command to hyprland: $cmd");
     final response = await completer.future;
@@ -222,7 +221,7 @@ class HyprlandService extends CompositorService {
   }
 
   @override
-  // TODO 3: fill monitors on start
+  // TODO: 3 fill monitors on start (see #145)
   bool get supportMonitors => false;
 
   @override

@@ -114,7 +114,7 @@ class FeatherRegistry {
     return feather;
   }
 
-  // TODO: 3 SCOPING only ConfigWatcher should be able to call this
+  // TODO: 3 SCOPING only ConfigWatcher should be able to call this (see #134)
   /// Check all feathers currently in config against those already registered in this servcice.
   /// Dispose and remove those no longer in config; add and initialize new ones.
   void onConfigUpdated(BuildContext context) {

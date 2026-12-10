@@ -66,7 +66,7 @@ class BarWing extends Wing<BarConfig> {
       var featherUniqueId = e.item.prettyUniqueId.replaceFirst(prefix, "");
       featherUniqueId = featherUniqueId.replaceAll(".", "/");
       if (featherUniqueId == requestedFeather) {
-        // TODO: 3 if the feather has multiple indicators, this will silently default to the last, i think ?
+        // TODO: 3 if the feather has multiple indicators, this will silently default to the last, i think ? (see #142)
         if (e.popoverController == null) {
           return WaywingResponse(
             422,

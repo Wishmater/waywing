@@ -85,7 +85,7 @@ mixin MainConfigBase on MainConfigI {
   /// Whether containers focus themselves when the pointer enters and unfocus when it leaves.
   static const _focusContainerOnMouseOver = BooleanField(defaultTo: true);
 
-  // TODO: 3 validate that at least 1 wing is added (at least warn, prefer hard error)
+  // TODO: 1 validate that at least 1 wing is added (at least warn, prefer hard error) (see #131)
 
   //===========================================================================
   // Animations
@@ -96,7 +96,7 @@ mixin MainConfigBase on MainConfigI {
 
   /// Animation speed multiplier. Higher values make animations faster.
   static const _animationSpeed = DoubleNumberField(defaultTo: 1); // stiffness
-  // TODO: 3 validate that these () are >=0 and maybe an upper bound as well
+  // TODO: 1 validate that these () are >=0 and maybe an upper bound as well (see #132)
 
   /// Animation damping multiplier. Higher values reduce oscillation.
   static const _animationDamping = DoubleNumberField(defaultTo: 1);
@@ -146,7 +146,7 @@ mixin MainConfigBase on MainConfigI {
   static const _Theme = ThemeConfig.staticSchema; // ignore: constant_identifier_names
 
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() => {
-    // TODO: 3 validate that each of these is only added once
+    // TODO: 1 validate that each of these is only added once (see #133)
     "Wings": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),
     "Defaults": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),
     "Monitor": (schema: MonitorConfig.schema, from: MonitorConfig.fromBlock),
@@ -513,7 +513,6 @@ dynamic _sanitizeForJson(dynamic e) {
   return e.toString();
 }
 
-// TODO: 3 why is this necessary ??
 class EmptyConfig {
   const EmptyConfig();
 

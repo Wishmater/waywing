@@ -39,7 +39,7 @@ class ServiceRegistration<T extends Service<Conf>, Conf> {
   }) : assert(schemaBuilder == null && configBuilder == null || schemaBuilder != null && configBuilder != null);
 }
 
-// TODO: 3 SCOPING only Feather and Service should be able to implement this
+// TODO: 3 SCOPING only Feather and Service should be able to implement this (see #135)
 abstract class ServiceConsumer {
   // the only requirement is proper equals and hashCode implementation, but we can't enforce that
 }
@@ -184,7 +184,7 @@ class ServiceRegistry {
     await _onConsumerDereferenced(service);
   }
 
-  // TODO: 3 SCOPING only FeatherRegistry should be able to access this
+  // TODO: 3 SCOPING only FeatherRegistry should be able to access this (see #136)
   Future<void> onFeatherDereferenced(Feather feather) async {
     return _onConsumerDereferenced(feather);
   }
@@ -207,7 +207,7 @@ class ServiceRegistry {
         e.key.toString(): (schema: e.value.schemaBuilder!(), from: e.value.configBuilder!),
   };
 
-  // TODO: 3 SCOPING only ConfigWatcher should be able to call this
+  // TODO: 3 SCOPING only ConfigWatcher should be able to call this (see #137)
   void onConfigUpdated() {
     for (final e in _initializedServices.entries) {
       final registration = _registeredServices[e.key]!;

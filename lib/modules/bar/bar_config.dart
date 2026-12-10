@@ -38,8 +38,8 @@ mixin BarConfigBase on BarConfigI {
 
   // Derived
   late final bool isVertical = side == ScreenEdge.left || side == ScreenEdge.right;
-  // TODO: 3 validate that mainSize is not <=0 after deducting margins
-  // TODO: 3 validate that you can't add margin on sides that conflict with barSide selected
+  // TODO: 2 validate that mainSize is not <=0 after deducting margins (see #138)
+  // TODO: 2 validate that you can't add margin on sides that conflict with barSide selected (see #139)
 
   //===========================================================================
   // Exclusive size
@@ -96,7 +96,7 @@ mixin BarConfigBase on BarConfigI {
   static const __rounding = DoubleNumberField(nullable: true);
 
   double get rounding => _rounding ?? mainConfig.theme.containerRounding;
-  // TODO: 3 do we want to expose different rounding values for each corner? or at least horizontal/vertical?
+  // TODO: 3 do we want to expose different rounding values for each corner? or at least horizontal/vertical? (see #140)
 
   /// Shadow strength multiplier for the bar. Defaults to `1`.
   static const __shadows = DoubleNumberField(nullable: true);
@@ -119,9 +119,7 @@ mixin BarConfigBase on BarConfigI {
 
   double get indicatorPadding => _indicatorPadding ?? size / 8;
 
-  // TODO: 3 validate that at least one feather is added to one of the lists
-
-  // TODO: 3 validate none of these are added several times
+  // TODO: 2 validate none of these are added several times (see #141)
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() => {
     "Start": (schema: BarFeathersContainer.schema, from: BarFeathersContainer.fromBlock),
     "Center": (schema: BarFeathersContainer.schema, from: BarFeathersContainer.fromBlock),

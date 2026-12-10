@@ -51,7 +51,7 @@ class SystemTrayIndicator extends StatelessWidget {
           size: configuration.iconSizeAdapted.round(),
         ),
         child: GestureDetector(
-          // TODO: 2 should onTertiaryTap be added to WingedButton?
+          // TODO: 0 should onTertiaryTap be added to WingedButton? (see #104)
           onTertiaryTapDown: (_) {
             item.secondaryActivate();
           },
@@ -93,7 +93,7 @@ class SystemTrayItemIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (item.status.value) {
-      // TODO: 2 what icon should passive show or should passive be shown?
+      // TODO: 1 what icon should passive show or should passive be shown? (see #105)
       "Passive" => SystemTrayIcon(
         iconName: item.iconName,
         iconPixmap: item.iconPixmap,

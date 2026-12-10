@@ -154,9 +154,9 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
                       } else if (volume == 1) {
                         volValueColor = Theme.of(context).colorScheme.secondary;
                       }
-                      // TODO: 2 add animation to icon change
+                      // TODO: 3 add animation to icon change (see #112)
                       if (widget.type == VolumeIndicatorType.input) {
-                        // TODO: 2 find better icons for mic low/med/high volume (or implement a better continuous clipper (similar to wifi) that works for both)
+                        // TODO: 3 find better icons for mic low/med/high volume (or implement a better continuous clipper (similar to wifi) that works for both) (see #113)
                         icon = FzIcon(
                           flutterIcon: Symbols.mic,
                           iconNames: ["audio-input-microphone-high", "audio-input-microphone"],
@@ -261,7 +261,7 @@ class _VolumeIndicatorState extends State<VolumeIndicator> {
                       if (widget.config.showPercentageIndicator && !isMuted) {
                         final text = Padding(
                           padding: EdgeInsets.only(left: 3),
-                          // TODO: 2 add animation to text change ?
+                          // TODO: 3 add animation to text change ? (see #112)
                           child: Text(
                             "${(volume * 100).round()}%",
                           ),

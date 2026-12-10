@@ -160,8 +160,8 @@ class _SystemTrayMenuItemState extends State<SystemTrayMenuItem> {
           return SizedBox.shrink();
         }
         if (widget.item.properties.type == "separator") {
-          // TODO: 2 ContextMenu: implement an easy way to add dividers, that react to iconSpace
-          // TODO: 2 ContextMenu: remove dividers when there are two in a row or first/last on the list
+          // TODO: 0 ContextMenu: implement an easy way to add dividers, that react to iconSpace (see #106)
+          // TODO: 0 ContextMenu: remove dividers when there are two in a row or first/last on the list (see #107)
           return MotionDivider.horizontal(
             motion: mainConfig.motions.standard.spatial.normal,
             indent: widget.forceIconSpace ? 38 : 16,
@@ -171,9 +171,9 @@ class _SystemTrayMenuItemState extends State<SystemTrayMenuItem> {
           );
         }
         // // unused props that could be useful
-        // item.properties.toggleType // TODO: 2 toggleable items (need something to test on)
-        // item.properties.toggleState // TODO: 2 toggleable items (need something to test on)
-        // item.properties.shortcuts // TODO: 2 add shortcuts (sometimes this is empty, yet Strings have "_" to indicate it, like in nm-applet)
+        // item.properties.toggleType // TODO: 1 toggleable items (need something to test on) (see #108)
+        // item.properties.toggleState // TODO: 1 toggleable items (need something to test on) (see #108)
+        // item.properties.shortcuts // TODO: 1 add shortcuts (sometimes this is empty, yet Strings have "_" to indicate it, like in nm-applet) (see #109)
         // item.properties.disposition // always "normal" on all examples i've seen
         return WingedContextMenuItem(
           onTap: widget.item.submenu.isNotEmpty

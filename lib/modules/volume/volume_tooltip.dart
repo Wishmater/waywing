@@ -29,7 +29,7 @@ class VolumeTooltip extends StatelessWidget {
           child: ValueListenableBuilder(
             valueListenable: type == VolumeIndicatorType.input ? service.defaultInput : service.defaultOutput,
             builder: (context, defaultOutput, child) {
-              // TODO: 2 maybe add an AnimatedSwitcher here
+              // TODO: 3 maybe add an AnimatedSwitcher here (see #114)
               if (defaultOutput == null) {
                 return Center(
                   child: Text("No audio output detected"),

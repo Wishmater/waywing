@@ -245,7 +245,7 @@ class _APWidgetState extends State<APWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: 2 implement internal size animation (so it animates when changing size for selected, request password, etc.)
+    // TODO: 3 implement internal size animation (so it animates when changing size for selected, request password, etc.) (see #110)
     return ValueListenableBuilder(
       valueListenable: widget.selectedWifiId,
       builder: (context, selectedId, _) {
@@ -257,7 +257,7 @@ class _APWidgetState extends State<APWidget> {
               child: ValueListenableBuilder(
                 valueListenable: widget.requestingPassword,
                 builder: (context, requestingPassword, _) {
-                  // TODO: 2 add animated switcher to password/autoConnect
+                  // TODO: 3 add animated switcher to password/autoConnect (see #110)
                   if (widget.isConnected) {
                     return SizedBox.shrink();
                   }
@@ -338,7 +338,7 @@ class _APWidgetState extends State<APWidget> {
           ]);
         }
 
-        // TODO: 2 this shoud use WingedButton
+        // TODO: 3 this shoud use WingedButton (see #111)
         return InkWell(
           mouseCursor: SystemMouseCursors.click,
           onTap: isSelected

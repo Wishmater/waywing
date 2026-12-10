@@ -1,4 +1,3 @@
-import "package:flutter/src/widgets/_window.dart";
 import "package:config/config.dart";
 import "package:config_gen/config_gen.dart";
 import "package:flutter/foundation.dart";
@@ -123,8 +122,6 @@ class DrawerWing extends Wing<DrawerConfig> {
           width: width,
           height: height,
           child: InputRegion(
-            // ignore: invalid_use_of_internal_member
-            viewId: WindowScope.of(context).rootView.viewId,
             child: WingedPopover(
               builder: (context, controller, child) {
                 return SizedBox.expand();

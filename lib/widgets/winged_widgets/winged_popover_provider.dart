@@ -4,7 +4,6 @@ import "package:dartx/dartx.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
-import "package:flutter/src/widgets/_window.dart";
 import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "package:fz_shapes/fz_shapes.dart";
 import "package:fz_state_positioning/fz_state_positioning.dart";
@@ -353,8 +352,6 @@ class WingedPopoverProviderState extends State<WingedPopoverProvider> {
 
   Widget buildBarrier(BuildContext context) {
     return InputRegion(
-      // ignore: invalid_use_of_internal_member
-      viewId: WindowScope.of(context).rootView.viewId,
       child: GestureDetector(
         onTap: () {
           for (final e in List<WingedPopoverState>.from(activeHosts)) {
@@ -803,8 +800,6 @@ class WingedPopoverClientState extends State<WingedPopoverClient> with TickerPro
       // this solution is not ideal because it may conflict with the better declared InputRegion on the
       // Popover container, which might include detailed border radius, etc.
       container = InputRegion(
-        // ignore: invalid_use_of_internal_member
-        viewId: WindowScope.of(context).rootView.viewId,
         child: MouseRegion(
           onEnter: (_) => provider.onMouseEnterClient(this),
           onExit: (_) => provider.onMouseExitClient(this),
@@ -884,8 +879,6 @@ class WingedPopoverClientState extends State<WingedPopoverClient> with TickerPro
           if (popoverParams.barrier != null)
             Positioned.fill(
               child: InputRegion(
-                // ignore: invalid_use_of_internal_member
-                viewId: WindowScope.of(context).rootView.viewId,
                 active: !widget.isRemoved,
                 child: IgnorePointer(
                   ignoring: widget.isRemoved,

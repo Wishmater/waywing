@@ -4,20 +4,24 @@ import "package:waywing/util/bindings.dart";
 
 class InputRegion extends StatefulWidget {
   final Widget child;
-  final int viewId;
+
+  /// The view whose native input region should be updated.
+  ///
+  /// When null, the view the widget is rendered into is used.
+  final int? viewId;
   final bool active;
   final bool isNegative;
 
   const InputRegion({
     required this.child,
-    required this.viewId,
+    this.viewId,
     this.active = true,
     this.isNegative = false,
     super.key,
   });
   const InputRegion.negative({
     required this.child,
-    required this.viewId,
+    this.viewId,
     this.active = true,
     super.key,
   }) : isNegative = true;
@@ -30,64 +34,54 @@ class _InputRegionState extends State<InputRegion> {
   // TODO: 1 don't use a global key, instead pass a callback into the controller that can get size from context
   final GlobalKey _key = GlobalKey();
 
+  /// The view this widget is currently registered with, or null when it is not
+  /// registered.
+  int? _registeredViewId;
+
   @override
-  void initState() {
-    super.initState();
-    // Add the input region GlobalKey to the controller
-    if (widget.active) {
-      InputRegionController.addKey(
-        _key,
-        widget.viewId,
-        isNegative: widget.isNegative,
-      );
-      scheduleCheckForPositionOrSizeChanges();
-    }
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncRegistration();
   }
 
   @override
   void didUpdateWidget(covariant InputRegion oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.viewId != oldWidget.viewId) {
-      // The widget now renders into a different native window.
-      if (oldWidget.active) {
-        InputRegionController.removeKey(_key, oldWidget.viewId);
+    _syncRegistration();
+  }
+
+  /// Adds or removes this widget's key according to [InputRegion.active], the
+  /// resolved view, and [InputRegion.isNegative].
+  void _syncRegistration() {
+    final viewId = widget.active ? widget.viewId ?? View.of(context).viewId : null;
+    final previousViewId = _registeredViewId;
+    if (viewId != previousViewId) {
+      if (previousViewId != null) {
+        InputRegionController.removeKey(_key, previousViewId);
       }
-      if (widget.active) {
-        InputRegionController.addKey(
-          _key,
-          widget.viewId,
-          isNegative: widget.isNegative,
-        );
+      _registeredViewId = viewId;
+      // An already running check picks up the new view id, so only start one
+      // when the widget becomes registered.
+      if (previousViewId == null) {
         scheduleCheckForPositionOrSizeChanges();
       }
-      return;
     }
-    if (widget.active != oldWidget.active) {
-      if (widget.active) {
-        InputRegionController.addKey(
-          _key,
-          widget.viewId,
-          isNegative: widget.isNegative,
-        );
-      } else {
-        InputRegionController.removeKey(_key, widget.viewId);
-      }
-    } else if (widget.active) {
-      if (oldWidget.isNegative != widget.isNegative) {
-        // Update the key in the controller with the new isNegative value
-        InputRegionController.addKey(
-          _key,
-          widget.viewId,
-          isNegative: widget.isNegative,
-        );
-      }
+    if (viewId != null) {
+      InputRegionController.addKey(
+        _key,
+        viewId,
+        isNegative: widget.isNegative,
+      );
     }
   }
 
   @override
   void dispose() {
     /// Remove the input region key from the controller.
-    InputRegionController.removeKey(_key, widget.viewId);
+    final viewId = _registeredViewId;
+    if (viewId != null) {
+      InputRegionController.removeKey(_key, viewId);
+    }
     super.dispose();
   }
 
@@ -99,6 +93,8 @@ class _InputRegionState extends State<InputRegion> {
   Offset? previousPosition;
   void checkForPositionOrSizeChanges(_) {
     if (!mounted) return;
+    final viewId = _registeredViewId;
+    if (viewId == null) return;
     try {
       RenderBox box = context.findRenderObject()! as RenderBox;
       final size = box.size;
@@ -106,7 +102,7 @@ class _InputRegionState extends State<InputRegion> {
       if (previousSize != null && previousPosition != null) {
         if (previousSize != size || previousPosition != position) {
           /// Update the input region when the size changes
-          InputRegionController.notifyRegionChange(_key, widget.viewId);
+          InputRegionController.notifyRegionChange(_key, viewId);
         }
       }
       previousSize = size;

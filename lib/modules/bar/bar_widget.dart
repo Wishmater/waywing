@@ -1,4 +1,3 @@
-import "package:flutter/src/widgets/_window.dart";
 import "package:dartx/dartx.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
@@ -667,8 +666,6 @@ class _BarState extends State<Bar> {
       );
     } else if (widget.config.containerType == BarContainerType.none) {
       result = InputRegion(
-        // ignore: invalid_use_of_internal_member
-        viewId: WindowScope.of(context).rootView.viewId,
         child: Material(
           type: MaterialType.transparency,
           shape: buttonShape,

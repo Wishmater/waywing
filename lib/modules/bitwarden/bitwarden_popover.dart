@@ -1,7 +1,5 @@
 import "dart:async";
 
-// ignore: implementation_imports
-import "package:flutter/src/widgets/_window.dart";
 import "package:flutter/material.dart";
 import "package:flutter/scheduler.dart";
 import "package:flutter/services.dart";
@@ -308,8 +306,6 @@ class _BitwardenMasterPasswordDialogState extends State<_BitwardenMasterPassword
   @override
   Widget build(BuildContext context) {
     return InputRegion(
-      // ignore: invalid_use_of_internal_member
-      viewId: WindowScope.of(context).rootView.viewId,
       child: KeyboardFocus(
         debugLabel: "BitwardenDialog",
         mode: KeyboardFocusMode.onDemand,

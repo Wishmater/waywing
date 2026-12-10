@@ -1,6 +1,5 @@
 import "dart:math";
 
-import "package:flutter/src/widgets/_window.dart";
 import "package:config/config.dart";
 import "package:config_gen/config_gen.dart";
 import "package:flutter/material.dart";
@@ -177,8 +176,6 @@ class ModalWing extends Wing<ModalConfig> {
           );
 
           return InputRegion(
-            // ignore: invalid_use_of_internal_member
-            viewId: WindowScope.of(context).rootView.viewId,
             active: show,
             child: IgnorePointer(
               ignoring: !show,

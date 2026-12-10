@@ -2,7 +2,6 @@ import "dart:async";
 import "dart:ffi";
 import "package:ffi/ffi.dart";
 
-import "package:flutter/src/widgets/_window.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:waywing/core/config.dart";
@@ -96,8 +95,6 @@ class DMenuWing extends Wing {
         }
         return Center(
           child: InputRegion(
-            // ignore: invalid_use_of_internal_member
-            viewId: WindowScope.of(context).rootView.viewId,
             child: KeyboardFocus(
               debugLabel: "Menu",
               mode: KeyboardFocusMode.onDemand,

@@ -1,4 +1,3 @@
-import "package:flutter/src/widgets/_window.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:motor/motor.dart";
@@ -144,10 +143,7 @@ class WingedContainerState extends State<WingedContainer> {
       );
     }
     if (addInputRegionWidget) {
-      // ignore: invalid_use_of_internal_member
-      final viewId = WindowScope.of(context).rootView.viewId;
       result = InputRegion(
-        viewId: viewId,
         active: widget.addInputRegion,
         child: result,
       );

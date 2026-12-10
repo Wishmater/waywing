@@ -93,7 +93,7 @@ class NMServiceDevices extends ChangeNotifier implements ValueListenable<List<NM
         notifyListeners();
       }
     });
-    // TODO: 2 listen to changes in hiddenDevices db file and refresh accordingly
+    // TODO: 2 listen to changes in hiddenDevices db file and refresh accordingly (see #95)
     await Future.wait(value.map((e) => e.init()));
   }
 
@@ -204,7 +204,7 @@ class NMServiceDevice {
   @mustCallSuper
   Future<void> init() async {
     if (_device.statistics?.refreshRateMs == 0) {
-      // TODO: 2 NM should we expose statistics refreshRateMs as an option?
+      // TODO: 2 NM should we expose statistics refreshRateMs as an option? (see #96)
       await _device.statistics!.setRefreshRateMs(1000);
     }
 
@@ -562,7 +562,7 @@ class NMServiceWifiDevice extends NMServiceDevice {
     if (secrets.isNotEmpty) {
       final security = secrets[securityName];
       if (security != null) {
-        final psk = security["psk"]; // TODO: 2 could this be other value???
+        final psk = security["psk"]; // TODO: 3 could this be other value??? (see #97)
         if (psk != null) {
           return psk.toNative();
         }

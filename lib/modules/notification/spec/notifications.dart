@@ -300,7 +300,7 @@ class FreedesktopNotificationsServer extends DBusObject {
     Map<String, DBusValue> hints,
     int expire_timeout,
   ) async {
-    // TODO 2: handle transient hint. Delete notification on timeout instead of saving it.
+    // TODO: 1 handle transient hint. Delete notification on timeout instead of saving it (see #94)
     final sublogger = logger.create(
       Level.trace,
       "notify replace_id: $replaces_id app_name: $app_name app_icon: $app_icon",

@@ -123,8 +123,8 @@ class NotificationManagerIndicator extends StatelessWidget {
             valueListenable: service.status,
             builder: (context, status, _) {
               // TODO: 3 add linux/text icon varieties
-              // TODO: 2 ANIMATIONS: add animation to icon change
-              // TODO: 2 show a different icon when there are unread notifications?
+              // TODO: 0 ANIMATIONS: add animation to icon change (see #63)
+              // TODO: 0 show a different icon when there are unread notifications? (see #63)
               return switch (status) {
                 NotificationsStatus.active => FzIcon(
                   flutterIcon: Symbols.notifications,

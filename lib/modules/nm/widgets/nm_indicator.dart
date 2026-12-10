@@ -288,7 +288,7 @@ class WifiIcon extends StatelessWidget {
   Widget buildWithAp(BuildContext context, NMServiceAccessPoint? ap) {
     if (ap != null) {
       final color = this.color ?? Theme.of(context).iconTheme.color!;
-      // TODO: 2 implement wifi signal strength at breakpoints for nerdFont icons
+      // TODO: 1 implement wifi signal strength at breakpoints for nerdFont icons (see #98)
       return ValueListenableBuilder(
         valueListenable: ap.strength,
         builder: (context, strength, child) {
@@ -313,7 +313,7 @@ class WifiIcon extends StatelessWidget {
                     child: ValueListenableBuilder(
                       valueListenable: ap.strength,
                       builder: (context, strength, child) {
-                        // TODO: 2 animate changes in strength
+                        // TODO: 1 animate changes in strength (see #99)
                         return ClipPath(
                           clipper: WifiStrengthClipper(strength),
                           child: SymbolIcon(Symbols.wifi, color: color),
@@ -406,7 +406,7 @@ class TxRxIndicatorOverlay extends StatelessWidget {
           valueListenable: device.txRate,
           child: child,
           builder: (context, txRate, child) {
-            // TODO: 2 add fast animation here ?
+            // TODO: 1 add fast animation here ? (see #100)
             Widget? extraIcon;
             if (txRate != null && txRate > 0 && rxRate != null && rxRate > 0) {
               final ratio = rxRate / txRate;
@@ -495,7 +495,7 @@ class ConnectionNameWidget extends StatelessWidget {
       builder: (context, activeConnectionName, _) {
         // maybe we could use device._device.interface for a device identification (as opposed to connection)
         if (activeConnectionName == null) return SizedBox.shrink();
-        // TODO: 2 use activeConnection.status (or cues from statistics) to implement more detailed status (like connected with on internet)
+        // TODO: 1 use activeConnection.status (or cues from statistics) to implement more detailed status (like connected with on internet) (see #101)
         return Padding(
           padding: padding,
           child: Text(activeConnectionName),

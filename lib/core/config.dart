@@ -299,7 +299,7 @@ mixin MainConfigBase on MainConfigI {
 
   String? _wingIdPrefix(String? monitor, FiloLayer layer) {
     if (monitor == defaultMonitor && layer == FiloLayer.top) return null;
-    if (layer == FiloLayer.top) return "monitor$monitor";
+    if (layer == FiloLayer.top) return "monitor.$monitor";
     if (monitor == defaultMonitor) return "layer${layer.name}";
     return "monitor.$monitor.layer${layer.name}";
   }

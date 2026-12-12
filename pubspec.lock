@@ -485,8 +485,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/fz_bitsdojo_window"
-      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
-      resolved-ref: b2152da0bf140cccb6626ed541a362d84abe96ff
+      ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
+      resolved-ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
       url: "https://github.com/FromZeroDev/from_zero_ui"
     source: git
     version: "0.1.0"
@@ -494,8 +494,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/fz_icons"
-      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
-      resolved-ref: b2152da0bf140cccb6626ed541a362d84abe96ff
+      ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
+      resolved-ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
       url: "https://github.com/FromZeroDev/from_zero_ui"
     source: git
     version: "0.1.0"
@@ -512,8 +512,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/fz_opacity_gradient"
-      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
-      resolved-ref: b2152da0bf140cccb6626ed541a362d84abe96ff
+      ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
+      resolved-ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
       url: "https://github.com/FromZeroDev/from_zero_ui"
     source: git
     version: "0.1.0"
@@ -521,8 +521,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/fz_platform"
-      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
-      resolved-ref: b2152da0bf140cccb6626ed541a362d84abe96ff
+      ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
+      resolved-ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
       url: "https://github.com/FromZeroDev/from_zero_ui"
     source: git
     version: "0.1.0"
@@ -530,8 +530,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/fz_scrollbar"
-      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
-      resolved-ref: b2152da0bf140cccb6626ed541a362d84abe96ff
+      ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
+      resolved-ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
       url: "https://github.com/FromZeroDev/from_zero_ui"
     source: git
     version: "0.1.0"
@@ -557,8 +557,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/fz_tooltip"
-      ref: b2152da0bf140cccb6626ed541a362d84abe96ff
-      resolved-ref: b2152da0bf140cccb6626ed541a362d84abe96ff
+      ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
+      resolved-ref: c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed
       url: "https://github.com/FromZeroDev/from_zero_ui"
     source: git
     version: "0.1.0"
@@ -1406,12 +1406,13 @@ packages:
     source: hosted
     version: "1.1.0"
   xdg_icons:
-    dependency: "direct main"
+    dependency: transitive
     description:
-      name: xdg_icons
-      sha256: a7eac97d7dd6c85e1b295d8fe4e6be93976709f785f3cfc81e8b3d2f3d61101f
-      url: "https://pub.dev"
-    source: hosted
+      path: "."
+      ref: "6ca00951df60e20aa21f2f5926bc566c44180843"
+      resolved-ref: "6ca00951df60e20aa21f2f5926bc566c44180843"
+      url: "https://github.com/ross96D/xdg_icon"
+    source: git
     version: "0.1.2"
   xml:
     dependency: transitive

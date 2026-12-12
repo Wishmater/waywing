@@ -91,7 +91,7 @@ class ListTileOptionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final iconSize = config.iconSize ?? XdgIconTheme.of(context).size;
+    final iconSize = config.iconSize ?? XdgIconTheme.of(context)?.size;
     return ListTile(
       leading: app.icon != null ? _RenderIcon(icon: app.icon!, iconSize: iconSize) : SizedBox(width: 35),
       title: Text(

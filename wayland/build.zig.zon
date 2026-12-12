@@ -6,8 +6,8 @@
     .dependencies = .{
         .filo = .{
             // .path = "../../../my/fembed/filo",
-            .url = "git+https://github.com/ross96d/filo?ref=master#2a6371a09f68b53d733b53aa110bd189df23e07b",
-            .hash = "filo_repository-0.0.0-hhFg5IOxVQAyQKeBSSIARMdGpZewjKudpkmgur4tbvuV",
+            .url = "git+https://github.com/ross96d/filo?ref=master#94ee80fc6280d67439b2196599a62e4db5e19746",
+            .hash = "filo_repository-0.0.0-hhFg5NjOVQAx0siX0QDKRVCAiZ3LuktGDElwqDArBUTA",
         },
     },
     .paths = .{

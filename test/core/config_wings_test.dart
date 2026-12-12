@@ -73,7 +73,7 @@ void main() {
       }
     """);
 
-    expect(config.allWings.map((e) => e.uniqueId), ["Bar[0]", "monitorDP-1.Bar[0]"]);
+    expect(config.allWings.map((e) => e.uniqueId), ["Bar[0]", "monitor.DP-1.Bar[0]"]);
   });
 
   test("monitors and nested layers are normalized", () async {

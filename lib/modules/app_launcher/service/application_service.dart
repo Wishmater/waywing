@@ -44,7 +44,7 @@ class ApplicationService extends Service {
   }
 
   Future<void> run(Application app, String? terminal) async {
-    logger.debug("running app ${app.name}");
+    logger.debug("running app ${app.name} from ${app.desktopFilePath}");
     _db!.increaseExecCounter(app);
     terminal ??= await _findTerminal();
     await app.run(logger: logger, terminal: terminal);

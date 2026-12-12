@@ -138,6 +138,7 @@ pub export fn waywing_get_activation_token(
         token.setSurface(v.win.surface);
     }
     token.setListener(Cb, onTokenEvent, cb);
+    token.commit();
 }
 
 fn onTokenEvent(token: *filo.xdg.ActivationTokenV1, event: filo.xdg.ActivationTokenV1.Event, cb: Cb) void {

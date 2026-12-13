@@ -5,40 +5,41 @@ This document lists all configuration classes marked with `@Config()`.
 ## Theme
 
 
-| name                 | description                                                                    | type                | default                                                                |
-| -------------------- | ------------------------------------------------------------------------------ | ------------------- | ---------------------------------------------------------------------- |
-| mode                 | Color mode: `system`, `light`, or `dark`.                                      | ThemeMode           | ThemeMode.system                                                       |
-| fontFamily           | Custom font family. Uses the system default when unset.                        | String?             | null                                                                   |
-| fontSize             | Base font size in logical pixels. Other UI sizes scale from this value.        | double              | 14.00                                                                  |
-| iconSize             | Icon size in logical pixels. Defaults to `fontSize` when unset.                | double?             | null                                                                   |
-| iconPriority         | Order in which icon sources are tried when rendering an icon.                  | List\<IconType\>    | [IconType.flutter, IconType.direct, IconType.linux, IconType.nerdFont] |
-| iconFlutterVariation | Flutter icon variation: `normal`, `rounded`, or `sharp`.                       | ConfigIconVariation | ConfigIconVariation.normal                                             |
-| iconFlutterTwoTone   | Use two-tone Flutter icons. Currently not implemented.                         | bool                | false                                                                  |
-| iconFlutterFill      | Flutter icon fill value between 0 and 1.                                       | double              | 0.00                                                                   |
-| iconFlutterWeight    | Flutter icon weight between 100 and 700.                                       | double              | 400.00                                                                 |
-| primaryColor         | Primary seed color used to derive the Material color scheme.                   | MyColor             | MyColor(0xFF2196F3)                                                    |
-| secondaryColor       | Secondary color. Derived from `primaryColor` when unset.                       | MyColor?            | null                                                                   |
-| tertiaryColor        | Tertiary color. Derived from `primaryColor` when unset.                        | MyColor?            | null                                                                   |
-| errorColor           | Error color. Derived from `primaryColor` when unset.                           | MyColor?            | null                                                                   |
-| backgroundColor      | Window background color. Accepts one color or a `[light, dark]` pair.          | AdaptativeColor?    | null                                                                   |
-| foregroundColor      | Foreground color used for text and icons.                                      | MyColor?            | null                                                                   |
-| backgroundOpacity    | Background opacity between 0 and 1.                                            | double              | 1.00                                                                   |
-| shadows              | Shadow strength multiplier for elevated surfaces.                              | double              | 1.00                                                                   |
-| buttonRounding       | Corner radius for buttons.                                                     | double              | 12.00                                                                  |
-| containerRounding    | Corner radius for containers, popovers, and other surfaces.                    | double              | 24.00                                                                  |
-| activeBorderSize     | Border width for active surfaces.                                              | double              | 2.00                                                                   |
-| inactiveBorderSize   | Border width for inactive surfaces. Defaults to `activeBorderSize` when unset. | double?             | null                                                                   |
-| activeBorderColors   | Gradient colors for active borders.                                            | List\<MyColor\>     | [MyColor(0xee33ccff), MyColor(0xee00ff99)]                             |
-| inactiveBorderColors | Gradient colors for inactive borders.                                          | List\<MyColor\>     | [MyColor(0xaa595959)]                                                  |
-| activeBorderAngle    | Gradient angle in degrees for active borders.                                  | double              | 45.00                                                                  |
-| inactiveBorderAngle  | Gradient angle in degrees for inactive borders.                                | double              | 45.00                                                                  |
+|name|description|type|default|
+|--|--|--|--|
+|mode| Color mode: `system`, `light`, or `dark`.|ThemeMode|ThemeMode.system|
+|fontFamily| Custom font family. Uses the system default when unset.|String?|null|
+|fontSize| Base font size in logical pixels. Other UI sizes scale from this value.|double|14.00|
+|iconSize| Icon size in logical pixels. Defaults to `fontSize` when unset.|double?|null|
+|iconPriority| Order in which icon sources are tried when rendering an icon.|List\<IconType\>|[IconType.flutter, IconType.direct, IconType.linux, IconType.nerdFont]|
+|iconFlutterVariation| Flutter icon variation: `normal`, `rounded`, or `sharp`.|ConfigIconVariation|ConfigIconVariation.normal|
+|iconFlutterTwoTone| Use two-tone Flutter icons. Currently not implemented.|bool|false|
+|iconFlutterFill| Flutter icon fill value between 0 and 1.|double|0.00|
+|iconFlutterWeight| Flutter icon weight between 100 and 700.|double|400.00|
+|iconLinuxTheme||String|"hicolor"|
+|primaryColor| Primary seed color used to derive the Material color scheme.|MyColor|MyColor(0xFF2196F3)|
+|secondaryColor| Secondary color. Derived from `primaryColor` when unset.|MyColor?|null|
+|tertiaryColor| Tertiary color. Derived from `primaryColor` when unset.|MyColor?|null|
+|errorColor| Error color. Derived from `primaryColor` when unset.|MyColor?|null|
+|backgroundColor| Window background color. Accepts one color or a `[light, dark]` pair.|AdaptativeColor?|null|
+|foregroundColor| Foreground color used for text and icons.|MyColor?|null|
+|backgroundOpacity| Background opacity between 0 and 1.|double|1.00|
+|shadows| Shadow strength multiplier for elevated surfaces.|double|1.00|
+|buttonRounding| Corner radius for buttons.|double|12.00|
+|containerRounding| Corner radius for containers, popovers, and other surfaces.|double|24.00|
+|activeBorderSize| Border width for active surfaces.|double|2.00|
+|inactiveBorderSize| Border width for inactive surfaces. Defaults to `activeBorderSize` when unset.|double?|null|
+|activeBorderColors| Gradient colors for active borders.|List\<MyColor\>|[MyColor(0xee33ccff), MyColor(0xee00ff99)]|
+|inactiveBorderColors| Gradient colors for inactive borders.|List\<MyColor\>|[MyColor(0xaa595959)]|
+|activeBorderAngle| Gradient angle in degrees for active borders.|double|45.00|
+|inactiveBorderAngle| Gradient angle in degrees for inactive borders.|double|45.00|
 
 ## Main
 
 
 |name|description|type|default|
 |--|--|--|--|
-|defaultMonitor| Index of the output used for root-level `Wings` and `Layer` blocks.&#10;&#10; `Monitor { id = ... }` blocks target an output explicitly. Root blocks use&#10; this value.|int|0|
+|defaultMonitor| Name of the output as given by the compositor, used for root-level `Wings` and `Layer` blocks.&#10;&#10; `Monitor { id = ... }` blocks target an output explicitly. Root blocks use&#10; this value. Defaults to `null`, which lets the compositor pick the output.|String?|null|
 |socketPath| Path to the Unix socket used by the Waywing control server.&#10;&#10; Defaults to `$XDG_RUNTIME_DIR/waywing/waywing.sock`.|String?|null|
 |focusGrab| Whether to add a full-screen input barrier while a popover is open.|bool|false|
 |focusContainerOnMouseOver| Whether containers focus themselves when the pointer enters and unfocus when it leaves.|bool|true|
@@ -67,7 +68,7 @@ This document lists all configuration classes marked with `@Config()`.
 
 |name|description|type|default|
 |--|--|--|--|
-|id| Output index for this monitor. Defaults to `defaultMonitor`.|int?|null|
+|id| Output name for this monitor. Defaults to `defaultMonitor`, falling back&#10; to the compositor's default output when both are unset.|String?|null|
 |dynamicSchemas||List\<(String, Object)\>||
 
 ## Wings & Defaults
@@ -143,9 +144,9 @@ This document lists all configuration classes marked with `@Config()`.
 |marginBottom| Margin between the container and the bottom screen edge.|double|0.00|
 |width| Container width. When unset, the feather decides its own width.|double?|null|
 |height| Container height. When unset, the feather decides its own height.|double?|null|
-|showContainer| Whether to draw the container surface (background, border and shadow) around the feather. When false, only the feather is drawn.|bool|true|
-|takesInput| Whether the container receives pointer input. When false, clicks and scrolls pass through to whatever is behind it.|bool|true|
-|opacity| Opacity of the container and its content, from 0 to 1. A fully transparent container does not take input.|double|1.00|
+|showContainer| Whether to draw the container surface (background, border and shadow)&#10; around the feather. When false, only the feather is drawn.|bool|true|
+|takesInput| Whether the container receives pointer input. When false, clicks and&#10; scrolls pass through to whatever is behind it.|bool|true|
+|opacity| Opacity of the container and its content, from 0 to 1. A fully&#10; transparent container does not take input.|double|1.00|
 |exclusiveSizeLeft| Space reserved on the left edge. Defaults to the container size when attached to the left.|double?|null|
 |exclusiveSizeRight| Space reserved on the right edge. Defaults to the container size when attached to the right.|double?|null|
 |exclusiveSizeTop| Space reserved on the top edge. Defaults to the container size when attached to the top.|double?|null|
@@ -214,6 +215,21 @@ This document lists all configuration classes marked with `@Config()`.
 |name|description|type|default|
 |--|--|--|--|
 |excludedDeviceTypes| NetworkManager device types that are hidden from all network indicators.|List\<String\>|[ ]|
+
+## Image
+
+
+|name|description|type|default|
+|--|--|--|--|
+|path| Path to the image file. Use an absolute path.|String||
+|fit| How the image fits the available space.|BoxFit|BoxFit.cover|
+|alignment| How the image is aligned inside the available space.|Alignment|Alignment.center|
+|opacity| Opacity of the image, from `0` (invisible) to `1` (fully opaque).|double|1.00|
+|dim| Strength of a black overlay painted over the image, from `0` to `1`.|double|0.00|
+|blur| Gaussian blur sigma in logical pixels. `0` disables the blur.|double|0.00|
+|unfocusedOpacity| Opacity when the image is not focused. Defaults to `opacity`.|double?|null|
+|unfocusedDim| Dim when the image is not focused. Defaults to `dim`.|double?|null|
+|unfocusedBlur| Blur when the image is not focused. Defaults to `blur`.|double?|null|
 
 ## BitwardenService
 
@@ -287,21 +303,6 @@ This document lists all configuration classes marked with `@Config()`.
 |thickness| Divider line thickness.|double|2.00|
 |indent| Space between the divider and both ends of the bar.|double|6.00|
 
-## Image
-
-
-|name|description|type|default|
-|--|--|--|--|
-|path| Path to the image file. Use an absolute path.|String||
-|fit| How the image fits the available space: `fill`, `contain`, `cover`, `fitWidth`, `fitHeight`, `none`, or `scaleDown`.|BoxFit|BoxFit.cover|
-|alignment| How the image is aligned inside the available space.|Alignment|Alignment.center|
-|opacity| Opacity of the image, from `0` (invisible) to `1` (fully opaque).|double|1.00|
-|dim| Strength of a black overlay painted over the image, from `0` to `1`.|double|0.00|
-|blur| Gaussian blur sigma in logical pixels. `0` disables the blur.|double|0.00|
-|unfocusedOpacity| Opacity when the image is not focused. Defaults to `opacity`.|double?|null|
-|unfocusedDim| Dim when the image is not focused. Defaults to `dim`.|double?|null|
-|unfocusedBlur| Blur when the image is not focused. Defaults to `blur`.|double?|null|
-
 ## Frame
 
 
@@ -343,12 +344,12 @@ This document lists all configuration classes marked with `@Config()`.
 ## Aria2
 
 
-| name                      | description                                                                             | type | default |
-| ------------------------- | --------------------------------------------------------------------------------------- | ---- | ------- |
-| showDownloadSpeed         | Show the current download speed.                                                        | bool | true    |
-| showUploadSpeed           | Show the current upload speed.                                                          | bool | true    |
-| showActiveCount           | Show the number of active downloads.                                                    | bool | false   |
-| showWaitingCount          | Show the number of waiting downloads.                                                   | bool | false   |
-| showStoppedCount          | Show the number of stopped downloads.                                                   | bool | false   |
-| showOnlyNonZeroIndicators | Hide counters and speed indicators when their value is zero. Currently not implemented. | bool | false   |
+|name|description|type|default|
+|--|--|--|--|
+|showDownloadSpeed| Show the current download speed.|bool|true|
+|showUploadSpeed| Show the current upload speed.|bool|true|
+|showActiveCount| Show the number of active downloads.|bool|false|
+|showWaitingCount| Show the number of waiting downloads.|bool|false|
+|showStoppedCount| Show the number of stopped downloads.|bool|false|
+|showOnlyNonZeroIndicators| Hide counters and speed indicators when their value is zero. Currently not implemented.|bool|false|
 

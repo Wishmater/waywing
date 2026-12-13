@@ -10,14 +10,14 @@ WayWing can now run a separate shell surface for every monitor, and stack
 surfaces on the different wlr-layer-shell layers.
 
 ```text
-defaultMonitor = 1
+defaultMonitor = "DP-1"
 
 Wings {
-  # Still the simple case: everything here goes to monitor 1, top layer.
+  # Still the simple case: everything here goes to DP-1, top layer.
 }
 
 Monitor {
-  id = 2
+  id = "HDMI-A-1"
   Wings { Bar { ... } }
 
   Layer {
@@ -27,8 +27,8 @@ Monitor {
 }
 ```
 
-- `Monitor` groups wings for one output. Its `id` is the output index and
-  defaults to `defaultMonitor`.
+- `Monitor` groups wings for one output. Its `id` is the output name as given
+  by the compositor, and defaults to `defaultMonitor`.
 - `Layer` chooses the layer: `background`, `bottom`, `top` (the default) or
   `overlay`. It can be nested in `Monitor` or used at the root.
 - Root `Wings` still work unchanged and are treated as

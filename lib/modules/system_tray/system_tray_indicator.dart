@@ -24,16 +24,34 @@ class SystemTrayIndicator extends StatelessWidget {
     super.key,
   });
 
+  /// How long the app gets to answer AboutToShow before we give up
+  static const _aboutToShowTimeout = Duration(seconds: 5);
+
   void tooglePopover() async {
     popover.togglePopover();
-    if (item.dbusmenu != null && popover.isPopoverShown) {
-      // TODO: 3 this should be done in the service (see #150)
-      try {
-        await item.dbusmenu!.aboutToShow(item.dbusmenu!.layout);
-      } catch (e, st) {
-        // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
-        service.logger.error("Error calling aboutToShow in menu of ${item.title.value}", error: e, stackTrace: st);
-      }
+    final menu = item.dbusmenu;
+    if (menu == null || !popover.isPopoverShown) {
+      return;
+    }
+    // TODO: 3 this should be done in the service (see #150)
+    // We assume an error here is on the client app side, not ours: the call is
+    // spec-shaped (we send the id of the item we are about to show, 0 for the
+    // root menu) and the app owns both the menu and its reply. Old Chromium /
+    // Electron builds never answer AboutToShow for the root item (their root
+    // item has no MenuModel, so their handler returns without writing a reply
+    // and Chromium's own D-Bus layer turns that into
+    // org.freedesktop.DBus.Error.Failed "error occurred in AboutToShow"), and a
+    // busy app can simply miss the timeout. Either way the popover still shows
+    // the layout we already have, so this is a warning, not an error.
+    final menuId = menu.layout.id;
+    try {
+      await menu.aboutToShow(menu.layout).timeout(_aboutToShowTimeout);
+    } catch (e) {
+      // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
+      service.logger.warning(
+        'aboutToShow failed for item "${item.id}" ("${item.title.value}") with menu id $menuId, continuing with the cached layout',
+        error: e,
+      );
     }
   }
 

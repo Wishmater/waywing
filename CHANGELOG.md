@@ -1,6 +1,8 @@
 # Changelog
 
-## [0.0.21] - Unreleased
+## [0.0.22] - Unreleased
+
+## [0.0.21] - 2026-12-13
 
 ### Multi-monitor and layered windows
 

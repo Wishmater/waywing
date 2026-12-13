@@ -192,6 +192,7 @@ class _WindowAppState extends State<WindowApp> {
               child: XdgIconTheme(
                 data: XdgIconThemeData(
                   size: mainConfig.theme.iconSizeAdapted.round(),
+                  theme: mainConfig.theme.iconLinuxTheme,
                 ),
                 child: Scaffold(
                   backgroundColor: Colors.transparent,

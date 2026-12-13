@@ -49,6 +49,9 @@ mixin ThemeConfigI {
   /// Flutter icon weight between 100 and 700.
   double get iconFlutterWeight;
 
+  @ConfigDocDefault<String>("hicolor")
+  String get iconLinuxTheme;
+
   @ConfigDocDefault<MyColor>(MyColor(0xFF2196F3))
   /// Primary seed color used to derive the Material color scheme.
   MyColor get primaryColor;
@@ -120,6 +123,7 @@ class ThemeConfig extends ConfigBaseI with ThemeConfigI, ThemeConfigBase {
       'iconFlutterTwoTone': ThemeConfigBase._iconFlutterTwoTone,
       'iconFlutterFill': ThemeConfigBase._iconFlutterFill,
       'iconFlutterWeight': ThemeConfigBase._iconFlutterWeight,
+      'iconLinuxTheme': ThemeConfigBase._iconLinuxTheme,
       'primaryColor': ThemeConfigBase._primaryColor,
       'secondaryColor': ThemeConfigBase._secondaryColor,
       'tertiaryColor': ThemeConfigBase._tertiaryColor,
@@ -159,6 +163,8 @@ class ThemeConfig extends ConfigBaseI with ThemeConfigI, ThemeConfigBase {
   final double iconFlutterFill;
   @override
   final double iconFlutterWeight;
+  @override
+  final String iconLinuxTheme;
   @override
   final MyColor primaryColor;
   @override
@@ -202,6 +208,7 @@ class ThemeConfig extends ConfigBaseI with ThemeConfigI, ThemeConfigBase {
     bool? iconFlutterTwoTone,
     double? iconFlutterFill,
     double? iconFlutterWeight,
+    String? iconLinuxTheme,
     MyColor? primaryColor,
     this.secondaryColor,
     this.tertiaryColor,
@@ -234,6 +241,7 @@ class ThemeConfig extends ConfigBaseI with ThemeConfigI, ThemeConfigBase {
        iconFlutterTwoTone = iconFlutterTwoTone ?? false,
        iconFlutterFill = iconFlutterFill ?? 0,
        iconFlutterWeight = iconFlutterWeight ?? 400,
+       iconLinuxTheme = iconLinuxTheme ?? "hicolor",
        primaryColor = primaryColor ?? MyColor(0xFF2196F3),
        backgroundOpacity = backgroundOpacity ?? 1.0,
        shadows = shadows ?? 1.0,
@@ -261,6 +269,7 @@ class ThemeConfig extends ConfigBaseI with ThemeConfigI, ThemeConfigBase {
       iconFlutterTwoTone: fields['iconFlutterTwoTone'],
       iconFlutterFill: fields['iconFlutterFill'],
       iconFlutterWeight: fields['iconFlutterWeight'],
+      iconLinuxTheme: fields['iconLinuxTheme'],
       primaryColor: fields['primaryColor'],
       secondaryColor: fields['secondaryColor'],
       tertiaryColor: fields['tertiaryColor'],
@@ -292,6 +301,7 @@ class ThemeConfig extends ConfigBaseI with ThemeConfigI, ThemeConfigBase {
 	iconFlutterTwoTone = $iconFlutterTwoTone,
 	iconFlutterFill = $iconFlutterFill,
 	iconFlutterWeight = $iconFlutterWeight,
+	iconLinuxTheme = $iconLinuxTheme,
 	primaryColor = $primaryColor,
 	secondaryColor = $secondaryColor,
 	tertiaryColor = $tertiaryColor,
@@ -322,6 +332,7 @@ class ThemeConfig extends ConfigBaseI with ThemeConfigI, ThemeConfigBase {
         iconFlutterTwoTone == other.iconFlutterTwoTone &&
         iconFlutterFill == other.iconFlutterFill &&
         iconFlutterWeight == other.iconFlutterWeight &&
+        iconLinuxTheme == other.iconLinuxTheme &&
         primaryColor == other.primaryColor &&
         secondaryColor == other.secondaryColor &&
         tertiaryColor == other.tertiaryColor &&
@@ -351,6 +362,7 @@ class ThemeConfig extends ConfigBaseI with ThemeConfigI, ThemeConfigBase {
     iconFlutterTwoTone,
     iconFlutterFill,
     iconFlutterWeight,
+    iconLinuxTheme,
     primaryColor,
     secondaryColor,
     tertiaryColor,

@@ -1,5 +1,8 @@
+import "dart:io";
 import "dart:math";
 
+import "package:dartx/dartx_io.dart";
+import "package:path/path.dart" as path;
 import "package:config/config.dart";
 import "package:config_gen/config_gen.dart";
 import "package:dartx/dartx.dart";
@@ -114,6 +117,31 @@ mixin ThemeConfigBase on ThemeConfigI {
       return ValidatorError(MyValError("Icon weight value should be between 100 and 700, but was $value", position));
     }
     return ValidatorSuccess();
+  }
+
+  static const _iconLinuxTheme = StringField(
+    defaultTo: "hicolor",
+    validator: _iconLinuxThemeValidator,
+  );
+  static ValidatorResult<String> _iconLinuxThemeValidator(String value, Position position) {
+    final home = Platform.environment["HOME"]!;
+    final xdgDataDirs = Platform.environment["XDG_DATA_DIRS"] ?? "/usr/local/share/:/usr/share/";
+    final dirs = <String>[
+      path.join(home, ".icons"),
+      ...(xdgDataDirs.split(":").map((e) => path.join(e, "icons"))),
+      "/usr/share/pixmaps",
+    ];
+    for (final dirP in dirs) {
+      final dir = Directory(dirP);
+      if (!dir.existsSync()) continue;
+
+      for (final entity in dir.listSync()) {
+        if (entity.name == value) {
+          return ValidatorSuccess();
+        }
+      }
+    }
+    return ValidatorError(MyValError("Theme not found in any of the visited directories $dirs", position));
   }
 
   //===========================================================================

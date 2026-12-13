@@ -608,10 +608,10 @@
       "dependency": "transitive",
       "description": {
         "path": "packages/fz_bitsdojo_window",
-        "ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
-        "resolved-ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
+        "ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
+        "resolved-ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
         "url": "https://github.com/FromZeroDev/from_zero_ui",
-        "sha256": "sha256-p0Qo5lbiuZV5MuwywIhwncqBcKiQC3CU2DoOPmKniZM="
+        "sha256": "sha256-g4OcEF191KaCKmBqfAYsIl/S601D8dym0ubzIbzn0Dw="
       },
       "source": "git",
       "version": "0.1.0"
@@ -620,10 +620,10 @@
       "dependency": "direct main",
       "description": {
         "path": "packages/fz_icons",
-        "ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
-        "resolved-ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
+        "ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
+        "resolved-ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
         "url": "https://github.com/FromZeroDev/from_zero_ui",
-        "sha256": "sha256-p0Qo5lbiuZV5MuwywIhwncqBcKiQC3CU2DoOPmKniZM="
+        "sha256": "sha256-g4OcEF191KaCKmBqfAYsIl/S601D8dym0ubzIbzn0Dw="
       },
       "source": "git",
       "version": "0.1.0"
@@ -644,10 +644,10 @@
       "dependency": "transitive",
       "description": {
         "path": "packages/fz_opacity_gradient",
-        "ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
-        "resolved-ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
+        "ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
+        "resolved-ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
         "url": "https://github.com/FromZeroDev/from_zero_ui",
-        "sha256": "sha256-p0Qo5lbiuZV5MuwywIhwncqBcKiQC3CU2DoOPmKniZM="
+        "sha256": "sha256-g4OcEF191KaCKmBqfAYsIl/S601D8dym0ubzIbzn0Dw="
       },
       "source": "git",
       "version": "0.1.0"
@@ -656,10 +656,10 @@
       "dependency": "transitive",
       "description": {
         "path": "packages/fz_platform",
-        "ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
-        "resolved-ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
+        "ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
+        "resolved-ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
         "url": "https://github.com/FromZeroDev/from_zero_ui",
-        "sha256": "sha256-p0Qo5lbiuZV5MuwywIhwncqBcKiQC3CU2DoOPmKniZM="
+        "sha256": "sha256-g4OcEF191KaCKmBqfAYsIl/S601D8dym0ubzIbzn0Dw="
       },
       "source": "git",
       "version": "0.1.0"
@@ -668,10 +668,10 @@
       "dependency": "transitive",
       "description": {
         "path": "packages/fz_scrollbar",
-        "ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
-        "resolved-ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
+        "ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
+        "resolved-ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
         "url": "https://github.com/FromZeroDev/from_zero_ui",
-        "sha256": "sha256-p0Qo5lbiuZV5MuwywIhwncqBcKiQC3CU2DoOPmKniZM="
+        "sha256": "sha256-g4OcEF191KaCKmBqfAYsIl/S601D8dym0ubzIbzn0Dw="
       },
       "source": "git",
       "version": "0.1.0"
@@ -704,10 +704,10 @@
       "dependency": "transitive",
       "description": {
         "path": "packages/fz_tooltip",
-        "ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
-        "resolved-ref": "c54a1f8a6b8c76874e7aa5be0e9e761d3ba266ed",
+        "ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
+        "resolved-ref": "619eff6ac20ebd242fad2028bd1897c4f7369c52",
         "url": "https://github.com/FromZeroDev/from_zero_ui",
-        "sha256": "sha256-p0Qo5lbiuZV5MuwywIhwncqBcKiQC3CU2DoOPmKniZM="
+        "sha256": "sha256-g4OcEF191KaCKmBqfAYsIl/S601D8dym0ubzIbzn0Dw="
       },
       "source": "git",
       "version": "0.1.0"
@@ -1774,10 +1774,10 @@
       "dependency": "transitive",
       "description": {
         "path": ".",
-        "ref": "6ca00951df60e20aa21f2f5926bc566c44180843",
-        "resolved-ref": "6ca00951df60e20aa21f2f5926bc566c44180843",
+        "ref": "be9a19283ba5840860650ef0ca9d321fad51b35d",
+        "resolved-ref": "be9a19283ba5840860650ef0ca9d321fad51b35d",
         "url": "https://github.com/ross96D/xdg_icon",
-        "sha256": "sha256-vbcNsrEveep82AAXWo4W8f6poGOCgtQg8EBn9C491IE="
+        "sha256": "sha256-mfSgL0X8cAmhioyFzTU7JwTQOmyqVCG4XWUh+KvZL2o="
       },
       "source": "git",
       "version": "0.1.2"

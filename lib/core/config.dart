@@ -148,7 +148,7 @@ mixin MainConfigBase on MainConfigI {
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() => {
     // TODO: 1 validate that each of these is only added once (see #133)
     "Wings": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),
-    "Defaults": (schema: FeathersContainer.schema, from: FeathersContainer.fromBlock),
+    "Defaults": (schema: FeathersContainerBase.defaultsSchema, from: FeathersContainer.fromBlock),
     "Monitor": (schema: MonitorConfig.schema, from: MonitorConfig.fromBlock),
     "Layer": (schema: LayerConfig.schema, from: LayerConfig.fromBlock),
     ...serviceRegistry.getSchemaTables(),
@@ -399,10 +399,40 @@ mixin FeathersContainerBase on FeathersContainerI {
   static Map<String, ({BlockSchema schema, dynamic Function(BlockData) from})> _getDynamicSchemaTables() =>
       featherRegistry.getDynamicFeathersSchemas();
 
+  /// Schema for the `Defaults` block.
+  ///
+  /// Defaults are partial overlays, so a feather block there only overrides
+  /// the fields it sets. Unlike [FeathersContainer.schema], required fields
+  /// such as `Image.path` do not have to be repeated.
+  static BlockSchema get defaultsSchema => LazySchema(
+    blocksGetter: () => featherRegistry.getDynamicFeathersSchemas().map(
+      (name, registration) => MapEntry(name, _OptionalFieldsSchema(registration.schema)),
+    ),
+    canBeMissingSchemasGetter: () => featherRegistry.getDynamicFeathersSchemas().keys.toSet(),
+  );
+
   List<(String, Object)> get rawFeathers => dynamicSchemas;
 
   List<T> getFeatherInstances<T extends Feather>(String? uniqueIdPrefix) {
     return getFeatherInstancesStatic<T>(rawFeathers, uniqueIdPrefix);
+  }
+}
+
+/// Applies [inner] normally, but drops missing-required-field errors.
+///
+/// Used for blocks inside `Defaults`, where a missing field means "do not
+/// override" instead of "invalid config". Every other validation, including
+/// the values of the fields that are present, still runs.
+class _OptionalFieldsSchema extends BlockSchema {
+  const _OptionalFieldsSchema(this.inner);
+
+  final BlockSchema inner;
+
+  @override
+  void apply(String key, BlockData response, BlockValue values, List<EvaluationError> errors) {
+    final innerErrors = <EvaluationError>[];
+    inner.apply(key, response, values, innerErrors);
+    errors.addAll(innerErrors.where((error) => error is! RequiredKeyIsMissing));
   }
 }
 

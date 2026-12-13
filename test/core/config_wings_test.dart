@@ -1,4 +1,5 @@
 import "package:filo_windowing/filo_windowing.dart";
+import "package:flutter/painting.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:tronco/tronco.dart";
 import "package:waywing/core/config.dart";
@@ -260,5 +261,54 @@ void main() {
     expect(image.config.unfocusedOpacity, 0.4);
     expect(image.config.unfocusedDim, 0.6);
     expect(image.config.unfocusedBlur, 24);
+  });
+
+  test("Defaults accept partial Image options without a path", () async {
+    final config = await reloadConfig("""
+      Defaults {
+        Image { fit = "contain" }
+      }
+    """);
+
+    expect(config.featherDefaults, isNotNull);
+  });
+
+  test("Defaults apply to Image and explicit options win", () async {
+    final config = await reloadConfig("""
+      Defaults {
+        Image {
+          fit = "contain"
+          opacity = 0.25
+        }
+      }
+      Monitor {
+        id = "IMAGE-PARTIAL-DEFAULTS"
+        Wings {
+          Image {
+            path = "/tmp/wallpaper.png"
+            opacity = 0.8
+          }
+        }
+      }
+    """);
+
+    final image = config.allWings.single as ImageWing;
+    expect(image.config.path, "/tmp/wallpaper.png");
+    expect(image.config.fit, BoxFit.contain);
+    expect(image.config.opacity, 0.8);
+  });
+
+  test("Image path is still required in Wings", () async {
+    await expectLater(
+      reloadConfig("Wings { Image }"),
+      throwsA(isA<UnimplementedError>()),
+    );
+  });
+
+  test("Defaults still reject invalid values", () async {
+    await expectLater(
+      reloadConfig("Defaults { Image { opacity = 2 } }"),
+      throwsA(isA<UnimplementedError>()),
+    );
   });
 }

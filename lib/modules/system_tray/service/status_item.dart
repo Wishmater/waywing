@@ -82,7 +82,7 @@ class OrgKdeStatusNotifierItemToolTip {
   factory OrgKdeStatusNotifierItemToolTip.fromDBusData(List<DBusValue> values) {
     return OrgKdeStatusNotifierItemToolTip(
       iconName: values[0].asString(),
-      iconData: PixmapIcons.fromDBusData(values[1].asArray().map((e) => e.asArray()).toList()),
+      iconData: PixmapIcons.fromDBusData(values[1].asArray().map((e) => e.asStruct()).toList()),
       title: values[2].asString(),
       description: values[3].asString(),
     );
@@ -100,9 +100,18 @@ class OrgKdeStatusNotifierItemToolTip {
 /// to make easy the communication over the network between little and big endian machines.
 /// {@endtemplate}
 
+/// Reactive view of a `org.kde.StatusNotifierItem`.
+///
+/// Only [id] is required. Every other value read during [initFields] has a
+/// fallback, so a slow application or an unimplemented property doesn't cost the
+/// whole tray item. Values backed by a [DBusValueSignalNotifier] are optional by
+/// nature: they start empty and update on their own.
 class OrgKdeStatusNotifierItemValues {
   /// It's a name that should be unique for this application and consistent between sessions,
   /// such as the application name itself.
+  ///
+  /// Required: it is the item's identity in the feather registry, so an item that
+  /// can't be read here is dropped instead of being added with an empty id.
   late final String id;
 
   /// It's a name that describes the application, it can be more descriptive than Id.
@@ -142,11 +151,15 @@ class OrgKdeStatusNotifierItemValues {
   ///
   /// Hardware: The item describes the state and control of a particular hardware, such as an
   /// indicator of the battery charge or sound card volume control.
+  ///
+  /// Optional: falls back to [ApplicationStatus], it is only a display hint.
   late final String category;
 
   /// It's the windowing-system dependent identifier for a window,
   /// the application can chose one of its windows to be available through
   /// this property or just set 0 if it's not interested.
+  ///
+  /// Optional: falls back to 0, nothing reads it yet.
   late final int windowsId;
 
   /// The StatusNotifierItem can carry an icon that can be used by the visualization to
@@ -189,14 +202,23 @@ class OrgKdeStatusNotifierItemValues {
   /// Data structure that describes extra information associated to this item,
   /// that can be visualized for instance by a tooltip (or by any other mean the
   /// visualization consider appropriate
+  ///
+  /// Optional: a malformed tooltip is logged and ignored, it never affects the item.
   late final DBusValueSignalNotifier<OrgKdeStatusNotifierItemToolTip> tooltip;
+
+  /// Last successfully parsed tooltip, kept so a malformed update doesn't clear it
+  OrgKdeStatusNotifierItemToolTip _lastTooltip = const OrgKdeStatusNotifierItemToolTip.empty();
 
   /// The item only support the context menu, the visualization should prefer
   /// showing the menu or sending ContextMenu() instead of Activate
   /// (Active is a method on NotifierStatusItem)
+  ///
+  /// Optional: falls back to false, it only changes how clicks are handled.
   late final bool itemIsMenu;
 
   /// DBus path to an object which should implement the com.canonical.dbusmenu interface
+  ///
+  /// Optional: falls back to an empty path, which leaves the item without a popover.
   late final DBusObjectPath menu;
 
   DBusMenuValues? dbusmenu;
@@ -205,6 +227,8 @@ class OrgKdeStatusNotifierItemValues {
 
   Future<void>? _initialized;
   bool? _initializationFailed;
+  /// Whether a required value ([id]) couldn't be read, so the item is unusable
+  /// and the host should drop it instead of adding it to the tray
   bool get failed => _initializationFailed ?? false;
 
   final Logger _logger;
@@ -287,7 +311,13 @@ class OrgKdeStatusNotifierItemValues {
       OrgKdeStatusNotifierItemToolTip.empty(),
       () async {
         final data = await statusNotifierItem.getToolTip();
-        return OrgKdeStatusNotifierItemToolTip.fromDBusData(data);
+        try {
+          _lastTooltip = OrgKdeStatusNotifierItemToolTip.fromDBusData(data);
+        } catch (e, st) {
+          // Tooltips are optional: a malformed one must not drop the item nor cancel the subscription
+          _logger.error("[Tooltip] failed to parse tooltip", error: e, stackTrace: st);
+        }
+        return _lastTooltip;
       },
       statusNotifierItem.newToolTip,
       _logger,
@@ -298,33 +328,62 @@ class OrgKdeStatusNotifierItemValues {
     initFields();
   }
 
-  Future<void> initFields() async {
-    if (_initialized != null) {
-      return _initialized;
+  /// Every read gets this long to answer before falling back to a default
+  static const _initTimeout = Duration(seconds: 2);
+
+  Future<void> initFields() {
+    return _initialized ??= _initFields();
+  }
+
+  /// Reads every value in parallel, each one with its own timeout.
+  ///
+  /// Only [id] is required: if it can't be read the item is marked [failed] and
+  /// the host drops it. Everything else gets the fallback documented on its field.
+  Future<void> _initFields() async {
+    final idOk = _initId();
+    await Future.wait([
+      _initOptional("Category", statusNotifierItem.getCategory, "ApplicationStatus", (v) => category = v),
+      _initOptional("WindowId", statusNotifierItem.getWindowId, 0, (v) => windowsId = v),
+      _initOptional("ItemIsMenu", statusNotifierItem.getItemIsMenu, false, (v) => itemIsMenu = v),
+      _initMenu(),
+    ]);
+    _initializationFailed = !(await idOk);
+  }
+
+  Future<bool> _initId() async {
+    try {
+      id = await statusNotifierItem.getId().timeout(_initTimeout);
+      return true;
+    } catch (e, st) {
+      _logger.error("Failed to read Id, dropping item", error: e, stackTrace: st);
+      return false;
     }
-    final futures = [
-      statusNotifierItem.getId().then((v) => id = v).onError((_, _) => id = ""),
-      statusNotifierItem.getCategory().then((v) => category = v).onError((_, _) => category = "ApplicationStatus"),
-      statusNotifierItem.getWindowId().then((v) => windowsId = v).onError((_, _) => windowsId = 0),
-      statusNotifierItem.getItemIsMenu().then((v) => itemIsMenu = v).onError((_, _) => itemIsMenu = false),
-      statusNotifierItem.getMenu().then((v) => menu = v).onError((_, _) => menu = DBusObjectPath.unchecked("")).then((
-        v,
-      ) {
-        final obj = ComCanonicalDbusmenu(statusNotifierItem.client, statusNotifierItem.name, path: v);
-        dbusmenu = DBusMenuValues(obj, _logger);
-      }),
-    ];
-    _initialized = futures.wait
-        .timeout(Duration(milliseconds: 200))
-        .then((v) {
-          _initializationFailed = false;
-          return v;
-        })
-        .onError((e, st) {
-          _logger.error("initialization failed", error: e, stackTrace: st);
-          _initializationFailed = true;
-          return [];
-        });
+  }
+
+  Future<void> _initOptional<T>(String name, Future<T> Function() fetch, T fallback, void Function(T) assign) async {
+    try {
+      assign(await fetch().timeout(_initTimeout));
+    } catch (e, st) {
+      _logger.warning("Failed to read $name, using fallback", error: e, stackTrace: st);
+      assign(fallback);
+    }
+  }
+
+  Future<void> _initMenu() async {
+    DBusObjectPath? path;
+    try {
+      path = await statusNotifierItem.getMenu().timeout(_initTimeout);
+      if (path.value.isNotEmpty) {
+        dbusmenu = DBusMenuValues(
+          ComCanonicalDbusmenu(statusNotifierItem.client, statusNotifierItem.name, path: path),
+          _logger,
+        );
+      }
+    } catch (e, st) {
+      _logger.warning("Failed to read Menu, item will have no popover", error: e, stackTrace: st);
+      path = null;
+    }
+    menu = path ?? DBusObjectPath.unchecked("");
   }
 
   void dispose() {

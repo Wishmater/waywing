@@ -92,6 +92,7 @@ class OrgKdeStatusNotifierHostImpl extends DBusObject {
     }
     if (itemValues.failed) {
       logger.warning("initFields failed");
+      itemValues.dispose();
       return;
     }
     items.value.add(itemValues);

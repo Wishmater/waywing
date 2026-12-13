@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Keeps the fixed-output hash in nix/wayland-deps.nix in sync with the Zig
+# dependencies pinned in wayland/build.zig.zon.
+
+NIX_FILE="nix/wayland-deps.nix"
+TARGET=".#wayland-deps"
+
+cd "$(git rev-parse --show-toplevel)"
+
+command -v nix >/dev/null 2>&1 || {
+  echo "Error: nix is required but not installed."
+  exit 1
+}
+
+# A stale hash makes nix report the real one in its hash mismatch error, so a
+# single build both checks the file and reveals the value to write.
+if build_output=$(nix build "$TARGET" --no-link 2>&1); then
+  echo "wayland deps hash is already up to date"
+  exit 0
+fi
+
+hash=$(awk '/got: *sha256-/ { print $NF; exit }' <<<"$build_output")
+
+if [ -z "$hash" ]; then
+  echo "Error: nix build failed without reporting a hash:" >&2
+  printf '%s\n' "$build_output" >&2
+  exit 1
+fi
+
+echo "Updating $NIX_FILE to $hash"
+original=$(cat "$NIX_FILE")
+
+# Undo the edit unless the new hash is verified to build.
+trap 'printf "%s\n" "$original" >"$NIX_FILE"' EXIT
+
+sed -i 's|^\( *hash = "\).*";$|\1'"$hash"'";|' "$NIX_FILE"
+
+if ! grep -qF "hash = \"$hash\";" "$NIX_FILE"; then
+  echo "Error: could not find the hash line to update in $NIX_FILE" >&2
+  exit 1
+fi
+
+if ! nix build "$TARGET" --no-link; then
+  echo "Error: verification build failed, $NIX_FILE left unchanged" >&2
+  exit 1
+fi
+
+trap - EXIT
+echo "Updated $NIX_FILE"

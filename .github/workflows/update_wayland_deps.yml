@@ -1,0 +1,51 @@
+name: Update wayland deps hash
+
+on:
+  push:
+    branches:
+      - '**' # Matches all branches, but not other things like tags and PRs
+    paths:
+      - 'wayland/build.zig.zon' # the pinned zig deps
+      - 'flake.lock' # changes the zig used to fetch them
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-hash:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Install Nix
+      uses: cachix/install-nix-action@v24
+
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0 # Fetch all history for proper commits
+        token: ${{ secrets.GITHUB_TOKEN }}
+        ref: ${{ github.ref_name }} # Use the same branch that triggered the workflow
+
+    - name: Update wayland deps hash
+      run: nix/update_wayland_deps
+
+    - name: Check for changes
+      id: check-changes
+      run: |
+        if git diff --quiet; then
+          echo "No changes detected"
+          echo "changes=false" >> $GITHUB_OUTPUT
+        else
+          echo "Changes detected: commit and push will now run"
+          echo "changes=true" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Commit and push changes
+      if: steps.check-changes.outputs.changes == 'true'
+      run: |
+        git config --local user.email "github-actions[bot]@users.noreply.github.com"
+        git config --local user.name "github-actions[bot]"
+        git add nix/wayland-deps.nix
+        git commit -m "chore: update wayland deps hash (auto-run in github action)"
+        git push

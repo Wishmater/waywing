@@ -5,6 +5,7 @@ import "package:dartx/dartx_io.dart";
 import "package:filo_windowing/filo_windowing.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/material.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:hive_ce/hive.dart";
 import "package:path/path.dart" as path;
 import "package:waywing/core/config.dart";
@@ -19,7 +20,6 @@ import "package:waywing/widgets/config_changes_watcher.dart";
 import "package:waywing/widgets/input_region.dart";
 import "package:waywing/widgets/keyboard_focus.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover_provider.dart";
-import "package:xdg_icons/xdg_icons.dart";
 
 late final FiloWindowingOwner owner;
 

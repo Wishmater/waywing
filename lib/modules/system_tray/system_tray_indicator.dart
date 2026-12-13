@@ -8,7 +8,6 @@ import "package:waywing/modules/system_tray/system_tray_feather.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 import "package:waywing/widgets/pixmap_icon_image_data.dart";
 import "package:waywing/widgets/winged_widgets/winged_popover.dart";
-import "package:xdg_icons/xdg_icons.dart";
 
 class SystemTrayIndicator extends StatelessWidget {
   final SystemTrayService service;

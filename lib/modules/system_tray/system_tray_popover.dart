@@ -8,11 +8,11 @@ import "package:waywing/modules/system_tray/service/status_item.dart";
 import "package:waywing/modules/system_tray/service/system_tray_service.dart";
 import "package:waywing/widgets/disposable_builder.dart";
 import "package:waywing/widgets/motion_layout/motion_column.dart";
+import "package:fz_icons/fz_icons.dart";
 import "package:fz_motion_widgets/fz_motion_widgets.dart";
 import "package:fz_shapes/fz_shapes.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
 import "package:waywing/widgets/winged_widgets/winged_context_menu.dart";
-import "package:xdg_icons/xdg_icons.dart";
 
 class SystemTrayPopover extends StatelessWidget {
   final SystemTrayService service;

@@ -19,7 +19,6 @@ import "package:waywing/widgets/opacity_gradient.dart";
 import "package:waywing/util/logger.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
-import "package:xdg_icons/xdg_icons.dart";
 import "package:flutter_html/flutter_html.dart";
 
 final _logger = mainLogger.clone(properties: [const LogType("Notifications")]);

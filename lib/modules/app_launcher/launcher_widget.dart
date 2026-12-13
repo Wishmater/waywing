@@ -7,7 +7,6 @@ import "package:waywing/modules/app_launcher/service/application.dart";
 import "package:waywing/modules/app_launcher/launcher_config.dart";
 import "package:waywing/util/logger.dart";
 import "package:waywing/widgets/searchopts/searchopts.dart";
-import "package:xdg_icons/xdg_icons.dart";
 
 final _logger = mainLogger.clone(properties: [const LogType("AppLauncher")]);
 
@@ -147,6 +146,12 @@ class _RenderIcon extends StatelessWidget {
         name: icon,
         size: size.round(),
         iconNotFoundBuilder: () => SizedBox.shrink(),
+        errorBuilder: (context, error, stackTrace) {
+          if (_warnedIcons.add(icon)) {
+            _logger.warning("could not load icon $icon", error: error, stackTrace: stackTrace);
+          }
+          return SizedBox.shrink();
+        },
       );
     }
     // the icon always gets a fixed size so a failing icon can't take over the

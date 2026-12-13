@@ -73,7 +73,29 @@ void main() {
       }
     """);
 
-    expect(config.allWings.map((e) => e.uniqueId), ["Bar[0]", "monitor.DP-1.Bar[0]"]);
+    expect(config.allWings.map((e) => e.uniqueId), ["Bar[0]", "monitor@DP-1.Bar[0]"]);
+  });
+
+  test("wing ids spell out monitor and layer", () async {
+    final config = await reloadConfig("""
+      defaultMonitor = "DP-1"
+      Layer {
+        layer = "overlay"
+        Wings { Notifications }
+      }
+      Monitor {
+        id = "DP-2"
+        Layer {
+          layer = "overlay"
+          Wings { Notifications }
+        }
+      }
+    """);
+
+    expect(config.allWings.map((e) => e.uniqueId), [
+      "layer@overlay.Notifications[0]",
+      "monitor@DP-2.layer@overlay.Notifications[0]",
+    ]);
   });
 
   test("monitors and nested layers are normalized", () async {

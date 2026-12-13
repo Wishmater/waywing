@@ -2,6 +2,21 @@
 
 ## [0.0.22] - Unreleased
 
+### Changed
+
+- Control server action paths now spell out the monitor and layer, e.g.
+  `monitor@DP-3.layer@overlay.AppLauncher/toggle` instead of
+  `monitor.DP-3.layeroverlay.AppLauncher/toggle`. Update keybinds and scripts
+  that use the old full paths.
+- Action paths can be shortened to a unique suffix, so
+  `waywingctl AppLauncher/toggle` works when only one registered action ends
+  that way. Ambiguous suffixes return `400` with the matching paths.
+
+### Fixed
+
+- Unknown control server actions now return a body with matching action paths
+  and a hint to run `waywingctl list`, instead of a bare `404`.
+
 ## [0.0.21] - 2026-12-13
 
 ### Multi-monitor and layered windows

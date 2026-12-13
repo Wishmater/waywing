@@ -180,4 +180,80 @@ void main() {
       expect(request.headers.containsKey("Content-Length"), isFalse); // Exact match
     });
   });
+
+  group("router", () {
+    WaywingRouter routerWithAppLauncher() {
+      return WaywingRouter()
+        ..register(
+          "monitor@DP-1.layer@overlay.AppLauncher/toggle",
+          WaywingAction("toggle the modal", (request, _) {
+            return WaywingResponse.ok(request.path.queryParameters["feather"] ?? "toggled");
+          }),
+        );
+    }
+
+    Future<({int code, String body})> send(WaywingRouter router, String path) async {
+      final response = await router.enroute(
+        WaywingRequest(path: Uri.parse(path), headers: {}, body: const Stream<Uint8List>.empty()),
+        Future.value(),
+      );
+      final text = utf8.decode(response);
+      final separator = text.indexOf("\n");
+      return (code: int.parse(text.substring(0, separator)), body: text.substring(separator + 1));
+    }
+
+    test("exact action path dispatches", () async {
+      final response = await send(routerWithAppLauncher(), "monitor@DP-1.layer@overlay.AppLauncher/toggle");
+
+      expect(response.code, 200);
+      expect(response.body, "toggled");
+    });
+
+    test("unique path suffix resolves and keeps query params", () async {
+      final router = WaywingRouter()
+        ..register(
+          "monitor@DP-1.Bar/togglePopover",
+          WaywingAction("toggle popover", (request, _) {
+            return WaywingResponse.ok(request.path.queryParameters["feather"]!);
+          }),
+        );
+
+      final response = await send(router, "Bar/togglePopover?feather=AppLauncher");
+
+      expect(response.code, 200);
+      expect(response.body, "AppLauncher");
+    });
+
+    test("ambiguous path suffix lists candidates", () async {
+      final router = routerWithAppLauncher()
+        ..register(
+          "monitor@DP-2.layer@overlay.AppLauncher/toggle",
+          WaywingAction("toggle the modal", (_, _) => WaywingResponse.ok()),
+        );
+
+      final response = await send(router, "AppLauncher/toggle");
+
+      expect(response.code, 400);
+      expect(response.body, contains("Ambiguous"));
+      expect(response.body, contains("monitor@DP-1.layer@overlay.AppLauncher/toggle"));
+      expect(response.body, contains("monitor@DP-2.layer@overlay.AppLauncher/toggle"));
+    });
+
+    test("unknown action suggests close matches", () async {
+      final response = await send(routerWithAppLauncher(), "AppLauncher/togle");
+
+      expect(response.code, 404);
+      expect(response.body, contains("Did you mean"));
+      expect(response.body, contains("monitor@DP-1.layer@overlay.AppLauncher/toggle"));
+      expect(response.body, contains("waywingctl list"));
+    });
+
+    test("unknown action without matches omits suggestions", () async {
+      final response = await send(routerWithAppLauncher(), "Nope");
+
+      expect(response.code, 404);
+      expect(response.body, contains('Unknown action "Nope".'));
+      expect(response.body, isNot(contains("Did you mean")));
+    });
+  });
 }

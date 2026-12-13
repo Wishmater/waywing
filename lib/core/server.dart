@@ -124,19 +124,63 @@ class WaywingRouter {
   }
 
   Future<List<int>> enroute(WaywingRequest request, Future socketClose) async {
-    final url = request.path;
-    final result = await _routes[url.path]?.route(request, socketClose);
-    if (result != null) {
-      final response = <int>[];
-      response.addAll("${result.code}\n".codeUnits);
-      response.addAll(result.body.codeUnits);
-      return response;
-    } else {
-      return _notFound;
+    final path = request.path.path;
+    final exact = _routes[path];
+    if (exact != null) {
+      return _encode(await exact.route(request, socketClose));
     }
+
+    final matches = _routes.keys.where((route) => _isSuffixOf(route, path)).toList();
+    if (matches.length == 1) {
+      return _encode(await _routes[matches.single]!.route(request, socketClose));
+    }
+    if (matches.length > 1) {
+      final candidates = matches.map((route) => "  $route").join("\n");
+      return _encode(WaywingResponse(400, 'Ambiguous action "$path", use the full path. Candidates:\n$candidates'));
+    }
+    return _encode(WaywingResponse(404, _unknownActionMessage(path)));
   }
 
-  static final Uint8List _notFound = Uint8List.fromList("404".codeUnits);
+  /// Whether [path] is a suffix of [route] on a segment boundary, so
+  /// `AppLauncher/toggle` matches `monitor@DP-3.layer@overlay.AppLauncher/toggle`.
+  static bool _isSuffixOf(String route, String path) {
+    if (path.isEmpty || path == route || !route.endsWith(path)) return false;
+    final boundary = route[route.length - path.length - 1];
+    return boundary == "." || boundary == "/";
+  }
+
+  String _unknownActionMessage(String path) {
+    final buffer = StringBuffer('Unknown action "$path".');
+    final suggestions = _suggestionsFor(path);
+    if (suggestions.isNotEmpty) {
+      buffer.write("\nDid you mean:");
+      for (final suggestion in suggestions) {
+        buffer.write("\n  $suggestion");
+      }
+    }
+    buffer.write('\nRun "waywingctl list" to see every registered action.');
+    return buffer.toString();
+  }
+
+  Iterable<String> _suggestionsFor(String path) {
+    final segments = path.split("/");
+    final requestedAction = segments.last;
+    final requestedName = segments.length > 1 ? segments[segments.length - 2] : null;
+    return _routes.keys.where((route) {
+      final routeSegments = route.split("/");
+      if (routeSegments.last == requestedAction) return true;
+      if (requestedName == null || routeSegments.length < 2) return false;
+      final routeName = routeSegments[routeSegments.length - 2];
+      return routeName == requestedName || routeName.endsWith(".$requestedName");
+    }).take(10);
+  }
+
+  static List<int> _encode(WaywingResponse result) {
+    final response = <int>[];
+    response.addAll("${result.code}\n".codeUnits);
+    response.addAll(result.body.codeUnits);
+    return response;
+  }
 }
 
 class WaywingResponse {

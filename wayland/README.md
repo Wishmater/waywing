@@ -237,6 +237,22 @@ Release builds need a release Flutter engine at
 Native asset libraries are copied into the staged bundle's `lib/` alongside
 the engine.
 
+### AppImage
+
+`wayland/create-appimage.sh` packages the bundle into an AppImage:
+
+```sh
+wayland/create-appimage.sh                  # release bundle, host architecture
+wayland/create-appimage.sh --debug          # debug bundle
+wayland/create-appimage.sh --arch arm64     # package an arm64 bundle
+```
+
+It stages the bundle in `AppDir/`, renames the host to `AppRun` (the host finds
+`lib/` and `data/` next to itself), copies `wayland/waywing.desktop` and the
+svg named by its `Icon=` entry, and writes `waywing-<arch>.AppImage` in the
+repository root. Remaining arguments are forwarded to `appimagetool`, which is
+downloaded into `.local/` when it is not on `PATH`.
+
 ## Files
 
 - `build.zig`, `build.zig.zon` — the host executable and its filo dependency.
@@ -248,6 +264,7 @@ the engine.
   helpers.
 - `custom-device.json` — the device entry template; `register-device` fills in
   the host architecture.
+- `create-appimage.sh` — packages a staged bundle as an AppImage.
 - `engine/` — debug/release engines and `common/icudtl.dat`; gitignored.
 - `build/wayland/<arch>/debug/` — generated debug bundle; gitignored.
 - `build/wayland/<arch>/release/` — generated release AOT and staged bundle,

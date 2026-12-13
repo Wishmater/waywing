@@ -109,25 +109,30 @@ class SystemTrayItemIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (item.status.value) {
-      // TODO: 1 what icon should passive show or should passive be shown? (see #105)
-      "Passive" => SystemTrayIcon(
-        iconName: item.iconName,
-        iconPixmap: item.iconPixmap,
-      ),
-      "Active" => SystemTrayIcon(
-        iconName: item.iconName,
-        iconPixmap: item.iconPixmap,
-      ),
-      "NeedsAttention" => SystemTrayIcon(
-        iconName: item.attentionIconName,
-        iconPixmap: item.attentionIconPixmap,
-      ),
-      _ => SystemTrayIcon(
-        iconName: item.iconName,
-        iconPixmap: item.iconPixmap,
-      ),
-    };
+    return ValueListenableBuilder(
+      valueListenable: item.status,
+      builder: (context, status, _) {
+        return switch (status) {
+          // TODO: 1 what icon should passive show or should passive be shown? (see #105)
+          "Passive" => SystemTrayIcon(
+            iconName: item.iconName,
+            iconPixmap: item.iconPixmap,
+          ),
+          "Active" => SystemTrayIcon(
+            iconName: item.iconName,
+            iconPixmap: item.iconPixmap,
+          ),
+          "NeedsAttention" => SystemTrayIcon(
+            iconName: item.attentionIconName,
+            iconPixmap: item.attentionIconPixmap,
+          ),
+          _ => SystemTrayIcon(
+            iconName: item.iconName,
+            iconPixmap: item.iconPixmap,
+          ),
+        };
+      },
+    );
   }
 }
 

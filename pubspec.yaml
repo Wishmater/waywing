@@ -78,7 +78,7 @@ dependencies:
   fz_icons:
     git:
       url: https://github.com/FromZeroDev/from_zero_ui
-      ref: 619eff6ac20ebd242fad2028bd1897c4f7369c52
+      ref: 862ad7d07201d63ec6e226ac6660793ffd94a277
       path: packages/fz_icons
   flutter_mdi_icons: ^0.1.5 # Material Community Icons
   lucide_icons_flutter: ^3.1.0 # Lucide Icons, for some spice (mostly unused)

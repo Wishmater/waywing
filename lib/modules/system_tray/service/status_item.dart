@@ -223,6 +223,10 @@ class OrgKdeStatusNotifierItemValues {
 
   DBusMenuValues? dbusmenu;
 
+  /// Generic property changes, subscribed because some apps announce updates
+  /// only through `PropertiesChanged` instead of the `New*` signals.
+  StreamSubscription<DBusPropertiesChangedSignal>? _propertiesSubscription;
+
   final OrgKdeStatusNotifierItem statusNotifierItem;
 
   Future<void>? _initialized;
@@ -325,6 +329,7 @@ class OrgKdeStatusNotifierItemValues {
     );
 
     status = DBusValueSignalNotifier("", statusNotifierItem.getStatus, statusNotifierItem.newStatus, _logger, "Status");
+    _listenToProperties();
     initFields();
   }
 
@@ -386,7 +391,39 @@ class OrgKdeStatusNotifierItemValues {
     menu = path ?? DBusObjectPath.unchecked("");
   }
 
+  /// Some apps announce changes only through `org.freedesktop.DBus.Properties.PropertiesChanged`
+  /// instead of (or in addition to) the `New*` signals, so refresh whatever they list.
+  void _listenToProperties() {
+    final refreshers = <String, void Function()>{
+      "Title": title.refresh,
+      "Status": status.refresh,
+      "IconName": iconName.refresh,
+      "IconPixmap": iconPixmap.refresh,
+      "AttentionIconName": attentionIconName.refresh,
+      "AttentionIconPixmap": attentionIconPixmap.refresh,
+      "AttentionMovieName": attentionMovieName.refresh,
+      "OverlayIconName": overlayIconName.refresh,
+      "OverlayIconPixmap": overlayIconPixmap.refresh,
+      "ToolTip": tooltip.refresh,
+    };
+    _propertiesSubscription = statusNotifierItem.propertiesChanged.listen(
+      (signal) {
+        if (signal.propertiesInterface != "org.kde.StatusNotifierItem") {
+          return;
+        }
+        final changed = {...signal.changedProperties.keys, ...signal.invalidatedProperties};
+        for (final property in changed) {
+          refreshers[property]?.call();
+        }
+      },
+      onError: (e, st) {
+        _logger.debug("Failed to process PropertiesChanged", error: e, stackTrace: st);
+      },
+    );
+  }
+
   void dispose() {
+    _propertiesSubscription?.cancel();
     title.dispose();
     iconName.dispose();
     iconPixmap.dispose();
@@ -416,60 +453,77 @@ class DBusValueSignalNotifier<T> extends ChangeNotifier implements ValueListenab
 
   final FutureOr<T> Function() callback;
 
+  final Logger _logger;
+  final String _debugLabel;
+
   late final StreamSubscription<DBusSignal> subscription;
+
+  bool _disposed = false;
 
   DBusValueSignalNotifier(
     this._value,
     this.callback,
     Stream<DBusSignal> signalStream,
-    Logger logger, [
-    String debugLabel = "",
+    this._logger, [
+    this._debugLabel = "",
   ]) {
-    subscription = signalStream.listen((_) async {
-      try {
-        final newValue = await callback();
-        _value = newValue;
-        logger.trace("[$debugLabel] recieve new value $_value");
-        notifyListeners();
-      } on DBusUnknownPropertyException catch (e) {
-        logger.debug("[$debugLabel] Error calling method: ", error: e);
-      } on DBusInvalidArgsException catch (e) {
-        logger.debug("[$debugLabel] Error calling method: ", error: e);
-      } on DBusFailedException catch (e) {
-        // Chromium/Electron apps (e.g. Discord) answer Get for properties they don't
-        // implement with org.freedesktop.DBus.Error.Failed "error occurred in Get"
-        // instead of UnknownProperty, like IconName when they only provide IconPixmap.
-        logger.debug("[$debugLabel] Error calling method: ", error: e);
-      } catch (e, st) {
-        logger.error(
-          "[$debugLabel] Error calling method. Canceling subscrption, value will recieve no more updates",
-          error: e,
-          stackTrace: st,
-        );
-        subscription.cancel();
-      }
-    });
+    subscription = signalStream.listen((_) => _refresh());
 
     Future.sync(callback)
         .then((newValue) {
           if (_value != newValue) {
             _value = newValue;
-            logger.trace("[$debugLabel] recieve new value $_value");
+            _logger.trace("[$_debugLabel] recieve new value $_value");
             notifyListeners();
           }
         })
         .onError((e, st) {
           if (e is DBusUnknownPropertyException || e is DBusInvalidArgsException || e is DBusFailedException) {
             // DBusFailedException covers the Chromium/Electron "error occurred in Get" quirk described above.
-            logger.debug("[$debugLabel] Error calling method: ", error: e);
+            _logger.debug("[$_debugLabel] Error calling method: ", error: e);
           } else {
-            logger.error("[$debugLabel] Error calling method: ", error: e, stackTrace: st);
+            _logger.error("[$_debugLabel] Error calling method: ", error: e, stackTrace: st);
           }
         });
   }
 
+  /// Re-reads the property from the remote object, as if its signal had fired.
+  ///
+  /// Used for updates that arrive through other means, like the generic
+  /// `org.freedesktop.DBus.Properties.PropertiesChanged` signal.
+  Future<void> refresh() => _refresh();
+
+  Future<void> _refresh() async {
+    try {
+      final newValue = await callback();
+      _value = newValue;
+      _logger.trace("[$_debugLabel] recieve new value $_value");
+      if (_disposed) {
+        return;
+      }
+      notifyListeners();
+    } on DBusUnknownPropertyException catch (e) {
+      _logger.debug("[$_debugLabel] Error calling method: ", error: e);
+    } on DBusInvalidArgsException catch (e) {
+      _logger.debug("[$_debugLabel] Error calling method: ", error: e);
+    } on DBusFailedException catch (e) {
+      // Chromium/Electron apps (e.g. Discord) answer Get for properties they don't
+      // implement with org.freedesktop.DBus.Error.Failed "error occurred in Get"
+      // instead of UnknownProperty, like IconName when they only provide IconPixmap.
+      _logger.debug("[$_debugLabel] Error calling method: ", error: e);
+    } catch (e, st) {
+      _logger.error(
+        "[$_debugLabel] Error calling method. Canceling subscrption, value will recieve no more updates",
+        error: e,
+        stackTrace: st,
+      );
+      subscription.cancel();
+    }
+  }
+
   @override
   void dispose() {
+    _disposed = true;
     subscription.cancel();
     super.dispose();
   }

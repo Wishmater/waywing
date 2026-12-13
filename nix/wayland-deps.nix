@@ -25,5 +25,5 @@ pkgs.zig.fetchDeps {
   pname = "waywing-wayland-deps";
   version = "0.0.0";
   inherit src;
-  hash = "sha256-PbSKOAmJ0xp3fNWpfxobWpv2YN0TeoDZfu0Ay3ldP4k=";
+  hash = "sha256-1/4e37Ra7LZ2EF98Ze9HUq+Spj5jJRBIKoz0hUjd01U=";
 }

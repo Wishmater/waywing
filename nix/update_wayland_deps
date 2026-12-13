@@ -16,7 +16,11 @@ command -v nix >/dev/null 2>&1 || {
 
 # A stale hash makes nix report the real one in its hash mismatch error, so a
 # single build both checks the file and reveals the value to write.
-if build_output=$(nix build "$TARGET" --no-link 2>&1); then
+#
+# --rebuild is required: a fixed-output derivation is looked up by hash and
+# name, so a present output makes nix skip the build and report success even
+# when the hash no longer matches the current manifest.
+if build_output=$(nix build "$TARGET" --no-link --rebuild 2>&1); then
   echo "wayland deps hash is already up to date"
   exit 0
 fi

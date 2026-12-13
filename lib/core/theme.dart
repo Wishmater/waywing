@@ -5,7 +5,6 @@ import "package:dartx/dartx_io.dart";
 import "package:path/path.dart" as path;
 import "package:config/config.dart";
 import "package:config_gen/config_gen.dart";
-import "package:dartx/dartx.dart";
 import "package:flutter/material.dart";
 import "package:flex_seed_scheme/flex_seed_scheme.dart";
 import "package:fz_icons/fz_icons.dart";

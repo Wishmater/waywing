@@ -1,6 +1,6 @@
 {
   pkgs ? import <nixpkgs> { },
-  version ? "0.0.20",
+  version ? import ./version.nix { inherit (pkgs) lib; },
 }:
 
 pkgs.stdenvNoCC.mkDerivation {

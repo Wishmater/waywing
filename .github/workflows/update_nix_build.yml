@@ -26,9 +26,6 @@ jobs:
         token: ${{ secrets.GITHUB_TOKEN }}
         ref: ${{ github.ref_name }} # Use the same branch that triggered the workflow
 
-    - name: Update build.nix version
-      run: nix/update_version
-    
     - name: Generate pubspec.lock json files used by nix build
       run: nix/create_pubspec_lock_json
     

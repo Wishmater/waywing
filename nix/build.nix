@@ -13,16 +13,17 @@ let
     nucleoRust
     ;
 
+  version = import ./version.nix { inherit (pkgs) lib; };
+
   waywingctl = import ./waywingctl.nix {
     inherit pkgs;
-  version = "0.0.20";
   };
 
   runtimeLibraryPath = pkgs.lib.makeLibraryPath [ pkgs.pulseaudio pkgs.vulkan-loader ];
 in
 flutter.buildFlutterApplication {
   pname = "waywing";
-  version = "0.0.20";
+  inherit version;
 
   src = ./..;
 

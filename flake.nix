@@ -15,7 +15,6 @@
         waylandDeps = import ./nix/wayland-deps.nix { inherit pkgs; };
         waywingctl = import ./nix/waywingctl.nix {
           inherit pkgs;
-          version = "0.0.20";
         };
         dev-shell = import ./nix/dev-shell.nix { inherit pkgs; };
       in {

@@ -47,11 +47,21 @@ class SystemTrayService extends Service {
 
     _watcher = OrgKdeStatusNotifierWatcherImpl(logger, path: OrgKdeStatusNotifierWatcherImpl.objectPath);
     await _client.registerObject(_watcher!);
-    final _ = await _client.requestName(
+    final reply = await _client.requestName(
       OrgKdeStatusNotifierWatcherImpl.interfaceName,
       flags: {DBusRequestNameFlag.doNotQueue},
     );
-    await _watcher!.emitStatusNotifierHostRegistered();
+    final ownsWatcher = reply == DBusRequestNameReply.primaryOwner || reply == DBusRequestNameReply.alreadyOwner;
+    if (!ownsWatcher) {
+      // Some other process provides the watcher: run as a host of that one
+      // instead of pretending to be the watcher ourselves.
+      logger.warning(
+        "${OrgKdeStatusNotifierWatcherImpl.interfaceName} is provided by another process ($reply), running as a host only",
+      );
+      await _client.unregisterObject(_watcher!);
+      _watcher!.dispose();
+      _watcher = null;
+    }
 
     await _client.requestName("shell.waywing.StatusNotifierHost", flags: {DBusRequestNameFlag.doNotQueue});
     try {
@@ -66,6 +76,19 @@ class SystemTrayService extends Service {
     } catch (e, st) {
       logger.fatal("Host initialization failed", error: e, stackTrace: st);
       rethrow;
+    }
+
+    if (ownsWatcher) {
+      // Only now that the host is listening: clients woken by this signal
+      // register into a host that can actually receive them.
+      await _watcher!.emitStatusNotifierHostRegistered();
+    } else {
+      // Let the foreign watcher tell clients that a host exists.
+      try {
+        await _host.registerAsHost("shell.waywing.StatusNotifierHost");
+      } catch (e, st) {
+        logger.warning("failed to register as a status notifier host", error: e, stackTrace: st);
+      }
     }
 
     values = StatusNotifierItemsValues(_host);

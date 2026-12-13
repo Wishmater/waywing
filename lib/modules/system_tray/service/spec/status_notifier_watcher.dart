@@ -63,8 +63,6 @@ class OrgKdeStatusNotifierWatcherImpl extends DBusObject {
 
     if (!itemRegister.contains(val)) {
       itemRegister.add(val);
-      emitStatusNotifierItemRegistered(val);
-
       _registrationWatcher.registerWatch(busname, (_, newName) {
         if (newName == null) {
           itemRegister.remove(val);
@@ -72,6 +70,10 @@ class OrgKdeStatusNotifierWatcherImpl extends DBusObject {
         }
       }, "Status Notifier Item");
     }
+    // Also emit for an item we already know: the host may have dropped it while
+    // reading its properties, and a repeated registration is its only chance to
+    // be retried without restarting the host.
+    emitStatusNotifierItemRegistered(val);
     return DBusMethodSuccessResponse([]);
   }
 

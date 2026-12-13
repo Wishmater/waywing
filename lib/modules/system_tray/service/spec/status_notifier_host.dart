@@ -18,9 +18,14 @@ class OrgKdeStatusNotifierHostImpl extends DBusObject {
 
   final List<StreamSubscription> _subscriptions;
 
+  /// Items currently being read, so the snapshot and the registered signal
+  /// can't initialize the same item twice at the same time.
+  final Set<String> _pendingAdds;
+
   OrgKdeStatusNotifierHostImpl(this.logger, super.path)
     : items = ManualValueNotifier([]),
-      _subscriptions = [];
+      _subscriptions = [],
+      _pendingAdds = {};
 
   /// Init all resources needed to work normally
   ///
@@ -34,6 +39,14 @@ class OrgKdeStatusNotifierHostImpl extends DBusObject {
     );
     _dBusWatcher = _DBusUnRegistrationWatcher(client!);
     await _fillStatusNotifierItems();
+  }
+
+  /// Register as a status notifier host with the watcher at [service].
+  ///
+  /// Only used when the watcher belongs to another process: our own watcher
+  /// emits the host registered signal directly.
+  Future<void> registerAsHost(String service) {
+    return _watcher.callRegisterStatusNotifierHost(service);
   }
 
   /// Init all resources needed to work normally
@@ -59,7 +72,18 @@ class OrgKdeStatusNotifierHostImpl extends DBusObject {
       logger.debug("item already in list");
       return;
     }
+    if (!_pendingAdds.add(itemPath)) {
+      logger.debug("item is already being added");
+      return;
+    }
+    try {
+      await _addItemValues(itemPath, destination, path);
+    } finally {
+      _pendingAdds.remove(itemPath);
+    }
+  }
 
+  Future<void> _addItemValues(String itemPath, String destination, DBusObjectPath path) async {
     // check name owner exists
     if ((await client!.getNameOwner(destination)) == null) {
       logger.warning("no name owner for $destination");
@@ -95,6 +119,12 @@ class OrgKdeStatusNotifierHostImpl extends DBusObject {
       itemValues.dispose();
       return;
     }
+    // The item can leave the bus while its properties are being read.
+    if ((await client!.getNameOwner(destination)) == null) {
+      logger.debug("item left the bus while being added $itemPath");
+      itemValues.dispose();
+      return;
+    }
     items.value.add(itemValues);
     _dBusWatcher.registerWatch(destination, (_, newOwner) {
       if (newOwner == null) {
@@ -115,24 +145,45 @@ class OrgKdeStatusNotifierHostImpl extends DBusObject {
   }
 
   Future<void> _fillStatusNotifierItems() async {
-    final itemsPath = await _watcher.getRegisteredStatusNotifierItems();
-    logger.debug("_fillStatusNotifierItems $itemsPath");
-    for (final itemPath in itemsPath) {
-      await _addItem(itemPath);
-    }
-
-    // listen to signal of new registered item
+    // Listen before reading the current items: a registration that arrives
+    // while the snapshot is being added would otherwise be dropped by the
+    // broadcast signal stream and that item would never be shown. Listening
+    // also queues the AddMatch before the snapshot request on this connection,
+    // so a registration can't land between the two either.
     _subscriptions.add(
       _watcher.statusNotifierItemRegistered.listen((v) async {
-        await _addItem(v.arg_0);
+        try {
+          await _addItem(v.arg_0);
+        } catch (e, st) {
+          // A failing item must not take the subscription (and the tray) down.
+          logger.error("failed to add item ${v.arg_0}", error: e, stackTrace: st);
+        }
       }),
     );
-    // listen to signal of unregistered item
     _subscriptions.add(
       _watcher.statusNotifierItemUnregistered.listen((v) {
         _removeItem(v.arg_0);
       }),
     );
+
+    List<String> itemsPath;
+    try {
+      itemsPath = await _watcher.getRegisteredStatusNotifierItems();
+    } catch (e, st) {
+      // Losing the snapshot only loses the items registered before we listened;
+      // future registrations must keep working.
+      logger.error("failed to get registered status notifier items", error: e, stackTrace: st);
+      return;
+    }
+    logger.debug("_fillStatusNotifierItems $itemsPath");
+    for (final itemPath in itemsPath) {
+      try {
+        await _addItem(itemPath);
+      } catch (e, st) {
+        // Keep adding the rest of the snapshot instead of failing the whole init.
+        logger.error("failed to add item $itemPath", error: e, stackTrace: st);
+      }
+    }
   }
 }
 

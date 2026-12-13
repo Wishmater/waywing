@@ -16,10 +16,16 @@ import "package:waywing/widgets/draggable.dart";
 import "package:waywing/widgets/keyboard_focus.dart";
 import "package:waywing/widgets/motion_layout/motion_column.dart";
 import "package:waywing/widgets/opacity_gradient.dart";
+import "package:waywing/util/logger.dart";
 import "package:waywing/widgets/winged_widgets/winged_button.dart";
 import "package:waywing/widgets/winged_widgets/winged_container.dart";
 import "package:xdg_icons/xdg_icons.dart";
 import "package:flutter_html/flutter_html.dart";
+
+final _logger = mainLogger.clone(properties: [const LogType("Notifications")]);
+
+/// Image paths that already produced a warning, so image rebuilds don't log again.
+final _warnedImages = <String>{};
 
 class NotificationsWidget extends StatefulWidget {
   final NotificationsConfig config;
@@ -596,7 +602,19 @@ class _NotificationBody extends StatelessWidget {
                     return RawImage(image: snapshot.data!);
                   },
                 ),
-                NotificationImagePath imagePath => Image.file(File(imagePath.path)),
+                NotificationImagePath imagePath => Image.file(
+                  File(imagePath.path),
+                  errorBuilder: (context, error, stackTrace) {
+                    if (_warnedImages.add(imagePath.path)) {
+                      _logger.warning(
+                        "could not load notification image ${imagePath.path}",
+                        error: error,
+                        stackTrace: stackTrace,
+                      );
+                    }
+                    return SizedBox.shrink();
+                  },
+                ),
               },
             ),
           ],

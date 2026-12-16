@@ -15,7 +15,7 @@ dependencies:
     # path: ../../my/fembed/packages/filo_windowing
     git:
       url: https://github.com/ross96D/filo
-      ref: 94ee80fc6280d67439b2196599a62e4db5e19746
+      ref: 12b8e2b88807b067e8325c55bbcf8606364ced0e
       path: packages/filo_windowing
 
   # Configuration parser

@@ -56,7 +56,7 @@ fn loadConfig(
         .force_impeller = env.get("FORCE_IMPELLER") != null,
         .vulkan_validation = env.get("FILO_VULKAN_VALIDATION") != null,
         .trace = env.get("FILO_TRACE") != null,
-        .bootstrap_layer = env.get("FILO_LAYER_ONLY") != null,
+        .bootstrap_layer = false, // env.get("FILO_LAYER_ONLY") != null,
         .dart_entrypoint_args = dart_args,
     };
 }

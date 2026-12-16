@@ -29,7 +29,7 @@ class WaywingWindowManager extends ChangeNotifier {
   final FiloWindowingOwner owner;
 
   final Map<LayerWindowKey, _LayerWindow> _windows = {};
-  final Map<EdgeWindowKey, FiloLayerWindowController> _edges = {};
+  final Map<EdgeWindowKey, _EdgeWindow> _edges = {};
 
   bool _initialized = false;
   bool _updateScheduled = false;
@@ -39,7 +39,24 @@ class WaywingWindowManager extends ChangeNotifier {
   void initialize() {
     if (_initialized) return;
     _initialized = true;
+    owner.backend.observeOutputs(
+      FiloOutputObserver(
+        onAdd: (_) => scheduleUpdate(),
+        onRemove: (_) => scheduleUpdate(),
+        onUpdate: (_) => scheduleUpdate(),
+      ),
+    );
     updateSync();
+  }
+
+  int? _resolveOutput(String? output) {
+    if (owner.outputs.isEmpty) return null;
+    if (output == null) return 0;
+
+    for (final candidate in owner.outputs) {
+      if (candidate.name == output) return candidate.id;
+    }
+    return null;
   }
 
   /// Applies the current config to the layer windows immediately.
@@ -58,7 +75,11 @@ class WaywingWindowManager extends ChangeNotifier {
 
     for (final key in _windows.keys.toList()) {
       final window = _windows[key]!;
-      if (window.controller.isDestroyed || !desired.containsKey(key)) {
+      final resolved = _resolveOutput(key.monitor);
+      if (window.controller.isDestroyed ||
+          !desired.containsKey(key) ||
+          resolved == null ||
+          window.outputId != resolved) {
         _logger.debug("Removing layer window for monitor ${_outputLabel(key.monitor)} layer ${key.layer.name}");
         _windows.remove(key);
         _scheduleDestroy(window.controller);
@@ -67,10 +88,13 @@ class WaywingWindowManager extends ChangeNotifier {
     }
 
     for (final entry in desired.entries) {
+      final resolved = _resolveOutput(entry.key.monitor);
+      if (resolved == null) continue;
+
       final existing = _windows[entry.key];
       if (existing == null) {
         _logger.debug("Creating layer window for monitor ${_outputLabel(entry.key.monitor)} layer ${entry.key.layer.name}");
-        final window = _createWindow(entry.value);
+        final window = _createWindow(entry.value, resolved);
         if (window != null) {
           _windows[entry.key] = window;
           changed = true;
@@ -134,14 +158,13 @@ class WaywingWindowManager extends ChangeNotifier {
       );
     }
 
-    for (final controller in _edges.values) {
+    for (final edge in _edges.values) {
+      final controller = edge.controller;
       result.add(
         FiloLayerWindow(
           key: ObjectKey(controller),
           controller: controller,
           child: const ColoredBox(
-            // Paint at least one frame so the layer surface is mapped and its
-            // exclusive zone is applied. The surface is only one pixel thick.
             color: Color(0x00000000),
             child: SizedBox.expand(),
           ),
@@ -172,7 +195,7 @@ class WaywingWindowManager extends ChangeNotifier {
     return true;
   }
 
-  _LayerWindow? _createWindow(LayerView view) {
+  _LayerWindow? _createWindow(LayerView view, int? outputId) {
     final controller = _tryCreateSurface(
       "the ${view.layer.layer.name} layer on output ${_outputLabel(view.monitor.id)}",
       FiloLayerSurface(
@@ -184,14 +207,14 @@ class WaywingWindowManager extends ChangeNotifier {
             : FiloLayerKeyboardInteractivity.none,
         namespace: "waywing-${_outputLabel(view.monitor.id)}-${view.layer.layer}.",
         acceptsInput: false,
-        output: view.monitor.id,
+        output: outputId,
       ),
       // Both axes are anchored to opposite edges, so the compositor owns them.
       size: Size.zero,
       sizedToContent: true,
     );
     if (controller == null) return null;
-    return _LayerWindow(controller: controller, monitor: view.monitor, layer: view.layer);
+    return _LayerWindow(controller: controller, monitor: view.monitor, layer: view.layer, outputId: outputId);
   }
 
   /// Reconciles the edge spacers and returns whether the set of controllers
@@ -214,25 +237,29 @@ class WaywingWindowManager extends ChangeNotifier {
 
     for (final entry in _edges.entries.toList()) {
       final size = desired.remove(entry.key);
-      if (size != null && !entry.value.isDestroyed) {
-        if (entry.value.layerSurface.exclusiveZone != size) {
-          entry.value.setExclusiveZone(size);
+      final edge = entry.value;
+      final outputId = _resolveOutput(entry.key.output);
+      if (size != null && outputId != null && !edge.controller.isDestroyed && edge.outputId == outputId) {
+        if (edge.controller.layerSurface.exclusiveZone != size) {
+          edge.controller.setExclusiveZone(size);
         }
         continue;
       }
       _logger.debug("Removing edge layer for ${entry.key.side} on output ${_outputLabel(entry.key.output)}");
       _edges.remove(entry.key);
-      _scheduleDestroy(entry.value);
+      _scheduleDestroy(edge.controller);
       changed = true;
     }
 
     for (final entry in desired.entries) {
+      final outputId = _resolveOutput(entry.key.output);
+      if (outputId == null) continue;
       _logger.trace(
         "Creating edge layer for ${entry.key.side} on output ${_outputLabel(entry.key.output)} with exclusive size ${entry.value}",
       );
-      final controller = _createEdge(entry.key.side, entry.key.output, entry.value);
+      final controller = _createEdge(entry.key.side, entry.key.output, entry.value, outputId);
       if (controller != null) {
-        _edges[entry.key] = controller;
+        _edges[entry.key] = _EdgeWindow(controller: controller, outputId: outputId);
         changed = true;
       }
     }
@@ -240,7 +267,7 @@ class WaywingWindowManager extends ChangeNotifier {
     return changed;
   }
 
-  FiloLayerWindowController? _createEdge(ScreenEdge side, String? output, int exclusiveSize) {
+  FiloLayerWindowController? _createEdge(ScreenEdge side, String? output, int exclusiveSize, int? outputId) {
     return _tryCreateSurface(
       "the edge layer for $side on output ${_outputLabel(output)}",
       FiloLayerSurface(
@@ -250,7 +277,7 @@ class WaywingWindowManager extends ChangeNotifier {
         keyboardInteractivity: FiloLayerKeyboardInteractivity.none,
         namespace: "waywing-${_outputLabel(output)}-edge-${side.name}",
         acceptsInput: false,
-        output: output,
+        output: outputId,
       ),
       size: _edgeSize(side),
       sizedToContent: false,
@@ -287,9 +314,10 @@ class WaywingWindowManager extends ChangeNotifier {
   @override
   void dispose() {
     if (_initialized) {
+      owner.backend.observeOutputs(null);
       final controllers = [
         ..._windows.values.map((e) => e.controller),
-        ..._edges.values,
+        ..._edges.values.map((e) => e.controller),
       ];
       _windows.clear();
       _edges.clear();
@@ -303,13 +331,21 @@ class WaywingWindowManager extends ChangeNotifier {
 }
 
 class _LayerWindow {
-  _LayerWindow({required this.controller, required this.monitor, required this.layer})
+  _LayerWindow({required this.controller, required this.monitor, required this.layer, required this.outputId})
     : structureSignature = _structureSignature(monitor);
 
   final FiloLayerWindowController controller;
+  final int? outputId;
   Monitor monitor;
   Layer layer;
   String structureSignature;
+}
+
+class _EdgeWindow {
+  _EdgeWindow({required this.controller, required this.outputId});
+
+  final FiloLayerWindowController controller;
+  final int? outputId;
 }
 
 String _structureSignature(Monitor monitor) {

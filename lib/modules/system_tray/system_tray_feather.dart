@@ -51,7 +51,7 @@ class SystemTrayFeather extends Feather<SystemTrayConfig> {
           // TODO: 0 implement reordering system tray icons (see #102)
           // TODO: 2 implement overflow menu for hidden tray icons (see #103)
           FeatherComponent(
-            uniqueIdentifier: "$uniqueId - ${item.id}",
+            uniqueIdentifier: "$uniqueId - ${item.id}:${item.originalPath}",
             buildIndicators: (context, popover) {
               return [
                 SystemTrayIndicator(

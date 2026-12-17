@@ -16,11 +16,11 @@ class SystemTrayIndicator extends StatelessWidget {
   final WingedPopoverController popover;
 
   const SystemTrayIndicator({
+    super.key,
     required this.service,
     required this.configuration,
     required this.item,
     required this.popover,
-    super.key,
   });
 
   /// How long the app gets to answer AboutToShow before we give up
@@ -102,9 +102,9 @@ class SystemTrayItemIcon extends StatelessWidget {
   final SystemTrayConfig configuration;
 
   const SystemTrayItemIcon({
+    super.key,
     required this.item,
     required this.configuration,
-    super.key,
   });
 
   @override
@@ -142,10 +142,10 @@ class SystemTrayIcon extends StatelessWidget {
   final double? size;
 
   const SystemTrayIcon({
+    super.key,
     required this.iconName,
     required this.iconPixmap,
     this.size,
-    super.key,
   });
 
   @override
@@ -170,10 +170,10 @@ class RawSystemTrayIcon extends StatelessWidget {
   final double? size;
 
   const RawSystemTrayIcon({
+    super.key,
     required this.path,
     required this.data,
     this.size,
-    super.key,
   });
 
   @override

@@ -378,7 +378,7 @@ Size _edgeSize(ScreenEdge side) {
   };
 }
 
-class _LayerWindowDelegate with RegularWindowControllerDelegate {
+class _LayerWindowDelegate with WindowControllerDelegate {
   _LayerWindowDelegate(this.onDestroyed);
 
   final VoidCallback onDestroyed;

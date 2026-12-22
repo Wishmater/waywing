@@ -4,8 +4,8 @@
 
 let
   lib = pkgs.lib;
-  version = "3.47.7";
-  engineRevision = "deb287481e3ce9468f3434937ced4240a70539ca";
+  version = "3.50.3";
+  engineRevision = "95122026668d749d712dbdb069255e7385e5029f";
 
   releaseUrl = "https://github.com/ross96D/flutter-ci/releases/download/engine%2F${engineRevision}";
 
@@ -16,9 +16,9 @@ let
       inherit hash;
     };
 
-  engineDebugAsset = fetchAsset "engine.debug.tar.xz" "sha256-DYGzX6gU1//G2Fm1v55QUZ2T1HgDAd5DlWuROKAx8xQ=";
-  engineReleaseAsset = fetchAsset "engine.release-small.tar.xz" "sha256-8YyxCwS33GE7O8fjdXV/PEMwh9cQ1pYWJfG4i1PXkj0=";
-  commonAsset = fetchAsset "common.tar.xz" "sha256-IhtyRrzWfUgewP/cTMnJvp2Ja1MAxC0UB6fLHA99m/8=";
+  engineDebugAsset = fetchAsset "engine.debug.tar.xz" "sha256-Ec/+4jyVGrju6lHYiOdsRPPL61KgvOVkIE4NGSew8L8=";
+  engineReleaseAsset = fetchAsset "engine.release-small.tar.xz" "sha256-lKgBZmUH5YaPMCfbb8mqEAu3ERR4vCkbzhG3iqodhGU=";
+  commonAsset = fetchAsset "common.tar.xz" "sha256-qR4EbL7Fk4rkDYgFnayqs6CcTA0TAoknMh53MQZIXW0=";
 
   runtimeLibraryPath = lib.makeLibraryPath [
     pkgs.stdenv.cc.cc.lib

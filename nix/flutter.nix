@@ -3,10 +3,10 @@
 }:
 
 let
-  data = pkgs.lib.importJSON ./flutter-3.47.7.json;
+  data = pkgs.lib.importJSON ./flutter-3.50.3.json;
 
-  # Reuse the 3.47 patch set that nixpkgs carries. It applies to 3.47.7.
-  patches = pkgs.flutterPackages.v3_47.unwrapped.patches;
+  # Reuse the 3.50 patch set that nixpkgs carries. It applies to 3.50.3.
+  patches = pkgs.flutterPackages.v3_50.unwrapped.patches;
 
   unwrapped = pkgs.flutterPackages.mkFlutter (
     data

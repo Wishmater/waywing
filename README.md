@@ -85,7 +85,7 @@ Run `nix run .#default` outside `nix develop`: the dev shell's `FILO_ENGINE_LIB`
 compile-only: the Dart entrypoint installs the filo windowing backend, so the
 GTK bundle will not run.
 
-`nix develop` provides Flutter 3.47.7, Zig 0.17.1, the filo engine/ICU data and
+`nix develop` provides Flutter 3.50.3, Zig 0.17.1, the filo engine/ICU data and
 the precompiled nucleo library. To use the flake from a NixOS configuration:
 
 ```nix

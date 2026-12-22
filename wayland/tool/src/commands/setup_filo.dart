@@ -8,6 +8,8 @@ import 'package:path/path.dart' as p;
 import '../tool.dart';
 
 const filoUrl = "git+https://github.com/ross96d/filo#master";
+const engineReleaseUrl =
+    "https://github.com/ross96D/flutter-ci/releases/download/engine%2F95122026668d749d712dbdb069255e7385e5029f";
 
 class SetupFiloCommand extends ToolCommand {
   final _argParser = ArgParser()
@@ -82,9 +84,7 @@ class SetupFiloCommand extends ToolCommand {
       final debugEngine = File('${tool.paths.waylandDir}/engine/debug/engine.debug.tar.xz');
       debugEngine.createSync(recursive: true);
       await downloadAndUntar(
-        Uri.parse(
-          "https://github.com/ross96D/flutter-ci/releases/download/engine%2Fdeb287481e3ce9468f3434937ced4240a70539ca/engine.debug.tar.xz",
-        ),
+        Uri.parse('$engineReleaseUrl/engine.debug.tar.xz'),
         debugEngine,
         progress.call,
       );
@@ -96,9 +96,7 @@ class SetupFiloCommand extends ToolCommand {
           File('${tool.paths.waylandDir}/engine/release/engine.release-small.tar.xz');
       releaseSmallEngine.createSync(recursive: true);
       await downloadAndUntar(
-        Uri.parse(
-          "https://github.com/ross96D/flutter-ci/releases/download/engine%2Fdeb287481e3ce9468f3434937ced4240a70539ca/engine.release-small.tar.xz",
-        ),
+        Uri.parse('$engineReleaseUrl/engine.release-small.tar.xz'),
         releaseSmallEngine,
         progress.call,
       );
@@ -110,7 +108,7 @@ class SetupFiloCommand extends ToolCommand {
       common.createSync(recursive: true);
       await downloadAndUntar(
         Uri.parse(
-          "https://github.com/ross96D/flutter-ci/releases/download/engine%2Fdeb287481e3ce9468f3434937ced4240a70539ca/common.tar.xz",
+          "$engineReleaseUrl/common.tar.xz",
         ),
         common,
         progress.call,

@@ -237,6 +237,15 @@ class OrgKdeStatusNotifierItemValues {
 
   final Logger _logger;
 
+  /// Stable, app-unique identifier for this item, assigned when it is added to
+  /// the host. Built as `<appId>:<item.id>` (or `<item.id>` when the app
+  /// identity cannot be resolved) and disambiguated with a `#N` suffix if two
+  /// live items collide.
+  ///
+  /// Use this single ID for Flutter keys/component identity and for future
+  /// persisted per-item state (planned manual sorting and hiding features).
+  late String uniqueId;
+
   final String originalPath;
 
   OrgKdeStatusNotifierItemValues(this.statusNotifierItem, this._logger, this.originalPath) {

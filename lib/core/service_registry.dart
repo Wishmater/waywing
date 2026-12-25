@@ -19,6 +19,7 @@ import "package:waywing/modules/session/os_info_service.dart";
 import "package:waywing/modules/session/session_service.dart";
 import "package:waywing/modules/system_tray/service/system_tray_service.dart";
 import "package:waywing/modules/volume/volume_service.dart";
+import "package:waywing/services/app_identity/app_identity_service.dart";
 import "package:waywing/services/network_icon/network_icon_service.dart";
 import "package:waywing/util/logger.dart";
 
@@ -225,6 +226,7 @@ class ServiceRegistry {
 
   void _registerDefaultServices() {
     TimeService.registerService(registerService);
+    AppIdentityService.registerService(registerService);
     SystemTrayService.registerService(registerService);
     NetworkManagerService.registerService(registerService);
     BatteryService.registerService(registerService);

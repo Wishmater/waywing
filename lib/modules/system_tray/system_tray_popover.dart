@@ -53,7 +53,7 @@ class SystemTrayPopover extends StatelessWidget {
     //   );
     // }
     return KeyedSubtree(
-      key: ValueKey(trayItem.id),
+      key: ValueKey(trayItem.uniqueId),
       child: IntrinsicHeight(child: IntrinsicWidth(child: result)),
     );
   }

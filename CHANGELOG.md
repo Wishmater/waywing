@@ -2,6 +2,12 @@
 
 ## [0.0.23] - Unreleased
 
+### Fixed
+
+- System tray items from different apps that report the same StatusNotifierItem
+  `Id` no longer collide and break the bar. Each item gets a unique per-app
+  identifier at registration.
+
 ## [0.0.22] - 2026-12-13
 
 ### Changed

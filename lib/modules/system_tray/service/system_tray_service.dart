@@ -5,6 +5,7 @@ import "package:waywing/core/service_registry.dart";
 import "package:waywing/modules/system_tray/service/spec/status_notifier_host.dart";
 import "package:waywing/modules/system_tray/service/spec/status_notifier_watcher.dart";
 import "package:waywing/modules/system_tray/service/status_item.dart";
+import "package:waywing/services/app_identity/app_identity_service.dart";
 
 class SystemTrayItem {
   String id;
@@ -40,9 +41,11 @@ class SystemTrayService extends Service {
   OrgKdeStatusNotifierWatcherImpl? _watcher;
   late OrgKdeStatusNotifierHostImpl _host;
   late StatusNotifierItemsValues values;
+  late AppIdentityService _appIdentity;
 
   @override
   Future<void> init() async {
+    _appIdentity = await serviceRegistry.requestService<AppIdentityService>(this);
     _client = DBusClient.session();
 
     _watcher = OrgKdeStatusNotifierWatcherImpl(logger, path: OrgKdeStatusNotifierWatcherImpl.objectPath);
@@ -65,7 +68,7 @@ class SystemTrayService extends Service {
 
     await _client.requestName("shell.waywing.StatusNotifierHost", flags: {DBusRequestNameFlag.doNotQueue});
     try {
-      _host = OrgKdeStatusNotifierHostImpl(logger, DBusObjectPath("/"));
+      _host = OrgKdeStatusNotifierHostImpl(logger, DBusObjectPath("/"), _appIdentity);
     } catch (e, st) {
       logger.fatal('DBusObjectPath("shell.waywing.StatusNotifierHost") failed', error: e, stackTrace: st);
       rethrow;
@@ -105,6 +108,7 @@ class SystemTrayService extends Service {
     _host.dispose();
 
     await _client.close();
+    await serviceRegistry.releaseService(this, AppIdentityService);
     await logger.destroy();
   }
 }

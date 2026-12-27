@@ -23,6 +23,7 @@ import "package:waywing/modules/image/image_wing.dart";
 import "package:waywing/modules/kb_layout/caps_lock_feather.dart";
 import "package:waywing/modules/kb_layout/kb_layout_feather.dart";
 import "package:waywing/modules/kb_layout/num_lock_feather.dart";
+import "package:waywing/modules/magnifier/magnifier_wing.dart";
 import "package:waywing/modules/menu/menu_wing.dart";
 import "package:waywing/modules/nm/nm_feather.dart";
 import "package:waywing/modules/notification/notification_manager_feather.dart";
@@ -278,6 +279,7 @@ class FeatherRegistry {
     NotificationsWing.registerFeather(registerFeather);
     FrameWing.registerFeather(registerFeather);
     ImageWing.registerFeather(registerFeather);
+    MagnifierWing.registerFeather(registerFeather);
     // Feathers
     SpacerFeather.registerFeather(registerFeather);
     DividerFeather.registerFeather(registerFeather);
@@ -301,5 +303,7 @@ class FeatherRegistry {
   }
 }
 
-typedef RegisterFeatherCallback<T extends Feather<Conf>, Conf> =
-    void Function(String name, FeatherRegistration<T, Conf> registration);
+typedef RegisterFeatherCallback<T extends Feather<Conf>, Conf> = void Function(
+  String name,
+  FeatherRegistration<T, Conf> registration,
+);

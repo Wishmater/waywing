@@ -1,6 +1,7 @@
 import "dart:async";
 
 import "package:flutter/material.dart";
+import "package:flutter/scheduler.dart";
 import "package:waywing/core/config.dart";
 
 class SplashPulse extends StatefulWidget {

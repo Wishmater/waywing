@@ -5,9 +5,7 @@
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .filo = .{
-            // .path = "../../../my/fembed/filo",
-            .url = "git+https://github.com/ross96d/filo?ref=master#44d1548a535e9087aa88e5e091e7e44ec9232929",
-            .hash = "filo_repository-0.0.0-hhFg5BwLVgBhT_W1MBFldTOQJLS2o9ZmZQgHzVmUBcxu",
+            .path = "../../../my/fembed/filo",
         },
     },
     .paths = .{

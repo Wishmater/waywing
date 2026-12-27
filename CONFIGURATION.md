@@ -87,48 +87,30 @@ This document lists all configuration classes marked with `@Config()`.
 |typeLevelFilters| Per-logger level overrides, keyed by logger type name.|Map\<String, Level\>|{ }|
 |outputPath| File path to write logs to. When unset, logs are not written to a file.|String?|null|
 
-## Notifications
+## Image
 
 
 |name|description|type|default|
 |--|--|--|--|
-|alignment| Screen alignment where notifications are placed.|Alignment|Alignment.topLeft|
-|marginLeft| Margin between notifications and the left screen edge.|double|32.00|
-|marginRight| Margin between notifications and the right screen edge.|double|32.00|
-|marginTop| Margin between notifications and the top screen edge.|double|32.00|
-|marginBottom| Margin between notifications and the bottom screen edge.|double|32.00|
-|autoExpand| Whether notifications start expanded instead of showing only the summary.|bool|false|
-|showProgressBar| Show a progress bar for notifications that have a timeout.|bool|false|
+|path| Path to the image file. Use an absolute path.|String||
+|fit| How the image fits the available space.|BoxFit|BoxFit.cover|
+|alignment| How the image is aligned inside the available space.|Alignment|Alignment.center|
+|opacity| Opacity of the image, from `0` (invisible) to `1` (fully opaque).|double|1.00|
+|dim| Strength of a black overlay painted over the image, from `0` to `1`.|double|0.00|
+|blur| Gaussian blur sigma in logical pixels. `0` disables the blur.|double|0.00|
+|unfocusedOpacity| Opacity when the image is not focused. Defaults to `opacity`.|double?|null|
+|unfocusedDim| Dim when the image is not focused. Defaults to `dim`.|double?|null|
+|unfocusedBlur| Blur when the image is not focused. Defaults to `blur`.|double?|null|
 
-## NotificationsService
-
-
-|name|description|type|default|
-|--|--|--|--|
-|defaultSoundFile| Sound file played for notifications that do not specify their own sound.|String?|null|
-|soundCooldown| Minimum time between repeated sounds for the same application.|Duration|Duration(minutes: 1)|
-|soundVolume| Notification sound volume between 0 and 100.|int|100|
-
-## CapsLock
+## Modal
 
 
 |name|description|type|default|
 |--|--|--|--|
-|reserveSpace| Keep the indicator's space reserved even when the lock is inactive.|bool|false|
-
-## NumLock
-
-
-|name|description|type|default|
-|--|--|--|--|
-|reserveSpace| Keep the indicator's space reserved even when the lock is inactive.|bool|false|
-
-## Drawer
-
-
-|name|description|type|default|
-|--|--|--|--|
-|side| Screen edge from which the drawer appears.|ScreenEdge|ScreenEdge.bottom|
+|barrierColor| Color of the backdrop behind the modal.|MyColor|MyColor(0x8A000000)|
+|barrierDismissible| Whether clicking the backdrop closes the modal. Currently not implemented.|bool|true|
+|maxWidth| Maximum modal width.|double?|null|
+|maxHeight| Maximum modal height.|double?|null|
 |dynamicSchemas||List\<(String, Object)\>||
 
 ## Container
@@ -153,43 +135,13 @@ This document lists all configuration classes marked with `@Config()`.
 |exclusiveSizeBottom| Space reserved on the bottom edge. Defaults to the container size when attached to the bottom.|double?|null|
 |dynamicSchemas||List\<(String, Object)\>||
 
-## Modal
+## Drawer
 
 
 |name|description|type|default|
 |--|--|--|--|
-|barrierColor| Color of the backdrop behind the modal.|MyColor|MyColor(0x8A000000)|
-|barrierDismissible| Whether clicking the backdrop closes the modal. Currently not implemented.|bool|true|
-|maxWidth| Maximum modal width.|double?|null|
-|maxHeight| Maximum modal height.|double?|null|
+|side| Screen edge from which the drawer appears.|ScreenEdge|ScreenEdge.bottom|
 |dynamicSchemas||List\<(String, Object)\>||
-
-## Battery
-
-
-|name|description|type|default|
-|--|--|--|--|
-|enablePulse| Play a pulse animation in the battery to call the user's attention.|bool|true|
-|enableProfile| Enable power profile functionality.&#10;&#10; This option only matters if power-profiles-daemon is installed. Otherwise&#10; the profile service is disabled regardless.|bool|true|
-|automaticProfileSwitching| Automatically switch power profiles based on the battery level. Currently not implemented.|bool|true|
-|saverProfile| Power profile to use below `profileThreshold`. Currently not implemented.|String|"power-saver"|
-|normalProfile| Power profile to use above `profileThreshold`. Currently not implemented.|String|"balanced"|
-|profileThreshold| Battery percentage below which the saver profile is selected. Currently not implemented.|double|30.00|
-|lightningColor| Color of the lightning icon that indicates the battery is charging.|MyColor|MyColor(0xFFFFC107)|
-
-## BatteryService
-
-
-|name|description|type|default|
-|--|--|--|--|
-|useMock| Use a mock implementation for development only.|bool|false|
-
-## SystemTray
-
-
-|name|description|type|default|
-|--|--|--|--|
-|iconSize| Tray icon size. Defaults to `theme.iconSize`.|double?|null|
 
 ## Clock
 
@@ -198,38 +150,13 @@ This document lists all configuration classes marked with `@Config()`.
 |--|--|--|--|
 |use24HourFormat| Use 24-hour time (for example `13:30`) instead of 12-hour time with AM/PM.|bool|false|
 
-## NetworkManager
+## AppLauncher
 
 
 |name|description|type|default|
 |--|--|--|--|
-|showConnectionNameIndicator| Show the active connection name next to the network icon.|bool|false|
-|showUploadIndicator| Show upload throughput.|bool|false|
-|showDownloadIndicator| Show download throughput.|bool|false|
-|showThroughputIndicator| Show a combined throughput indicator.|bool|true|
-|excludedDeviceTypes| NetworkManager device types to exclude, for example `"loopback"`.|List\<String\>|[ ]|
-
-## NetworkManagerService
-
-
-|name|description|type|default|
-|--|--|--|--|
-|excludedDeviceTypes| NetworkManager device types that are hidden from all network indicators.|List\<String\>|[ ]|
-
-## Image
-
-
-|name|description|type|default|
-|--|--|--|--|
-|path| Path to the image file. Use an absolute path.|String||
-|fit| How the image fits the available space.|BoxFit|BoxFit.cover|
-|alignment| How the image is aligned inside the available space.|Alignment|Alignment.center|
-|opacity| Opacity of the image, from `0` (invisible) to `1` (fully opaque).|double|1.00|
-|dim| Strength of a black overlay painted over the image, from `0` to `1`.|double|0.00|
-|blur| Gaussian blur sigma in logical pixels. `0` disables the blur.|double|0.00|
-|unfocusedOpacity| Opacity when the image is not focused. Defaults to `opacity`.|double?|null|
-|unfocusedDim| Dim when the image is not focused. Defaults to `dim`.|double?|null|
-|unfocusedBlur| Blur when the image is not focused. Defaults to `blur`.|double?|null|
+|terminalCommand| Terminal executable used for applications that request to run in a terminal.|String?|null|
+|iconSize| Application icon size. Defaults to the current XDG icon theme size.|int?|null|
 
 ## BitwardenService
 
@@ -257,6 +184,25 @@ This document lists all configuration classes marked with `@Config()`.
 |showPercentageIndicator| Show the volume percentage next to the volume icon.|bool|true|
 |showSeparateMicIndicator| Show a separate indicator for microphone/input volume.|bool|false|
 |tooltipOnVolumeChangeDuration| How long the volume tooltip stays visible after a volume change.&#10;&#10; Set to zero to disable the tooltip.|Duration|Duration(milliseconds: 1500)|
+
+## SystemTray
+
+
+|name|description|type|default|
+|--|--|--|--|
+|iconSize| Tray icon size. Defaults to `theme.iconSize`.|double?|null|
+
+## Frame
+
+
+|name|description|type|default|
+|--|--|--|--|
+|size| Frame thickness in logical pixels on all sides.|double|12.00|
+|sizeLeft| Left frame thickness. Defaults to `size`.|double?|null|
+|sizeRight| Right frame thickness. Defaults to `size`.|double?|null|
+|sizeTop| Top frame thickness. Defaults to `size`.|double?|null|
+|sizeBottom| Bottom frame thickness. Defaults to `size`.|double?|null|
+|rounding| Frame corner radius. Defaults to `theme.containerRounding`.|double?|null|
 
 ## Bar
 
@@ -287,6 +233,49 @@ This document lists all configuration classes marked with `@Config()`.
 |--|--|--|--|
 |dynamicSchemas||List\<(String, Object)\>||
 
+## SessionService
+
+
+|name|description|type|default|
+|--|--|--|--|
+|lockCommand| Command and arguments used to lock the screen. When unset, the systemd&#10; integration is used.|List\<String\>?|null|
+|sleepCommand| Command and arguments used to put the device to sleep. When unset, the&#10; systemd integration is used.|List\<String\>?|null|
+|rebootCommand| Command and arguments used to reboot the device. When unset, the systemd&#10; integration is used.|List\<String\>?|null|
+|poweroffCommand| Command and arguments used to shut the device down. When unset, the&#10; systemd integration is used.|List\<String\>?|null|
+
+## Notifications
+
+
+|name|description|type|default|
+|--|--|--|--|
+|alignment| Screen alignment where notifications are placed.|Alignment|Alignment.topLeft|
+|marginLeft| Margin between notifications and the left screen edge.|double|32.00|
+|marginRight| Margin between notifications and the right screen edge.|double|32.00|
+|marginTop| Margin between notifications and the top screen edge.|double|32.00|
+|marginBottom| Margin between notifications and the bottom screen edge.|double|32.00|
+|autoExpand| Whether notifications start expanded instead of showing only the summary.|bool|false|
+|showProgressBar| Show a progress bar for notifications that have a timeout.|bool|false|
+
+## NotificationsService
+
+
+|name|description|type|default|
+|--|--|--|--|
+|defaultSoundFile| Sound file played for notifications that do not specify their own sound.|String?|null|
+|soundCooldown| Minimum time between repeated sounds for the same application.|Duration|Duration(minutes: 1)|
+|soundVolume| Notification sound volume between 0 and 100.|int|100|
+
+## Magnifier
+
+
+|name|description|type|default|
+|--|--|--|--|
+|zoom| Initial magnification when the lens opens, between `1` and `20`.|double|3.00|
+|radius| Lens radius in logical pixels, between `50` and `400`.|double|180.00|
+|smooth| Sample the magnified image smoothly instead of with sharp pixels.|bool|false|
+|dim| Strength of a black overlay on the magnified image, from `0` to `1`.|double|0.00|
+|borderColor| Color of the lens ring. Defaults to the theme's primary color.|MyColor?|null|
+
 ## Spacer
 
 
@@ -303,35 +292,23 @@ This document lists all configuration classes marked with `@Config()`.
 |thickness| Divider line thickness.|double|2.00|
 |indent| Space between the divider and both ends of the bar.|double|6.00|
 
-## Frame
+## NetworkManager
 
 
 |name|description|type|default|
 |--|--|--|--|
-|size| Frame thickness in logical pixels on all sides.|double|12.00|
-|sizeLeft| Left frame thickness. Defaults to `size`.|double?|null|
-|sizeRight| Right frame thickness. Defaults to `size`.|double?|null|
-|sizeTop| Top frame thickness. Defaults to `size`.|double?|null|
-|sizeBottom| Bottom frame thickness. Defaults to `size`.|double?|null|
-|rounding| Frame corner radius. Defaults to `theme.containerRounding`.|double?|null|
+|showConnectionNameIndicator| Show the active connection name next to the network icon.|bool|false|
+|showUploadIndicator| Show upload throughput.|bool|false|
+|showDownloadIndicator| Show download throughput.|bool|false|
+|showThroughputIndicator| Show a combined throughput indicator.|bool|true|
+|excludedDeviceTypes| NetworkManager device types to exclude, for example `"loopback"`.|List\<String\>|[ ]|
 
-## SessionService
-
-
-|name|description|type|default|
-|--|--|--|--|
-|lockCommand| Command and arguments used to lock the screen. When unset, the systemd&#10; integration is used.|List\<String\>?|null|
-|sleepCommand| Command and arguments used to put the device to sleep. When unset, the&#10; systemd integration is used.|List\<String\>?|null|
-|rebootCommand| Command and arguments used to reboot the device. When unset, the systemd&#10; integration is used.|List\<String\>?|null|
-|poweroffCommand| Command and arguments used to shut the device down. When unset, the&#10; systemd integration is used.|List\<String\>?|null|
-
-## AppLauncher
+## NetworkManagerService
 
 
 |name|description|type|default|
 |--|--|--|--|
-|terminalCommand| Terminal executable used for applications that request to run in a terminal.|String?|null|
-|iconSize| Application icon size. Defaults to the current XDG icon theme size.|int?|null|
+|excludedDeviceTypes| NetworkManager device types that are hidden from all network indicators.|List\<String\>|[ ]|
 
 ## Aria2Service
 
@@ -352,4 +329,38 @@ This document lists all configuration classes marked with `@Config()`.
 |showWaitingCount| Show the number of waiting downloads.|bool|false|
 |showStoppedCount| Show the number of stopped downloads.|bool|false|
 |showOnlyNonZeroIndicators| Hide counters and speed indicators when their value is zero. Currently not implemented.|bool|false|
+
+## CapsLock
+
+
+|name|description|type|default|
+|--|--|--|--|
+|reserveSpace| Keep the indicator's space reserved even when the lock is inactive.|bool|false|
+
+## NumLock
+
+
+|name|description|type|default|
+|--|--|--|--|
+|reserveSpace| Keep the indicator's space reserved even when the lock is inactive.|bool|false|
+
+## Battery
+
+
+|name|description|type|default|
+|--|--|--|--|
+|enablePulse| Play a pulse animation in the battery to call the user's attention.|bool|true|
+|enableProfile| Enable power profile functionality.&#10;&#10; This option only matters if power-profiles-daemon is installed. Otherwise&#10; the profile service is disabled regardless.|bool|true|
+|automaticProfileSwitching| Automatically switch power profiles based on the battery level. Currently not implemented.|bool|true|
+|saverProfile| Power profile to use below `profileThreshold`. Currently not implemented.|String|"power-saver"|
+|normalProfile| Power profile to use above `profileThreshold`. Currently not implemented.|String|"balanced"|
+|profileThreshold| Battery percentage below which the saver profile is selected. Currently not implemented.|double|30.00|
+|lightningColor| Color of the lightning icon that indicates the battery is charging.|MyColor|MyColor(0xFFFFC107)|
+
+## BatteryService
+
+
+|name|description|type|default|
+|--|--|--|--|
+|useMock| Use a mock implementation for development only.|bool|false|
 

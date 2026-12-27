@@ -149,3 +149,92 @@ fn onTokenEvent(token: *filo.xdg.ActivationTokenV1, event: filo.xdg.ActivationTo
         },
     }
 }
+
+const CaptureCallback = *const fn (
+    result: i32,
+    failure: i32,
+    format: u32,
+    width: u32,
+    height: u32,
+    stride: u32,
+    y_invert: u8,
+    pixels: ?[*]const u8,
+    len: usize,
+) callconv(.c) void;
+
+const CaptureContext = struct {
+    callback: CaptureCallback,
+};
+
+pub export fn waywing_capture_available() u8 {
+    return @intFromBool(runtime.captureAvailable());
+}
+
+pub export fn waywing_pointer_position(
+    view_id: filo.engine.ViewId,
+    x: *f64,
+    y: *f64,
+) u8 {
+    const view = runtime.view_by_id(view_id) orelse return 0;
+    const input = &runtime.inp;
+    const surface = input.pointer_surface orelse return 0;
+    if (surface != view.win.surface) return 0;
+    x.* = input.mouse_x;
+    y.* = input.mouse_y;
+    return 1;
+}
+
+pub export fn waywing_capture_output(
+    output_name: ?[*:0]const u8,
+    callback: ?CaptureCallback,
+) i32 {
+    const cb = callback orelse return -1;
+    const context = std.heap.c_allocator.create(CaptureContext) catch return -2;
+    context.* = .{ .callback = cb };
+    const name: ?[]const u8 = if (output_name) |ptr| std.mem.span(ptr) else null;
+    runtime.captureOutput(name, context, onCaptureResult) catch |err| {
+        std.debug.print("waywing: capture start failed: {}\n", .{err});
+        std.heap.c_allocator.destroy(context);
+        return -3;
+    };
+    return 0;
+}
+
+fn onCaptureResult(ctx: ?*anyopaque, result: filo.capture.Result) void {
+    const context: *CaptureContext = @ptrCast(@alignCast(ctx.?));
+    const callback = context.callback;
+    std.heap.c_allocator.destroy(context);
+    switch (result) {
+        .frame => |frame| callback(
+            0,
+            0,
+            @intCast(@intFromEnum(frame.format)),
+            frame.width,
+            frame.height,
+            frame.stride,
+            @intFromBool(frame.y_invert),
+            frame.pixels.ptr,
+            frame.pixels.len,
+        ),
+        .failed => |failure| callback(
+            1,
+            captureFailureCode(failure),
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            0,
+        ),
+    }
+}
+
+fn captureFailureCode(failure: filo.capture.Failure) i32 {
+    return switch (failure) {
+        .failed => 1,
+        .no_shm_buffer => 2,
+        .invalid_buffer => 3,
+        .out_of_memory => 4,
+    };
+}

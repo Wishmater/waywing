@@ -30,6 +30,7 @@ class WaywingWindowManager extends ChangeNotifier {
 
   final Map<LayerWindowKey, _LayerWindow> _windows = {};
   final Map<EdgeWindowKey, _EdgeWindow> _edges = {};
+  final Map<String, _AuxiliaryWindow> _auxiliary = {};
 
   bool _initialized = false;
   bool _updateScheduled = false;
@@ -93,7 +94,9 @@ class WaywingWindowManager extends ChangeNotifier {
 
       final existing = _windows[entry.key];
       if (existing == null) {
-        _logger.debug("Creating layer window for monitor ${_outputLabel(entry.key.monitor)} layer ${entry.key.layer.name}");
+        _logger.debug(
+          "Creating layer window for monitor ${_outputLabel(entry.key.monitor)} layer ${entry.key.layer.name}",
+        );
         final window = _createWindow(entry.value, resolved);
         if (window != null) {
           _windows[entry.key] = window;
@@ -105,6 +108,16 @@ class WaywingWindowManager extends ChangeNotifier {
     }
 
     if (_reconcileEdges()) changed = true;
+
+    for (final entry in _auxiliary.entries.toList()) {
+      final window = entry.value;
+      if (window.controller.isDestroyed || _resolveOutput(window.output) != window.outputId) {
+        _logger.debug("Removing auxiliary layer window '${entry.key}' on output ${_outputLabel(window.output)}");
+        _auxiliary.remove(entry.key);
+        _scheduleDestroy(window.controller);
+        changed = true;
+      }
+    }
 
     // Wings may have moved or changed size after the exclusive zones changed.
     for (final window in _windows.values) {
@@ -138,6 +151,60 @@ class WaywingWindowManager extends ChangeNotifier {
     return null;
   }
 
+  /// Shows an on-demand auxiliary layer surface, replacing an existing window
+  /// with the same [id]. Returns false when the output does not exist or the
+  /// surface cannot be created.
+  bool showAuxiliaryLayerWindow({
+    required String id,
+    required String? output,
+    required WidgetBuilder builder,
+    FiloLayer layer = FiloLayer.overlay,
+    FiloLayerKeyboardInteractivity keyboardInteractivity = FiloLayerKeyboardInteractivity.exclusive,
+    bool acceptsInput = true,
+    String? namespace,
+  }) {
+    final outputId = _resolveOutput(output);
+    if (outputId == null) return false;
+    hideAuxiliaryLayerWindow(id);
+
+    final controller = _tryCreateSurface(
+      "the auxiliary layer window '$id' on output ${_outputLabel(output)}",
+      FiloLayerSurface(
+        layer: layer,
+        anchors: FiloLayerAnchors.all,
+        exclusiveZone: -1,
+        keyboardInteractivity: keyboardInteractivity,
+        namespace: namespace ?? "waywing-aux-$id-${_outputLabel(output)}",
+        acceptsInput: acceptsInput,
+        output: outputId,
+      ),
+      size: Size.zero,
+      sizedToContent: true,
+    );
+    if (controller == null) return false;
+
+    _auxiliary[id] = _AuxiliaryWindow(
+      controller: controller,
+      output: output,
+      outputId: outputId,
+      builder: builder,
+    );
+    notifyListeners();
+    return true;
+  }
+
+  void hideAuxiliaryLayerWindow(String id) {
+    final window = _auxiliary.remove(id);
+    if (window == null) return;
+    _scheduleDestroy(window.controller);
+    notifyListeners();
+  }
+
+  bool hasAuxiliaryLayerWindow(String id) {
+    final window = _auxiliary[id];
+    return window != null && !window.controller.isDestroyed;
+  }
+
   /// Builds the views for every layer window and active edge spacer.
   List<Widget> buildViews(
     Widget Function(FiloLayerWindowController controller, Monitor monitor, Layer layer) buildLayer,
@@ -168,6 +235,17 @@ class WaywingWindowManager extends ChangeNotifier {
             color: Color(0x00000000),
             child: SizedBox.expand(),
           ),
+        ),
+      );
+    }
+
+    for (final window in _auxiliary.values) {
+      final controller = window.controller;
+      result.add(
+        FiloLayerWindow(
+          key: ObjectKey(controller),
+          controller: controller,
+          child: Builder(builder: window.builder),
         ),
       );
     }
@@ -318,9 +396,11 @@ class WaywingWindowManager extends ChangeNotifier {
       final controllers = [
         ..._windows.values.map((e) => e.controller),
         ..._edges.values.map((e) => e.controller),
+        ..._auxiliary.values.map((e) => e.controller),
       ];
       _windows.clear();
       _edges.clear();
+      _auxiliary.clear();
       _initialized = false;
       for (final controller in controllers) {
         controller.destroy();
@@ -346,6 +426,20 @@ class _EdgeWindow {
 
   final FiloLayerWindowController controller;
   final int? outputId;
+}
+
+class _AuxiliaryWindow {
+  _AuxiliaryWindow({
+    required this.controller,
+    required this.output,
+    required this.outputId,
+    required this.builder,
+  });
+
+  final FiloLayerWindowController controller;
+  final String? output;
+  final int outputId;
+  final WidgetBuilder builder;
 }
 
 String _structureSignature(Monitor monitor) {

@@ -1,6 +1,13 @@
 # Changelog
 
-## [0.0.24] - Unreleased
+## [0.0.25] - Unreleased
+
+## [0.0.24] - 2026-12-27
+
+### Added
+
+- Lens magnifier wing that opens a zoomed lens around the pointer, with
+  `toggle`, `zoomIn`, and `zoomOut` actions.
 
 ## [0.0.23] - 2026-12-25
 
